@@ -15,7 +15,7 @@ A premium fashion-commerce storefront built with Next.js, React Three Fiber, Neo
 
 - Protected admin sign-in with scrypt password hashes and signed HTTP-only session cookies.
 - Product creation and editing, per-product identity checks, individual price research workflow, inventory, Cloudinary media upload and primary-image selection.
-- Order management, customer directory, coupon creation/activation, campaign drafts, payment ledger, review moderation, delivery zones, analytics, team access and store profile settings.
+- Order management with guarded partial/full Paystack refunds and refund webhooks, customer directory, coupon creation/activation, campaign drafts, payment ledger, review moderation, delivery zones, analytics, team access and store profile settings.
 - Revenue reporting is based on successful payment records, not unverified order states.
 - Product publication is blocked unless the exact product identity and its own researched price are verified.
 
@@ -68,6 +68,7 @@ SQL files are in `migrations/`:
 - `002_correct_jersey_asset_categories.sql` — catalog category correction for the identified jersey asset.
 - `003_checkout_discounts.sql` — order coupon-code tracking.
 - `004_product_media.sql` — product image ordering index.
+- `005_paystack_refunds.sql` — auditable partial/full refund ledger.
 
 The development branch has the relevant migrations applied. Re-check each migration against the target branch before applying; do not run them against production without an explicit production cutover plan.
 
