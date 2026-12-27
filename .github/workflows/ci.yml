@@ -5,8 +5,8 @@ on:
   pull_request:
     branches: [main]
 concurrency:
-  group: venro-ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: venro-ci-${{ github.run_id }}
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
