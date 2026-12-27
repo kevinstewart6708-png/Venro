@@ -1,0 +1,3 @@
+"use client";
+import Link from "next/link";
+export default function ErrorPage({reset}:{error:Error&{digest?:string};reset:()=>void}){return <main className="shell section"><div className="eyebrow">VÉNRO / SOMETHING INTERRUPTED</div><h1 className="serif" style={{fontSize:"clamp(52px,9vw,100px)",fontWeight:400}}>A moment.<br/><i>Not the end.</i></h1><p className="muted" style={{maxWidth:460,lineHeight:1.9}}>We couldn't complete that request. Your private checkout information is not displayed here.</p><div style={{display:"flex",gap:12,flexWrap:"wrap"}}><button className="cta" onClick={reset}>TRY AGAIN ↗</button><Link className="cta" href="/">RETURN HOME ↗</Link></div></main>}
