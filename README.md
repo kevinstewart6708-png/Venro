@@ -1,27 +1,36 @@
 # VÉNRO — Beyond the Ordinary
 
-A premium fashion-commerce storefront built with Next.js, React Three Fiber, PostgreSQL (Neon), Cloudinary and Paystack.
+A premium fashion-commerce storefront built with Next.js, React Three Fiber, Neon PostgreSQL, Cloudinary and Paystack.
 
-## What is implemented
+## Product experience
 
-- Editorial storefront with Bodoni Moda / Manrope typography and responsive layouts.
-- React Three Fiber runway hero with an animated 3D mannequin and procedural runway lighting.
-- Database-backed shop catalogue, category/search filters, sorting and product detail pages.
-- Guest cart persisted in the development PostgreSQL database.
-- Paystack transaction initialization, server-side verification and signed webhook handler.
-- Protected admin sign-in using scrypt password hashes and signed, HTTP-only session cookies.
-- Admin dashboard with live development database counts.
-- Product creation, individual price research status, product identity verification, inventory updates and Cloudinary image upload.
-- Order status management, coupon creation/activation and campaign drafting/publishing.
-- PWA manifest, offline fallback, service worker, sitemap and robots rules.
-- Health endpoint at `/api/health`.
+- Bespoke editorial direction: obsidian, chrome, ice white and volt; Bodoni Moda display paired with Manrope.
+- Interactive 3D runway hero with a procedural sculptural fashion figure, animated walk cycle, lighting and pointer-responsive movement.
+- Responsive storefront, curated featured-product section, catalogue search/filter/sort, product detail and variant-specific pricing.
+- Guest shopping bag backed by PostgreSQL, stock checks, delivery-zone pricing, discount validation and Paystack checkout.
+- Customer registration/sign-in through Neon Managed Auth, private order history and order detail pages.
+- PWA manifest, safe offline fallback, sitemap, robots and a database health endpoint.
 
-## Local development
+## Operations
 
-1. Install Node.js 22 or later.
+- Protected admin sign-in with scrypt password hashes and signed HTTP-only session cookies.
+- Product creation and editing, per-product identity checks, individual price research workflow, inventory, Cloudinary media upload and primary-image selection.
+- Order management, customer directory, coupon creation/activation, campaign drafts, payment ledger, review moderation, delivery zones, analytics, team access and store profile settings.
+- Revenue reporting is based on successful payment records, not unverified order states.
+- Product publication is blocked unless the exact product identity and its own researched price are verified.
+
+## Development setup
+
+1. Use Node.js 22 or later.
 2. Copy `.env.example` to `.env.local`.
-3. Configure a **development** Neon connection string, Cloudinary credentials and admin environment values.
-4. Install and run:
+3. Use the VÉNRO **development** Neon branch; never point a preview at production.
+4. Configure:
+   - `DATABASE_URL` — development branch connection string.
+   - `NEON_AUTH_BASE_URL` and a random `NEON_AUTH_COOKIE_SECRET` (32+ characters).
+   - `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`.
+   - Admin values described below.
+   - `PAYSTACK_SECRET_KEY` and `NEXT_PUBLIC_SITE_URL` when enabling checkout.
+5. Install and run:
 
 ```bash
 npm install
@@ -30,48 +39,61 @@ npm run dev
 
 ## Admin setup
 
-Generate a password hash locally (never send your password to ChatGPT):
+Generate the password hash locally; never send your password to ChatGPT or commit it:
 
 ```bash
 ADMIN_PASSWORD='use-a-strong-unique-password' npm run admin:hash
 ```
 
-Copy the resulting `scrypt$...` string into `ADMIN_PASSWORD_HASH`, set `ADMIN_EMAIL`, and set `ADMIN_SESSION_SECRET` to a random secret with at least 32 characters.
+Set the resulting `scrypt$...` value as `ADMIN_PASSWORD_HASH`, set `ADMIN_EMAIL`, and set `ADMIN_SESSION_SECRET` to a separate random secret with at least 32 characters.
 
-Open `/admin-login` to sign in. Admin routes check the signed server-side session; product, inventory, order, coupon, campaign and image mutations are server-authorized.
+Open `/admin-login`. Admin pages and mutation APIs independently verify the signed server-side session.
 
-## Product identity and price verification
+## Product identity and pricing
 
-- New products start as drafts, with zero stock and an unverified price.
-- Existing imported catalogue records remain drafts.
-- Do not publish a product until its exact identity and its own comparable market price have been checked.
-- A verified price requires a source URL and research notes.
-- Fixed prices are stored in minor units (kobo); the admin editor accepts Naira.
-- The shop only shows products with active publication status and an active variant with a price.
-- Product image uploads require Cloudinary configuration.
+- The imported catalogue contains 105 draft products and 105 images.
+- All 105 development product images have been transferred to Cloudinary; the development database now points to their Cloudinary delivery URLs.
+- All imported products remain unpublished. No product price is marked verified.
+- Each product must be visually identified and priced individually against comparable market listings. Do not apply one category-wide price to multiple products.
+- A price can be marked verified only with an exact identity match, individual price, public source URL and research notes.
+- Prices are stored in minor units (kobo); the admin editor accepts Naira.
+- Storefront, cart and checkout queries all enforce both identity verification and price verification, even if a database record is manually changed.
 
-The individual price-review columns are documented in `migrations/001_individual_price_verification.sql`. The asset category correction is documented in `migrations/002_correct_jersey_asset_categories.sql`. These migrations were applied to the VÉNRO development branch only.
+## Database migrations
 
-## Payments
+SQL files are in `migrations/`:
 
-Configure `PAYSTACK_SECRET_KEY` and `NEXT_PUBLIC_SITE_URL` in the deployment environment. Set the Paystack webhook URL to:
+- `001_individual_price_verification.sql` — identity and individual price-review fields.
+- `002_admin_operations.sql` — review, shipping-zone and store-settings tables.
+- `002_correct_jersey_asset_categories.sql` — catalog category correction for the identified jersey asset.
+- `003_checkout_discounts.sql` — order coupon-code tracking.
+- `004_product_media.sql` — product image ordering index.
+
+The development branch has the relevant migrations applied. Re-check each migration against the target branch before applying; do not run them against production without an explicit production cutover plan.
+
+## Payments and delivery
+
+Set `PAYSTACK_SECRET_KEY` and `NEXT_PUBLIC_SITE_URL` in the server environment. Configure the Paystack webhook at:
 
 ```
 https://YOUR_DOMAIN/api/paystack/webhook
 ```
 
-The server initializes transactions, verifies successful payments directly with Paystack, checks the amount and currency against the stored order, and validates webhook signatures. A verified payment with a stock conflict is flagged for manual inventory review rather than silently overselling.
+The server initializes transactions, verifies payments directly with Paystack, checks the paid amount and currency against the stored order, validates webhook signatures and settles inventory idempotently. A stock conflict after successful payment is flagged for manual review rather than silently overselling.
+
+Checkout requires an active Nigerian delivery zone. Configure state coverage and rates in Admin → Shipping before enabling orders. Coupon redemptions are counted only after a successful verified payment.
 
 ## Render deployment
 
-The repository includes `render.yaml`. Create a Render Web Service from this repository and configure the environment variables from `.env.example` in the Render dashboard. Use the Neon **development** connection for preview/testing. Do not point the service at production until the application has been reviewed and tested.
+The repository includes `render.yaml`. Create the Render Web Service from this repository and configure every secret in the Render dashboard. The health check is `/api/health` and expects a working database connection.
 
-## Important deployment requirements
+A production deployment is not considered ready until the database, Neon Auth, Cloudinary, admin credentials, shipping zones, Paystack and the public site URL are configured and a complete end-to-end order has been tested.
 
-- Configure the correct production domain in `NEXT_PUBLIC_SITE_URL`.
-- Rotate any credentials that have previously been exposed in chat or logs before deployment.
-- Add Paystack live credentials only in Render's secret environment settings.
-- Add Cloudinary API credentials only in Render's secret environment settings.
-- Configure a secure admin email, password hash and random session secret.
-- Run a complete preview deployment and payment test before enabling live sales.
-- No production database or production payment credentials are included in this repository.
+## Security and release requirements
+
+- Rotate any credentials previously exposed in chat or logs.
+- Keep all secret values in Render's environment settings, never in source control.
+- Use a dedicated production Neon branch and separate production credentials.
+- Configure custom SMTP and verify the Neon Auth production checklist before customer launch.
+- Add Paystack live credentials only after successful test-mode checkout and webhook verification.
+- Do not enable live sales until product identity, image, price and stock are confirmed item by item.
