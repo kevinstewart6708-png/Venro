@@ -17,7 +17,8 @@
     "@react-three/fiber": "^9.1.0",
     "@react-three/drei": "^10.0.4",
     "three": "^0.174.0",
-    "pg": "^8.13.3"
+    "pg": "^8.13.3",
+    "cloudinary": "^2.6.1"
   },
   "devDependencies": {
     "@types/node": "^22.13.10",
