@@ -1,8 +1,10 @@
 import {NextRequest} from "next/server";
-import {auth} from "@/lib/auth/server";
+import {auth,getNeonAuth} from "@/lib/auth/server";
 export const runtime="nodejs";
-export const GET=(request:NextRequest)=>auth.handler().GET(request);
-export const POST=(request:NextRequest)=>auth.handler().POST(request);
-export const PUT=(request:NextRequest)=>auth.handler().PUT(request);
-export const PATCH=(request:NextRequest)=>auth.handler().PATCH(request);
-export const DELETE=(request:NextRequest)=>auth.handler().DELETE(request);
+type AuthHandlerSet=ReturnType<ReturnType<typeof getNeonAuth>["handler"]>;
+type HandlerContext=Parameters<AuthHandlerSet["GET"]>[1];
+export const GET=(request:NextRequest,context:HandlerContext)=>auth.handler().GET(request,context);
+export const POST=(request:NextRequest,context:HandlerContext)=>auth.handler().POST(request,context);
+export const PUT=(request:NextRequest,context:HandlerContext)=>auth.handler().PUT(request,context);
+export const PATCH=(request:NextRequest,context:HandlerContext)=>auth.handler().PATCH(request,context);
+export const DELETE=(request:NextRequest,context:HandlerContext)=>auth.handler().DELETE(request,context);
