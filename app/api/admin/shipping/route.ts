@@ -1,0 +1,5 @@
+import {NextRequest,NextResponse} from "next/server";
+import {isAdmin} from "@/lib/auth";
+import {query} from "@/lib/db";
+export const runtime="nodejs";
+export async function POST(request:NextRequest){if(!await isAdmin())return NextResponse.json({error:"Unauthorized."},{status:401});const b=await request.json().catch(()=>({}));const name=typeof b.name==="string"?b.name.trim():"";const states=Array.isArray(b.states)?b.states.filter((x:unknown)=>typeof x==="string"&&x.trim()).map((x:string)=>x.trim()):[];const fee=Number(b.fee);const free=b.freeOver===null?null:Number(b.freeOver);if(name.length<2||!Number.isSafeInteger(fee)||fee<0||free!==null&&(!Number.isSafeInteger(free)||free<0))return NextResponse.json({error:"Enter a valid zone name and delivery rates."},{status:400});try{const rows=await query("INSERT INTO store_shipping_zones(name,country_code,states,fee_minor,free_over_minor) VALUES($1,'NG',$2,$3,$4) RETURNING id",[name,states,fee*100,free===null?null:free*100]);return NextResponse.json({ok:true,id:rows[0].id});}catch(error){return NextResponse.json({error:error instanceof Error?error.message:"Unable to save delivery zone."},{status:400});}}
