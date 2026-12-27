@@ -4,7 +4,7 @@ import {ContactShadows,Environment,PerspectiveCamera,Float} from "@react-three/d
 import {useRef} from "react";
 import * as THREE from "three";
 const obsidian=new THREE.MeshPhysicalMaterial({color:"#111713",metalness:.32,roughness:.31,clearcoat:.8,clearcoatRoughness:.22});
-const graphite=new THREE.MeshPhysicalMaterial({color:"#272e29",metalness:.24,roughness={.48}});
+const graphite=new THREE.MeshPhysicalMaterial({color:"#272e29",metalness:.24,roughness:.48});
 const chrome=new THREE.MeshStandardMaterial({color:"#aebbb1",metalness:.9,roughness:.2});
 const volt=new THREE.MeshStandardMaterial({color:"#c7ff36",metalness:.45,roughness:.28,emissive:"#526c12",emissiveIntensity:.35});
 const skin=new THREE.MeshPhysicalMaterial({color:"#777d74",metalness:.18,roughness:.38,clearcoat:.35});
