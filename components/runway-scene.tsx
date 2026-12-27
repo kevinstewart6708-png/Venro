@@ -1,9 +1,57 @@
 "use client";
 import {Canvas,useFrame} from "@react-three/fiber";
-import {ContactShadows,Environment,Float,PerspectiveCamera} from "@react-three/drei";
+import {ContactShadows,Environment,PerspectiveCamera,Float} from "@react-three/drei";
 import {useRef} from "react";
 import * as THREE from "three";
-function Mannequin(){const root=useRef<THREE.Group>(null);const leftLeg=useRef<THREE.Group>(null);const rightLeg=useRef<THREE.Group>(null);const leftArm=useRef<THREE.Group>(null);const rightArm=useRef<THREE.Group>(null);useFrame(({clock})=>{const t=clock.elapsedTime;if(root.current)root.current.position.y=Math.sin(t*2.2)*.045;if(leftLeg.current)leftLeg.current.rotation.x=Math.sin(t*2.2)*.32;if(rightLeg.current)rightLeg.current.rotation.x=-Math.sin(t*2.2)*.32;if(leftArm.current)leftArm.current.rotation.x=-Math.sin(t*2.2)*.2;if(rightArm.current)rightArm.current.rotation.x=Math.sin(t*2.2)*.2;});const chrome=new THREE.MeshStandardMaterial({color:"#aeb8ae",metalness:.82,roughness:.24});const dark=new THREE.MeshStandardMaterial({color:"#141a16",metalness:.3,roughness:.5});return <group ref={root} position={[0,-1.05,0]}><mesh position={[0,2.05,0]} castShadow material={chrome}><sphereGeometry args={[.22,32,32]}/></mesh><mesh position={[0,1.58,0]} castShadow material={dark}><capsuleGeometry args={[.28,.72,8,16]}/></mesh><mesh position={[0,1.1,.01]} material={chrome}><boxGeometry args={[.55,.1,.32]}/></mesh><group ref={leftArm} position={[-.34,1.78,0]}><mesh position={[0,-.37,0]} rotation={[0,0,-.12]} castShadow material={chrome}><capsuleGeometry args={[.095,.62,6,12]}/></mesh></group><group ref={rightArm} position={[.34,1.78,0]}><mesh position={[0,-.37,0]} rotation={[0,0,.12]} castShadow material={chrome}><capsuleGeometry args={[.095,.62,6,12]}/></mesh></group><group ref={leftLeg} position={[-.16,1.02,0]}><mesh position={[0,-.58,0]} castShadow material={dark}><capsuleGeometry args={[.12,.92,6,12]}/></mesh><mesh position={[0,-1.12,.1]} castShadow material={chrome}><boxGeometry args={[.23,.14,.42]}/></mesh></group><group ref={rightLeg} position={[.16,1.02,0]}><mesh position={[0,-.58,0]} castShadow material={dark}><capsuleGeometry args={[.12,.92,6,12]}/></mesh><mesh position={[0,-1.12,.1]} castShadow material={chrome}><boxGeometry args={[.23,.14,.42]}/></mesh></group></group>}
-function Runway(){return <group rotation={[-Math.PI/2,0,0]} position={[0,-1.15,0]}><mesh receiveShadow><planeGeometry args={[12,30]}/><meshStandardMaterial color="#111713" metalness={.35} roughness={.65}/></mesh>{Array.from({length:13},(_,i)=><mesh key={i} position={[(i-6)*.65,0,.01]}><boxGeometry args={[.008,30,.008]}/><meshBasicMaterial color="#c7ff36" transparent opacity={.18}/></mesh>)}{Array.from({length:20},(_,i)=><mesh key={i} position={[0,(i-8)*1.25,.012]}><boxGeometry args={[12,.008,.008]}/><meshBasicMaterial color="#c7ff36" transparent opacity={.12}/></mesh>)}</group>}
-function Scene(){return <><PerspectiveCamera makeDefault position={[0,1.15,6.8]} fov={36}/><ambientLight intensity={.7}/><spotLight position={[3,6,4]} intensity={85} angle={.42} penumbra={1} castShadow/><pointLight position={[-3,1,1]} color="#c7ff36" intensity={22}/><pointLight position={[2,2,-3]} color="#dce8e0" intensity={18}/><Runway/><Float speed={1.2} rotationIntensity={.025} floatIntensity={.1}><Mannequin/></Float><ContactShadows position={[0,-1.13,0]} opacity={.45} scale={8} blur={2.5}/><Environment preset="studio"/></>}
-export default function RunwayScene(){return <div className="three-runway"><Canvas shadows dpr={[1,1.6]} gl={{antialias:true,alpha:true}}><Scene/></Canvas><div className="runway-label">DIGITAL RUNWAY / 001</div></div>}
+const obsidian=new THREE.MeshPhysicalMaterial({color:"#111713",metalness:.32,roughness:.31,clearcoat:.8,clearcoatRoughness:.22});
+const graphite=new THREE.MeshPhysicalMaterial({color:"#272e29",metalness:.24,roughness:.48});
+const chrome=new THREE.MeshStandardMaterial({color:"#aebbb1",metalness:.9,roughness:.2});
+const volt=new THREE.MeshStandardMaterial({color:"#c7ff36",metalness:.45,roughness:.28,emissive:"#526c12",emissiveIntensity:.35});
+const skin=new THREE.MeshPhysicalMaterial({color:"#777d74",metalness:.18,roughness:.38,clearcoat:.35});
+function Segment({a,b,radius,material}:{a:[number,number,number];b:[number,number,number];radius:number;material:THREE.Material}){const start=new THREE.Vector3(...a);const end=new THREE.Vector3(...b);const direction=new THREE.Vector3().subVectors(end,start);const mesh=useRef<THREE.Mesh>(null);return <mesh ref={mesh} position={start.clone().add(end).multiplyScalar(.5)} quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),direction.clone().normalize())} material={material} castShadow><cylinderGeometry args={[radius*.84,radius,direction.length(),16,1]}/></mesh>}
+function FashionFigure(){const root=useRef<THREE.Group>(null);const leftLeg=useRef<THREE.Group>(null);const rightLeg=useRef<THREE.Group>(null);const leftArm=useRef<THREE.Group>(null);const rightArm=useRef<THREE.Group>(null);useFrame(({clock})=>{const t=clock.elapsedTime*1.55;if(root.current){root.current.position.y=-1.15+Math.abs(Math.sin(t*2))*.055;root.current.rotation.y=Math.sin(t*.45)*.035;}if(leftLeg.current)leftLeg.current.rotation.x=Math.sin(t)*.38;if(rightLeg.current)rightLeg.current.rotation.x=-Math.sin(t)*.38;if(leftArm.current)leftArm.current.rotation.x=-Math.sin(t)*.2;if(rightArm.current)rightArm.current.rotation.x=Math.sin(t)*.2;});
+return <group ref={root} position={[0,-1.15,0]}>
+  <group position={[0,2.22,0]}>
+    <mesh position={[0,.08,0]} scale={[.17,.24,.16]} material={skin} castShadow><sphereGeometry args={[1,32,32]}/></mesh>
+    <mesh position={[0,.27,-.015]} scale={[.19,.12,.18]} material={obsidian} castShadow><sphereGeometry args={[1,24,16]}/></mesh>
+    <mesh position={[0,-.19,0]} scale={[.075,.13,.075]} material={chrome}><cylinderGeometry args={[.07,.075,.18,16]}/></mesh>
+  </group>
+  <group position={[0,1.63,0]}>
+    <mesh scale={[.36,.49,.22]} material={obsidian} castShadow><cylinderGeometry args={[.25,.34,.88,32,1]}/></mesh>
+    <mesh position={[0,.26,.01]} scale={[1.08,.44,1]} material={graphite} castShadow><sphereGeometry args={[.34,32,20]}/></mesh>
+    <mesh position={[0,-.06,.224]} material={chrome}><boxGeometry args={[.34,.018,.012]}/></mesh>
+    <mesh position={[0,-.28,.22]} material={volt}><boxGeometry args={[.11,.035,.012]}/></mesh>
+    <mesh position={[-.18,-.12,.18]} material={graphite}><boxGeometry args={[.12,.15,.035]}/></mesh>
+    <mesh position={[.18,-.12,.18]} material={graphite}><boxGeometry args={[.12,.15,.035]}/></mesh>
+  </group>
+  <group ref={leftArm} position={[-.35,1.91,0]}>
+    <mesh position={[-.045,-.2,0]} rotation={[0,0,-.18]} material={obsidian} castShadow><capsuleGeometry args={[.105,.36,8,16]}/></mesh>
+    <mesh position={[-.11,-.53,.01]} rotation={[0,0,-.08]} material={graphite} castShadow><capsuleGeometry args={[.075,.32,8,16]}/></mesh>
+    <mesh position={[-.12,-.75,.035]} scale={[.075,.11,.065]} material={skin} castShadow><sphereGeometry args={[1,16,12]}/></mesh>
+    <mesh position={[-.06,-.06,0]} rotation={[0,0,-.18]} material={graphite}><boxGeometry args={[.24,.16,.24]}/></mesh>
+  </group>
+  <group ref={rightArm} position={[.35,1.91,0]}>
+    <mesh position={[.045,-.2,0]} rotation={[0,0,.18]} material={obsidian} castShadow><capsuleGeometry args={[.105,.36,8,16]}/></mesh>
+    <mesh position={[.11,-.53,.01]} rotation={[0,0,.08]} material={graphite} castShadow><capsuleGeometry args={[.075,.32,8,16]}/></mesh>
+    <mesh position={[.12,-.75,.035]} scale={[.075,.11,.065]} material={skin} castShadow><sphereGeometry args={[1,16,12]}/></mesh>
+    <mesh position={[.06,-.06,0]} rotation={[0,0,.18]} material={graphite}><boxGeometry args={[.24,.16,.24]}/></mesh>
+  </group>
+  <group ref={leftLeg} position={[-.16,1.15,0]}>
+    <mesh position={[0,-.36,0]} material={obsidian} castShadow><capsuleGeometry args={[.135,.48,8,16]}/></mesh>
+    <mesh position={[0,-.82,.015]} material={graphite} castShadow><capsuleGeometry args={[.105,.42,8,16]}/></mesh>
+    <mesh position={[0,-1.1,.095]} material={obsidian} castShadow><boxGeometry args={[.23,.16,.4]}/></mesh>
+    <mesh position={[0,-1.025,.2]} material={chrome}><boxGeometry args={[.12,.025,.015]}/></mesh>
+    <mesh position={[0,-.62,.11]} material={volt}><boxGeometry args={[.12,.025,.018]}/></mesh>
+  </group>
+  <group ref={rightLeg} position={[.16,1.15,0]}>
+    <mesh position={[0,-.36,0]} material={obsidian} castShadow><capsuleGeometry args={[.135,.48,8,16]}/></mesh>
+    <mesh position={[0,-.82,.015]} material={graphite} castShadow><capsuleGeometry args={[.105,.42,8,16]}/></mesh>
+    <mesh position={[0,-1.1,.095]} material={obsidian} castShadow><boxGeometry args={[.23,.16,.4]}/></mesh>
+    <mesh position={[0,-1.025,.2]} material={chrome}><boxGeometry args={[.12,.025,.015]}/></mesh>
+    <mesh position={[0,-.62,.11]} material={volt}><boxGeometry args={[.12,.025,.018]}/></mesh>
+  </group>
+  <mesh position={[0,1.02,-.03]} material={chrome}><boxGeometry args={[.04,.04,.04]}/></mesh>
+</group>}
+function Runway(){return <group rotation={[-Math.PI/2,0,0]} position={[0,-1.16,0]}><mesh receiveShadow><planeGeometry args={[13,32]}/><meshStandardMaterial color="#111713" metalness={.48} roughness:.48/></mesh>{Array.from({length:19},(_,i)=><mesh key={"v"+i} position={[(i-9)*.68,0,.012]}><boxGeometry args={[.009,32,.009]}/><meshBasicMaterial color="#c7ff36" transparent opacity={i===9?.45:.12}/></mesh>)}{Array.from({length:28},(_,i)=><mesh key={"h"+i} position={[0,(i-10)*1.1,.014]}><boxGeometry args={[13,.009,.009]}/><meshBasicMaterial color="#c7ff36" transparent opacity:.1/></mesh>)}</group>}
+function Scene(){return <><PerspectiveCamera makeDefault position={[0,1.2,7.1]} fov={33}/><ambientLight intensity={.6}/><spotLight position={[3,7,4]} intensity={95} angle={.38} penumbra={.9} castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024}/><spotLight position={[-3,4,-1]} intensity={55} color="#c7ff36" angle={.55} penumbra={1}/><pointLight position={[2,2,-3]} color="#e8f1e8" intensity={22}/><Runway/><Float speed={.7} rotationIntensity={.015} floatIntensity={.025}><FashionFigure/></Float><ContactShadows position={[0,-1.145,0]} opacity={.55} scale={8} blur={2.4}/><Environment preset="studio"/></>}
+export default function RunwayScene(){return <div className="three-runway"><Canvas shadows dpr={[1,1.5]} gl={{antialias:true,alpha:true,powerPreference:"high-performance"}}><Scene/></Canvas><div className="runway-label">DIGITAL RUNWAY / 001</div></div>}
