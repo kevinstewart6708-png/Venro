@@ -1,0 +1,5 @@
+import {NextRequest,NextResponse} from "next/server";
+import {isAdmin} from "@/lib/auth";
+import {query} from "@/lib/db";
+export const runtime="nodejs";
+export async function POST(request:NextRequest){if(!await isAdmin())return NextResponse.json({error:"Unauthorized."},{status:401});const b=await request.json().catch(()=>({}));const title=typeof b.title==="string"?b.title.trim():"";const slug=typeof b.slug==="string"?b.slug.trim().toLowerCase():"";const eyebrow=typeof b.eyebrow==="string"?b.eyebrow.trim():null;const body=typeof b.body==="string"?b.body.trim():null;if(title.length<3||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))return NextResponse.json({error:"Enter a campaign title and valid URL slug."},{status:400});try{const rows=await query("INSERT INTO store_campaigns(title,slug,eyebrow,body,status) VALUES($1,$2,$3,$4,'draft') RETURNING id",[title,slug,eyebrow,body]);return NextResponse.json({ok:true,id:rows[0].id});}catch(error){return NextResponse.json({error:error instanceof Error?error.message:"Unable to create campaign."},{status:400});}}
