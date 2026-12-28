@@ -8,13 +8,15 @@ type Props={src:string|null|undefined;alt:string;fill?:boolean;sizes?:string;pri
 function cloudinaryDeliveryUrl(source:string,width:number){
  const uploadMarker="/image/upload/";
  const uploadIndex=source.indexOf(uploadMarker);
- const versionMatch=source.match(/\\/v\\d+\\//);
- if(uploadIndex<0||!versionMatch||versionMatch.index===undefined)return source;
- const versionIndex=versionMatch.index;
- const prefix=source.slice(0,versionIndex);
+ if(uploadIndex<0)return source;
+ const versionIndex=source.indexOf("/v",uploadIndex+uploadMarker.length);
+ if(versionIndex<0)return source;
+ const nextSlash=source.indexOf("/",versionIndex+2);
+ if(nextSlash<0||!/^\\d+$/.test(source.slice(versionIndex+2,nextSlash)))return source;
+ const prefix=source.slice(0,versionIndex+1);
  const suffix=source.slice(versionIndex+1);
- const hasFormat=/\\/f_auto(?:,|\\/)/.test(prefix);
- const hasQuality=/\\/q_auto(?:,|\\/)/.test(prefix);
+ const hasFormat=prefix.includes("/f_auto");
+ const hasQuality=prefix.includes("/q_auto");
  const transforms=[...(hasFormat?[]:["f_auto"]),...(hasQuality?[]:["q_auto"]),"w_"+width,"c_limit"];
  return prefix+transforms.join(",")+"/"+suffix;
 }
