@@ -44,6 +44,14 @@ export default function PwaLaunchScreen() {
       <div className="venro-launch-grain" aria-hidden="true" />
       <div className="venro-launch-content">
         <span className="venro-launch-overline">A NEW UNIFORM FOR MOVEMENT</span>
+        <div className="venro-launch-emblem" aria-hidden="true">
+          <svg viewBox="0 0 120 132" role="presentation">
+            <path className="venro-launch-v-shadow" d="M15 13 L54 112 Q60 126 66 112 L105 13" />
+            <path className="venro-launch-v-main" d="M15 13 L54 112 Q60 126 66 112 L105 13" />
+            <path className="venro-launch-v-cut" d="M60 104 L60 119" />
+          </svg>
+          <span className="venro-launch-emblem-glint" />
+        </div>
         <div className="venro-launch-wordmark" aria-label="VÉNRO">VÉNRO</div>
         <span className="venro-launch-rule" aria-hidden="true"><i /></span>
         <div className="venro-launch-bottom">
