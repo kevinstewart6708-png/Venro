@@ -27,6 +27,8 @@ export default function RunwayLookbook({products}:{products:Piece[]}){
  const look=looks[active]??looks[0];
  const selected=look.pieces.map(p=>({piece:p,variant:p.variants.find(v=>v.id===sizes[p.id])??p.variants[0]})).filter(x=>x.variant);
  const total=selected.reduce((n,x)=>n+Number(x.variant.price_minor),0);
+ const currencies=Array.from(new Set(selected.map(x=>x.variant.currency||"NGN")));
+ const totalLabel=currencies.length===1?money(String(total),currencies[0]):"Shown per item";
  const go=(d:number)=>{setActive(i=>(i+d+looks.length)%looks.length);setHot(0);setStatus("");};
  const add=async(piece:Piece)=>{
   const variant=piece.variants.find(v=>v.id===sizes[piece.id])??piece.variants[0];if(!variant)return;
@@ -60,7 +62,7 @@ export default function RunwayLookbook({products}:{products:Piece[]}){
      <div className="runway-info"><small>{piece.category??"VÉNRO"}</small><Link href={"/product/"+piece.slug}>{piece.name}</Link><strong>{variant?money(variant.price_minor,variant.currency):"Unavailable"}</strong><label><span>Size / colour</span><select aria-label={"Choose size or colour for "+piece.name} value={variant?.id??""} onChange={e=>setSizes(old=>({...old,[piece.id]:e.target.value}))}>{piece.variants.map(v=><option key={v.id} value={v.id}>{[v.size,v.color].filter(Boolean).join(" / ")||"One size"} · {v.stock_quantity} available</option>)}</select></label></div>
      <button type="button" className="runway-add" onClick={()=>add(piece)} disabled={busy||!variant} aria-label={"Add "+piece.name+" to bag"}>+</button>
     </article>})}</div>
-    <div className="runway-bundle"><div className="runway-total"><span>Selected pieces</span><strong>{money(String(total),selected[0]?.variant.currency??"NGN")}</strong></div><p>Choose your sizes, then add the pieces you want.</p><button type="button" onClick={addAll} disabled={busy||!selected.length}>{busy?"Adding…":"Add all pieces to bag"} <span>↗</span></button><div className="runway-status" role="status" aria-live="polite">{status}</div></div>
+    <div className="runway-bundle"><div className="runway-total"><span>Selected pieces</span><strong>{totalLabel}</strong></div><p>Choose your sizes, then add the pieces you want.</p><button type="button" onClick={addAll} disabled={busy||!selected.length}>{busy?"Adding…":"Add all pieces to bag"} <span>↗</span></button><div className="runway-status" role="status" aria-live="polite">{status}</div></div>
    </aside>
   </div>
  </section>;
