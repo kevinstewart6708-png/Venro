@@ -1819,3 +1819,27 @@ html.venro-standalone{scroll-padding-top:76px;scroll-padding-bottom:calc(82px + 
 @media(max-width:760px) and (prefers-reduced-motion:reduce){
   html.venro-standalone .venro-app-bar a,html.venro-standalone button,html.venro-standalone .cta{transition:none}
 }
+
+
+/* Refined floating support control + header-matched PWA navigation. */
+@media(max-width:760px){
+  .venro-support-launch{right:16px;bottom:calc(88px + env(safe-area-inset-bottom));width:50px;height:50px;min-height:50px;padding:0;justify-content:center;gap:0;border-radius:50%;border:1px solid rgba(230,237,232,.28);background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.06)),rgba(18,24,20,.94);box-shadow:0 10px 30px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.18);backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%)}
+  .venro-support-launch-icon{width:100%;height:100%;border:0;background:transparent;font-size:0}
+  .venro-support-launch-icon svg{display:block}
+  .venro-support-launch-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .venro-support-panel{right:10px;bottom:calc(150px + env(safe-area-inset-bottom));width:calc(100vw - 20px);height:min(620px,calc(100dvh - 190px - env(safe-area-inset-bottom)));border-radius:22px}
+}
+@media(max-width:760px){
+  html.venro-standalone .venro-app-bar{left:12px;right:12px;bottom:calc(9px + env(safe-area-inset-bottom));min-height:66px;padding:7px 7px 8px;border:1px solid rgba(231,238,232,.17);border-radius:22px;background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.035)),rgba(17,22,19,.88);box-shadow:0 14px 42px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(28px) saturate(175%);-webkit-backdrop-filter:blur(28px) saturate(175%)}
+  html.venro-standalone body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+  html.venro-standalone .page-transition{padding-bottom:calc(98px + env(safe-area-inset-bottom))}
+  html.venro-standalone .venro-app-bar a{border-radius:15px;gap:5px}
+  html.venro-standalone .venro-app-bar a.is-active{color:#f4f5f1;background:rgba(235,242,235,.095)}
+  html.venro-standalone .venro-app-bar a.is-active .venro-app-bar-icon:after{display:none}
+}
+@media(max-width:760px) and (prefers-reduced-transparency:reduce){
+  html.venro-standalone .venro-app-bar{background:#141a16}
+  .venro-support-launch{backdrop-filter:none;-webkit-backdrop-filter:none;background:#18201b}
+}
+:root[data-theme="light"] .venro-support-launch{color:#172019}
+@media(max-width:760px){:root[data-theme="light"] .venro-support-launch{background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(235,241,236,.9));border-color:rgba(20,35,25,.18);box-shadow:0 10px 28px rgba(20,35,25,.18)}}
