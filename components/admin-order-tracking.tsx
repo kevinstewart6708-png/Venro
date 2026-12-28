@@ -1,0 +1,7 @@
+"use client";
+import {useState} from "react";
+export default function AdminOrderTracking({orderId,initialCarrier,initialTracking}:{orderId:string;initialCarrier:string|null;initialTracking:string|null}){
+ const [carrier,setCarrier]=useState(initialCarrier??"");const [tracking,setTracking]=useState(initialTracking??"");const [busy,setBusy]=useState(false);const [message,setMessage]=useState("");
+ async function save(e:React.FormEvent){e.preventDefault();setBusy(true);setMessage("");try{const r=await fetch("/api/admin/orders/"+orderId,{method:"PATCH",headers:{"content-type":"application/json"},body:JSON.stringify({carrier,trackingNumber:tracking})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Unable to save tracking");setMessage("Tracking details saved.");}catch(error){setMessage(error instanceof Error?error.message:"Unable to save tracking");}finally{setBusy(false);}}
+ return <form onSubmit={save} className="admin-edit-form admin-tracking-form"><h2 className="serif account-subtitle">Shipment tracking.</h2><label>Delivery carrier<input value={carrier} onChange={e=>setCarrier(e.target.value)} placeholder="e.g. GIG Logistics, DHL, local dispatch"/></label><label>Tracking number<input value={tracking} onChange={e=>setTracking(e.target.value)} placeholder="Carrier tracking reference"/></label><button className="cta" disabled={busy||!carrier.trim()||!tracking.trim()}>{busy?"SAVING…":"SAVE TRACKING DETAILS ↗"}</button>{message&&<p className="muted" role="status">{message}</p>}</form>;
+}
