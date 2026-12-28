@@ -77,6 +77,15 @@ export async function PATCH(request:NextRequest,{params}:{params:Promise<{id:str
     );
    }
 
+   const auditReview=identityRevoked&&target.price_review_status==="verified"?"researching":nextReview;
+   if(evidenceChanged||auditReview!==target.price_review_status){
+    const reason=changedPrice?"Suggested price changed":changedSource?"Comparator URL changed":changedNotes?"Price research notes changed":identityRevoked?"Product identity approval withdrawn":"Price review status changed";
+    await client.query(
+     "INSERT INTO store_price_audit(variant_id,previous_price_minor,new_price_minor,previous_source_url,new_source_url,previous_review_status,new_review_status,changed_by,reason) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9)",
+     [target.id,Number(target.price_minor),nextPrice,target.price_source_url??null,nextSource||null,target.price_review_status,auditReview,process.env.ADMIN_EMAIL??"store admin",reason]
+    );
+   }
+
    const approvedSiblings=await client.query<{count:string}>(
     "SELECT count(*)::text AS count FROM product_variants WHERE product_id=$1 AND id<>$2 AND is_active=true AND price_review_status='verified'",
     [id,target.id]
