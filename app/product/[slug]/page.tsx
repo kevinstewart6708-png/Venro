@@ -9,7 +9,7 @@ import ProductGallery from "@/components/product-gallery";
 import RecentlyViewed,{RecentlyViewedTracker} from "@/components/recently-viewed";
 import {SaveProductButton} from "@/components/saved-products";
 import Image from "next/image";
-type Product={id:string;name:string;slug:string;description:string|null;material_details:string|null;fit_notes:string|null;size_guide:string|null;care_instructions:string|null;origin_details:string|null;category:string|null;image_url:string|null;price_minor:string;currency:string;sku:string|null};
+type Product={id:string;name:string;slug:string;description:string|null;material_details:string|null;fit_notes:string|null;size_guide:string|null;care_instructions:string|null;origin_details:string|null;category:string|null;image_url:string|null;price_minor:string|null;currency:string;sku:string|null;price_verified:boolean};
 type Variant={id:string;size:string|null;color:string|null;stock_quantity:number;price_minor:string;currency:string};
 type Media={id:string;secure_url:string;alt_text:string|null;is_primary:boolean};
 type Review={id:string;rating:number;title:string|null;body:string;created_at:string};
@@ -17,7 +17,7 @@ type Related={id:string;name:string;slug:string;category:string|null;image_url:s
 export const dynamic="force-dynamic";
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{
  const {slug}=await params;
- const rows=await query<{name:string;description:string|null;image_url:string|null}>(`SELECT p.name,p.description,(SELECT secure_url FROM product_images WHERE product_id=p.id ORDER BY is_primary DESC,sort_order LIMIT 1) image_url FROM products p JOIN product_variants v ON v.product_id=p.id AND v.is_active AND v.price_review_status='verified' WHERE p.slug=$1 AND p.status='active' AND p.identity_verified=true LIMIT 1`,[slug]);
+ const rows=await query<{name:string;description:string|null;image_url:string|null}>(`SELECT p.name,p.description,(SELECT secure_url FROM product_images WHERE product_id=p.id ORDER BY is_primary DESC,sort_order LIMIT 1) image_url FROM products p WHERE p.slug=$1 AND p.status='active' LIMIT 1`,[slug]);
  const product=rows[0];if(!product)return {title:"Piece not found"};
  const description=(product.description??"Discover this VÉNRO piece. Designed for movement and defined by culture.").slice(0,160);
  return {title:product.name,description,openGraph:{title:product.name,description,images:product.image_url?[{url:product.image_url}]:[]},twitter:{card:"summary_large_image",title:product.name,description,images:product.image_url?[product.image_url]:[]}};
@@ -25,7 +25,7 @@ export async function generateMetadata({params}:{params:Promise<{slug:string}>})
 export default async function ProductPage({params}:{params:Promise<{slug:string}>}){
  const {slug}=await params;if(!databaseConfigured())notFound();
  let product:Product[]=[];
- try{product=await query<Product>(`SELECT p.id,p.name,p.slug,p.description,p.material_details,p.fit_notes,p.size_guide,p.care_instructions,p.origin_details,c.name AS category,im.secure_url AS image_url,v.price_minor::text,v.currency::text,v.sku FROM products p LEFT JOIN store_categories c ON c.id=p.category_id JOIN LATERAL(SELECT price_minor,currency,sku FROM product_variants WHERE product_id=p.id AND is_active AND price_review_status='verified' ORDER BY created_at LIMIT 1) v ON true JOIN LATERAL(SELECT secure_url FROM product_images WHERE product_id=p.id ORDER BY is_primary DESC,sort_order LIMIT 1) im ON true WHERE p.slug=$1 AND p.status='active' AND p.identity_verified=true LIMIT 1`,[slug]);}catch{notFound();}
+ try{product=await query<Product>(`SELECT p.id,p.name,p.slug,p.description,p.material_details,p.fit_notes,p.size_guide,p.care_instructions,p.origin_details,c.name AS category,im.secure_url AS image_url,v.price_minor::text,v.currency::text,v.sku,COALESCE(v.price_review_status='verified',false) AS price_verified FROM products p LEFT JOIN store_categories c ON c.id=p.category_id LEFT JOIN LATERAL(SELECT price_minor,currency,sku,price_review_status FROM product_variants WHERE product_id=p.id AND is_active ORDER BY created_at LIMIT 1) v ON true JOIN LATERAL(SELECT secure_url FROM product_images WHERE product_id=p.id ORDER BY is_primary DESC,sort_order LIMIT 1) im ON true WHERE p.slug=$1 AND p.status='active' LIMIT 1`,[slug]);}catch{notFound();}
  if(!product.length)notFound();const p=product[0];
  const images=await query<Media>("SELECT id,secure_url,alt_text,is_primary FROM product_images WHERE product_id=$1 ORDER BY is_primary DESC,sort_order",[p.id]);
  const reviews=await query<Review>("SELECT id,rating,title,body,created_at FROM store_reviews WHERE product_id=$1 AND status='approved' ORDER BY created_at DESC LIMIT 6",[p.id]);
