@@ -6,6 +6,7 @@ A premium fashion-commerce storefront built with Next.js, React Three Fiber, Neo
 
 - Bespoke editorial direction: obsidian, chrome, ice white and volt; Bodoni Moda display paired with Manrope.
 - Interactive 3D runway hero showcasing floating product objects (sneaker, jersey and football), lighting and pointer-responsive movement.
+- Dedicated horizontal product runway: swipe or scroll sideways through the collection while the 3D objects track horizontal progress; the surrounding page remains normally vertically scrollable. Verified, published catalogue products can appear with their own product photography; the runway falls back to a clearly labelled 3D collection preview while the catalogue remains unpublished.
 - Editorial loading experience, smooth route-entry transitions, reduced-motion support and mobile-optimised sticky product actions.
 - Private recently viewed history and a saved-pieces shortlist stored on the shopper's device.
 - Full-screen product image zoom, visible size/colour availability, live shopping-bag count and an animated full-screen mobile navigation with live bag quantity.
@@ -19,7 +20,7 @@ A premium fashion-commerce storefront built with Next.js, React Three Fiber, Neo
 ## Operations
 
 - Protected admin sign-in with scrypt password hashes and signed HTTP-only session cookies.
-- Product creation and editing, per-product identity checks, individual price research workflow, size/colour variant studio, inventory, Cloudinary media upload and primary-image selection. The admin catalogue has live search, category and review filters, sortable prices, comparator links and editable Naira prices. Changing an approved price or its evidence automatically returns it to research and disables that variant until it is reviewed again.
+- Product creation and editing, per-product identity checks, individual price research workflow, size/colour variant studio, inventory, Cloudinary media upload and primary-image selection. The dedicated Admin → Media Library supports multi-image uploads, per-product assignment, upload progress, searchable catalogue media and primary-image selection; uploads use the authenticated server-side Cloudinary API and save the asset public ID and delivery URL in PostgreSQL. The admin catalogue has live search, category and review filters, sortable prices, comparator links and editable Naira prices. Changing an approved price or its evidence automatically returns it to research and disables that variant until it is reviewed again.
 - Order management with guarded partial/full Paystack refunds and refund webhooks, customer directory, coupon creation/activation, campaign drafts, payment ledger, delivery-zone controls, analytics, team access and store profile settings. Customer review submission is available only after a successful payment and delivered order; submissions remain pending until approved in Admin → Reviews.
 - Revenue reporting is based on successful payment records, not unverified order states.
 - Product publication is blocked unless the exact product identity and its own researched price are verified.
