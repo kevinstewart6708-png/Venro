@@ -1,6 +1,7 @@
 import {NextRequest,NextResponse} from "next/server";
 import {isAdmin} from "@/lib/auth";
 import {query,withTransaction} from "@/lib/db";
+import {sendCustomerPush} from "@/lib/push";
 export const runtime="nodejs";
 const transitions:Record<string,string[]>={pending:["confirmed","cancelled"],confirmed:["processing"],processing:["shipped"],shipped:["delivered"],delivered:[],cancelled:[],refunded:[]};
 const messages:Record<string,string>={confirmed:"Your payment has been confirmed and the order is being prepared.",processing:"Your order is being prepared for dispatch.",shipped:"Your order has been shipped.",delivered:"Your order has been delivered.",cancelled:"Your order has been cancelled."};
@@ -12,7 +13,7 @@ export async function PATCH(request:NextRequest,{params}:{params:Promise<{id:str
  const carrier=typeof body.carrier==="string"?body.carrier.trim().slice(0,100):null;
  const trackingNumber=typeof body.trackingNumber==="string"?body.trackingNumber.trim().slice(0,120):null;
  if(!status&&carrier===null&&trackingNumber===null)return NextResponse.json({error:"No order changes supplied."},{status:400});
- const current=await query<{status:string;shipping_carrier:string|null;tracking_number:string|null}>("SELECT status,shipping_carrier,tracking_number FROM store_orders WHERE id=$1",[id]);
+ const current=await query<{status:string;shipping_carrier:string|null;tracking_number:string|null;email:string;order_number:string}>("SELECT status,shipping_carrier,tracking_number,email,order_number FROM store_orders WHERE id=$1",[id]);
  if(!current.length)return NextResponse.json({error:"Order not found."},{status:404});
  if(status){
   if(!(transitions[current[0].status]??[]).includes(status))return NextResponse.json({error:"This order status transition is not allowed."},{status:409});
@@ -32,6 +33,8 @@ export async function PATCH(request:NextRequest,{params}:{params:Promise<{id:str
     await client.query("INSERT INTO store_order_events(order_id,event_type,message,customer_visible) VALUES($1,'tracking',$2,true)",[id,"Shipment tracking details have been added or updated."]);
    }
   });
+  if(status){const body=messages[status]??("Your order status is now "+status.replaceAll("_"," ")+".");void sendCustomerPush(current[0].email,{title:"VÉNRO order update",body,url:"/account/orders/"+id,tag:"venro-order-"+id});}
+  if(carrier!==null||trackingNumber!==null){void sendCustomerPush(current[0].email,{title:"Your VÉNRO delivery details are ready",body:"Tracking information has been added to order "+current[0].order_number+".",url:"/account/orders/"+id,tag:"venro-tracking-"+id});}
   return NextResponse.json({ok:true});
  }catch{return NextResponse.json({error:"Unable to save the order update."},{status:500});}
 }
