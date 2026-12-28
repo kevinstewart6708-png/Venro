@@ -1,5 +1,5 @@
-import SiteHeader from "@/components/site-header";
 "use client";
+import SiteHeader from "@/components/site-header";
 import Link from "next/link";
 import {useEffect,useState} from "react";
 type BagItem={id:string;name:string;sku:string;quantity:number;price_minor:string;currency:string};
