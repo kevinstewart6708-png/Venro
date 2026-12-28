@@ -2661,3 +2661,20 @@ html.venro-standalone{scroll-padding-top:76px;scroll-padding-bottom:calc(82px + 
  .appearance-switch>span{width:100%;padding:0 0 3px}
  .appearance-switch button{min-height:40px;padding:0 17px}
 }
+
+
+/* Animated, accessible push-notification control on the customer account page. */
+.member-notifications{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:18px 0 28px;padding:22px 24px;border:1px solid var(--glass-border);border-radius:16px;background:var(--surface)}
+.member-notifications h2{margin:8px 0 5px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(23px,3vw,30px);font-weight:400;letter-spacing:-.025em}
+.member-notifications h2 span{color:var(--volt)}
+.member-notifications p{margin:0;color:var(--muted);font-size:11px;line-height:1.7}
+.member-notification-feedback{display:block;margin-top:8px;color:var(--muted);font-size:10px;line-height:1.6}
+.notification-toggle{position:relative;display:flex;align-items:center;justify-content:flex-end;flex:0 0 104px;width:104px;height:48px;padding:4px 9px 4px 4px;border:1px solid var(--glass-border);border-radius:999px;background:var(--surface-soft);color:var(--muted);cursor:pointer;transition:background .28s ease,border-color .28s ease,box-shadow .28s ease}
+.notification-toggle-knob{position:absolute;left:4px;top:4px;width:38px;height:38px;border-radius:50%;background:var(--paper);box-shadow:0 2px 8px #0002;transition:transform .32s cubic-bezier(.2,.8,.2,1),background .28s ease}
+.notification-toggle-state{font-size:9px;font-weight:800;letter-spacing:.12em;transition:color .2s ease}
+.notification-toggle.is-on{justify-content:flex-start;padding:4px 4px 4px 52px;border-color:var(--volt);background:var(--volt);color:var(--ink);box-shadow:0 5px 20px color-mix(in srgb,var(--volt) 18%,transparent)}
+.notification-toggle.is-on .notification-toggle-knob{transform:translateX(56px);background:var(--ink)}
+.notification-toggle:disabled{opacity:.65;cursor:wait}
+.notification-toggle:focus-visible{outline:2px solid var(--volt);outline-offset:4px}
+@media(max-width:600px){.member-notifications{gap:14px;margin:14px 0 22px;padding:18px;border-radius:14px}.member-notifications p{max-width:250px}.notification-toggle{flex-basis:96px;width:96px;height:44px}.notification-toggle-knob{width:34px;height:34px}.notification-toggle.is-on .notification-toggle-knob{transform:translateX(52px)}}
+@media(prefers-reduced-motion:reduce){.notification-toggle,.notification-toggle-knob,.notification-toggle-state{transition:none}}
