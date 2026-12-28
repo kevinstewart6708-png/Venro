@@ -1,5 +1,6 @@
 "use client";
 import {useState} from "react";
+import Link from "next/link";
 type Variant={id:string;size:string|null;color:string|null;stock_quantity:number;price_minor:string;currency:string};
 export default function ProductPurchase({variants,sizeGuide,pricePending=false}:{variants:Variant[];sizeGuide?:string|null;pricePending?:boolean}){
  const [selected,setSelected]=useState(variants.find(v=>v.stock_quantity>0)?.id??variants[0]?.id??"");
@@ -51,7 +52,7 @@ export default function ProductPurchase({variants,sizeGuide,pricePending=false}:
   </form>}
   <div className="quantity-row"><span className="eyebrow">Quantity</span><div><button type="button" onClick={()=>setQuantity(q=>Math.max(1,q-1))} aria-label="Decrease quantity" disabled={quantity<=1}>−</button><span>{quantity}</span><button type="button" onClick={()=>setQuantity(q=>Math.min(current?.stock_quantity??1,10,q+1))} aria-label="Increase quantity" disabled={!current||quantity>=Math.min(current.stock_quantity,10)}>+</button></div></div>
   <button type="button" className="cta" onClick={add} disabled={busy||unavailable}>{unavailable?"Unavailable":busy?"Adding…":"Add to bag"}</button>
-  {message&&<p role="status" className="muted" style={{fontSize:12}}>{message}</p>}
+  {message&&<p role="status" className="purchase-feedback" style={{fontSize:12}}>{message==="Added to your bag."?<>Added to your bag. <Link href="/cart">View your bag ↗</Link></>:message}</p>}
   <p className="muted" style={{fontSize:11}}>Stock is checked again when your bag is updated.</p>
   <div className="purchase-sticky"><div><small>Your selection</small><strong>{price||"Price on request"}{pricePending&&<small className="provisional-price-note">Provisional price</small>}</strong></div><button type="button" onClick={add} disabled={busy||unavailable}>{unavailable?"Unavailable":busy?"Adding…":"Add to bag"}</button></div>
   {guideOpen&&<div className="size-guide-modal" role="dialog" aria-modal="true" aria-labelledby="size-guide-title" onClick={()=>setGuideOpen(false)}><section onClick={e=>e.stopPropagation()}><button type="button" className="size-guide-close" onClick={()=>setGuideOpen(false)} aria-label="Close size guide">Close ×</button><div className="eyebrow">Fit notes</div><h2 className="serif" id="size-guide-title">The right fit</h2><p>{sizeGuide}</p><small>Use the product-specific guidance above. If measurements are not supplied, contact VÉNRO before ordering rather than guessing your size.</small></section></div>}
