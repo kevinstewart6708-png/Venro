@@ -5,7 +5,7 @@ A premium fashion-commerce storefront built with Next.js, React Three Fiber, Neo
 ## Product experience
 
 - Bespoke editorial direction: obsidian, chrome, ice white and volt; Bodoni Moda display paired with Manrope.
-- Interactive 3D runway hero with a procedural sculptural fashion figure, animated walk cycle, lighting and pointer-responsive movement.
+- Interactive 3D runway hero showcasing floating product objects (sneaker, jersey and football), lighting and pointer-responsive movement.
 - Responsive storefront, curated featured-product section, catalogue search/filter/sort, product detail and variant-specific pricing.
 - Guest shopping bag backed by PostgreSQL, stock checks, delivery-zone pricing, discount validation and Paystack checkout.
 - Customer registration/sign-in through Neon Managed Auth, private order history and order detail pages.
