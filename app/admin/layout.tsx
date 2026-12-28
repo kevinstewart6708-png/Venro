@@ -6,13 +6,12 @@ import AdminLogout from "@/components/admin-logout";
 import AdminMobileNav from "@/components/admin-mobile-nav";
 import ThemeToggle from "@/components/theme-toggle";
 
-const links=[
-  ["Overview","/admin"],["Products","/admin/products"],["Orders","/admin/orders"],["Support","/admin/support"],
-  ["Inventory","/admin/inventory"],["Media","/admin/media"],["Customers","/admin/customers"],
-  ["Discounts","/admin/discounts"],["Campaigns","/admin/campaigns"],["Analytics","/admin/analytics"],
-  ["Payments","/admin/payments"],["Shipping","/admin/shipping"],["Reviews","/admin/reviews"],
-  ["Loyalty","/admin/loyalty"],["Stock alerts","/admin/stock-alerts"],["Settings","/admin/settings"],
-  ["Staff","/admin/staff"]
+const linkGroups=[
+ {label:"WORKSPACE",items:[["Overview","/admin"],["Orders","/admin/orders"],["Support","/admin/support"]]},
+ {label:"CATALOGUE",items:[["Products","/admin/products"],["Inventory","/admin/inventory"],["Media library","/admin/media"],["Stock alerts","/admin/stock-alerts"]]},
+ {label:"CLIENTS",items:[["Customers","/admin/customers"],["Reviews","/admin/reviews"],["Loyalty","/admin/loyalty"]]},
+ {label:"GROWTH",items:[["Discounts","/admin/discounts"],["Campaigns","/admin/campaigns"],["Analytics","/admin/analytics"]]},
+ {label:"OPERATIONS",items:[["Payments","/admin/payments"],["Shipping","/admin/shipping"],["Staff & access","/admin/staff"],["Settings","/admin/settings"]]}
 ];
 
 export default async function AdminLayout({children}:{children:React.ReactNode}){
