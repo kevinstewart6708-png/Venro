@@ -937,3 +937,26 @@ button,.cta,.producttile,.category,.recently-viewed-card{transition:transform .1
  .member-profile-foot{align-items:flex-start;flex-direction:column;gap:8px}
  .member-edit-form{grid-template-columns:1fr}
 }
+
+/* Manual transfer checkout */
+.checkout-payment-method{grid-column:1/-1;border:1px solid var(--line);padding:16px;display:grid;gap:10px;margin:0}
+.checkout-payment-method legend{padding:0 8px;color:var(--muted);font-size:9px;letter-spacing:.16em}
+.checkout-payment-method label{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);cursor:pointer;color:var(--paper);text-transform:none;letter-spacing:normal}
+.checkout-payment-method label.selected{border-color:var(--volt);background:color-mix(in srgb,var(--paper) 5%,transparent)}
+.checkout-payment-method input{width:16px;height:16px;accent-color:var(--volt)}
+.checkout-payment-method label span{display:grid;gap:5px}
+.checkout-payment-method label strong{font-size:12px;font-weight:600}
+.checkout-payment-method label small{font-size:10px;color:var(--muted)}
+.manual-payment-result{max-width:760px;margin:40px auto 0;padding:clamp(24px,5vw,48px);border:1px solid var(--line);background:color-mix(in srgb,var(--paper) 3%,var(--ink))}
+.manual-payment-result h2{font:400 clamp(42px,6vw,68px) Georgia,serif;margin:18px 0}
+.manual-payment-result>p{font-size:12px;line-height:1.8}
+.manual-payment-total{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:26px 0}
+.manual-payment-total span,.manual-payment-details>div>span{font-size:8px;letter-spacing:.15em;color:var(--muted)}
+.manual-payment-total strong{font:400 26px Georgia,serif}
+.manual-payment-details{display:grid}
+.manual-payment-details>div{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.manual-payment-details>div strong{font-size:12px;font-weight:600;text-align:right;overflow-wrap:anywhere}
+.manual-payment-details button{border:0;background:none;color:var(--volt);font-size:8px;letter-spacing:.1em;cursor:pointer}
+.manual-payment-warning{padding:14px;border-left:2px solid var(--volt);background:color-mix(in srgb,var(--paper) 5%,transparent);margin:22px 0!important}
+.manual-payment-result .cta{margin-top:12px}
+@media(max-width:600px){.manual-payment-details>div{grid-template-columns:1fr auto}.manual-payment-details>div>span{grid-column:1/-1}.manual-payment-details>div strong{text-align:left}.manual-payment-total{align-items:flex-start;flex-direction:column}}
