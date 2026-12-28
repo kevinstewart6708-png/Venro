@@ -84,6 +84,11 @@ export default async function AdminLayout({children}:{children:React.ReactNode})
       .admin-orders button:disabled,.admin-inventory button:disabled{opacity:.4;cursor:not-allowed}
       .admin-orders td select{min-height:36px;padding:7px;border:1px solid var(--admin-line);background:var(--admin-glass);color:var(--admin-text)}
       .admin-orders td small{display:block;margin-top:5px;color:var(--admin-muted);font-size:10px}
+      .admin-pagination{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 4px;color:var(--admin-muted);font-size:9px;letter-spacing:.13em}
+      .admin-pagination>div{display:flex;gap:8px}
+      .admin-pagination a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border:1px solid var(--admin-line);color:var(--admin-text);text-decoration:none}
+      .admin-pagination a:hover{border-color:var(--admin-accent);color:var(--admin-accent)}
+      @media(max-width:420px){.admin-pagination{align-items:flex-start;flex-direction:column}.admin-pagination>div{width:100%}.admin-pagination a{flex:1}}
       @media(max-width:680px){.admin-dashboard{padding:24px 16px}.admin-dashboard-intro{padding:34px 0 22px}.admin-dashboard-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-list-toolbar{align-items:stretch}.admin-list-toolbar label{width:100%;min-width:0}.admin-list-toolbar>span{margin:0}}
       @media(max-width:390px){.admin-dashboard-metrics{grid-template-columns:1fr}}
       .venro-admin :is(a,button,[role="button"]):hover,.venro-admin :is(a,button,[role="button"]):focus-visible{color:#f3f5f3!important}
