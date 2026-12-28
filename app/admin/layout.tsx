@@ -26,7 +26,7 @@ export default async function AdminLayout({children}:{children:React.ReactNode})
       .venro-admin-topmeta{display:flex;align-items:center;gap:18px;color:#aeb4b0;font-size:9px;letter-spacing:.16em}
       .venro-admin-nav{position:sticky;top:100px;z-index:70;display:flex;gap:4px;overflow-x:auto;white-space:nowrap;padding:9px clamp(12px,3vw,42px);border-bottom:1px solid rgba(220,226,222,.12);background:rgba(15,18,17,.78);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);scrollbar-width:thin}
       .venro-admin-nav a{padding:10px 12px;color:#aeb3aa;text-decoration:none;font-size:10px;letter-spacing:.08em;border:1px solid transparent;transition:color .2s,border-color .2s}
-      .venro-admin-nav a:hover,.venro-admin-nav a:focus-visible{color:#f0f0eb;border-color:rgba(220,226,222,.28);outline:none}
+      .venro-admin-nav-theme{display:flex;align-items:center;margin-left:auto;padding-left:12px;flex:0 0 auto}.venro-admin-nav-theme .theme-toggle{white-space:nowrap}\n      .venro-admin-nav a:hover,.venro-admin-nav a:focus-visible{color:#f0f0eb;border-color:rgba(220,226,222,.28);outline:none}
       .venro-admin-mobile{display:none;position:relative}
       .venro-admin-menu-trigger{list-style:none;display:flex;align-items:center;gap:10px;min-height:42px;padding:0 13px;border:1px solid rgba(230,235,232,.2);border-radius:14px;color:#f0f0eb;background:linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.035) 55%,rgba(0,0,0,.12));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 22px rgba(0,0,0,.16);-webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);cursor:pointer;font-size:9px;letter-spacing:.14em}
       .venro-admin-menu-trigger::-webkit-details-marker{display:none}
@@ -168,11 +168,11 @@ export default async function AdminLayout({children}:{children:React.ReactNode})
     `}</style>
     <header className="venro-admin-top">
       <Link href="/admin" className="venro-admin-brand" aria-label="VÉNRO admin home"><Image src="/brand/venro-chrome.svg" alt="VÉNRO" width={210} height={46} priority/></Link>
-      <div className="venro-admin-topmeta"><span>PRIVATE CONTROL ROOM</span><ThemeToggle/><AdminLogout/></div>
+      <div className="venro-admin-topmeta"><span>PRIVATE CONTROL ROOM</span><AdminLogout/></div>
       <div className="venro-admin-mobile"><AdminMobileNav/></div>
     </header>
     <nav className="venro-admin-nav" aria-label="Admin sections">
-      {links.map(([label,href])=><Link href={href} key={href}>{label}</Link>)}
+      {links.map(([label,href])=><Link href={href} key={href}>{label}</Link>)}\n      <div className="venro-admin-nav-theme"><ThemeToggle/></div>
     </nav>
     <div className="venro-admin-content">{children}</div>
   </div>;
