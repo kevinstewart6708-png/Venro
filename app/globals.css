@@ -1936,3 +1936,69 @@ html.venro-standalone{scroll-padding-top:76px;scroll-padding-bottom:calc(82px + 
 @keyframes venro-core-breathe{0%{opacity:0;transform:scale(.5)}55%{opacity:.8;transform:scale(1.35)}100%{opacity:.42;transform:scale(1)}}
 @media(max-height:650px){.venro-launch-lightfield{height:64px;width:210px;margin:18px 0 8px}.venro-launch-wordmark{margin:7px 0 18px}.venro-launch-overline{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.venro-launch-lightfield:before,.venro-launch-light-ribbon,.venro-launch-light-core{animation:none;opacity:.65}.venro-launch-wordmark{opacity:1;animation:none}}
+
+
+/* VÉNRO shop — editorial collection and considered catalogue controls */
+.shop-page{padding-top:44px}
+.shop-intro{position:relative;display:flex;align-items:center;justify-content:space-between;min-height:340px;padding:clamp(34px,6vw,76px);overflow:hidden;border:1px solid rgba(231,238,232,.14);background:radial-gradient(ellipse at 78% 48%,rgba(184,198,187,.13),transparent 38%),linear-gradient(115deg,#111713 0%,#0b0f0c 58%,#171e19 100%)}
+.shop-intro:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.035) 50%,transparent 66%);transform:translateX(-70%);animation:shop-sheen 9s ease-in-out infinite}
+.shop-intro-main{position:relative;z-index:1;max-width:700px}
+.shop-intro-main h1{font-size:clamp(64px,10vw,128px);font-weight:400;letter-spacing:-.065em;line-height:.82;margin:28px 0 20px}
+.shop-intro-main h1 i{color:#b9c1c7;font-weight:400}
+.shop-intro-main p{max-width:380px;color:#a5aea6;font-size:13px;line-height:1.85}
+.shop-intro-link{display:inline-flex;align-items:center;gap:28px;margin-top:22px;padding-bottom:9px;border-bottom:1px solid #b9c1c7;color:#e5eae4;font-size:9px;letter-spacing:.19em}
+.shop-intro-link span{font-size:15px}
+.shop-intro-aside{position:relative;z-index:1;display:grid;gap:11px;text-align:right;color:#9aa69b;font-size:8px;letter-spacing:.19em}
+.shop-intro-aside span:first-child{color:#d6ded6;margin-bottom:8px}
+.shop-intro-index{position:absolute;right:28px;bottom:22px;color:#89958b;font-size:8px;letter-spacing:.2em}
+.shop-sectionhead{margin:78px 0 24px;align-items:end}
+.shop-sectionhead h2{margin:12px 0 0;font-size:clamp(42px,6vw,68px)}
+.shop-sectionhead p{margin:0 0 4px}
+.catalogue-category-rail{display:flex;gap:8px;overflow-x:auto;padding:0 0 14px;margin:0 0 10px;border-bottom:1px solid rgba(240,240,235,.12);scrollbar-width:none}
+.catalogue-category-rail::-webkit-scrollbar{display:none}
+.catalogue-category-rail button{flex:0 0 auto;padding:10px 14px;border:1px solid transparent;background:transparent;color:#8f9a90;font-size:8px;letter-spacing:.16em;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.catalogue-category-rail button:hover,.catalogue-category-rail button.is-active{border-color:#b9c1c74d;background:#b9c1c710;color:#e9eee8}
+.catalogue-controls{grid-template-columns:minmax(220px,2fr) repeat(2,minmax(130px,1fr));gap:9px;margin:18px 0 10px}
+.catalogue-controls input,.catalogue-controls select{min-height:46px;border-radius:0;background:#0e1310;border-color:#ffffff20;font-size:9px;letter-spacing:.1em}
+.catalogue-resultbar{margin:14px 0 20px}
+.catalogue-count{margin:0;color:#9ba59c;font-size:8px;letter-spacing:.17em}
+.catalogue-resultbar button{padding:8px 0}
+.shopgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.producttile{position:relative;min-width:0;padding:0 0 14px;border:0;border-bottom:1px solid rgba(240,240,235,.15);background:transparent}
+.productvisual{height:auto;aspect-ratio:4/5;background:radial-gradient(ellipse at 50% 40%,#29312b,#111612 72%);isolation:isolate}
+.productvisual img{z-index:0;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .8s}
+.producttile:hover .productvisual img{transform:scale(1.045);filter:brightness(1.06)}
+.catalogue-product-index{position:absolute;z-index:2;top:13px;left:14px;color:#c3ccc3;font-size:8px;letter-spacing:.15em}
+.catalogue-image-placeholder{font-family:Georgia,serif;font-size:23px;letter-spacing:.22em;color:#9ba79d}
+.catalogue-product-open{position:absolute;z-index:2;right:12px;bottom:12px;padding:9px 11px;background:rgba(8,11,9,.76);border:1px solid rgba(238,244,237,.2);color:#e8eee7;font-size:7px;letter-spacing:.16em;opacity:0;transform:translateY(5px);transition:opacity .2s,transform .2s}
+.producttile:hover .catalogue-product-open{opacity:1;transform:translateY(0)}
+.catalogue-product-meta{display:flex;justify-content:space-between;gap:8px;margin-top:16px;color:#929e94;font-size:7px;letter-spacing:.15em}
+.producttile h3{margin:9px 0 6px;font-family:Georgia,serif;font-size:clamp(17px,2vw,23px);font-weight:400;letter-spacing:0;text-transform:none;line-height:1.15}
+.catalogue-product-price{color:#dce3dc;font-size:11px;letter-spacing:.04em}
+.catalogue-save{margin-top:7px}
+.catalogue-save .save-piece-button{border:1px solid rgba(231,238,232,.17);border-radius:0;background:transparent;color:#aeb9af;font-size:8px;letter-spacing:.12em}
+.catalogue-save .save-piece-button:hover{border-color:#b9c1c7;color:#f0f0eb}
+.catalogue-pagination{margin-top:48px}
+@keyframes shop-sheen{0%,65%,100%{transform:translateX(-70%)}82%{transform:translateX(70%)}}
+@media(max-width:760px){
+ .shop-page{padding-top:22px}
+ .shop-intro{min-height:340px;padding:32px 24px;align-items:flex-start}
+ .shop-intro-main h1{font-size:clamp(62px,15vw,88px);margin:25px 0 17px}
+ .shop-intro-aside{display:none}
+ .shop-intro-index{right:17px;bottom:15px;font-size:7px}
+ .shop-sectionhead{margin:58px 0 20px}
+ .shop-sectionhead p{margin-top:13px}
+ .catalogue-controls{grid-template-columns:1fr 1fr}
+ .catalogue-controls input:first-child{grid-column:1/-1}
+ .catalogue-controls input{grid-column:auto}
+ .shopgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+ .producttile{padding-bottom:12px}
+ .productvisual{aspect-ratio:3/4}
+ .catalogue-product-meta{font-size:6px;letter-spacing:.1em}
+ .producttile h3{font-size:17px}
+ .catalogue-product-price{font-size:10px}
+ .catalogue-product-open{display:none}
+ .catalogue-save .save-piece-button{padding:7px 9px}
+}
+@media(max-width:380px){.shop-intro{padding:28px 19px}.catalogue-product-meta{letter-spacing:.06em}.shopgrid{gap:16px 9px}}
+@media(prefers-reduced-motion:reduce){.shop-intro:before{animation:none}.productvisual img,.catalogue-product-open{transition:none}}
