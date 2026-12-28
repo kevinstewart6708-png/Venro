@@ -1779,7 +1779,6 @@ html.venro-standalone{scroll-padding-top:76px;scroll-padding-bottom:calc(82px + 
   html.venro-standalone input,html.venro-standalone select,html.venro-standalone textarea{font-size:16px}
   html.venro-standalone .cta{min-height:48px}
 }
-html.venro-standalone .venro-app-bar{display:none}
 @media(max-width:760px) and (prefers-reduced-transparency:reduce){html.venro-standalone .venro-app-bar{backdrop-filter:none;-webkit-backdrop-filter:none;background:#101311}}
 
 /* VÉNRO PAY — cinematic timed transfer checkout */
@@ -1802,3 +1801,21 @@ html.venro-standalone .venro-app-bar{display:none}
 .admin-settings-divider{grid-column:1/-1;border-top:1px solid #303630;padding-top:22px;margin-top:16px}.admin-settings-divider p{font-size:11px;line-height:1.7}
 @keyframes venroSpin{to{transform:rotate(360deg)}}@keyframes venroOrbit{to{transform:rotate(360deg)}}
 @media(max-width:640px){.manual-payment-result{padding:22px 16px;margin-top:24px}.venro-pay-hero{padding:26px 12px}.manual-payment-details>div{grid-template-columns:1fr auto}.manual-payment-details strong{font-size:11px}}
+
+
+/* Installed VÉNRO PWA: native-feeling mobile shell, never applied to browser tabs. */
+@media(max-width:760px){
+  html.venro-standalone,html.venro-standalone body{min-height:100%;min-height:100dvh;background:#080909;overscroll-behavior-y:none}
+  html.venro-standalone body{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+  html.venro-standalone .page-transition{min-height:100dvh;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+  html.venro-standalone .venro-app-bar{display:grid!important;transform:translateZ(0);padding-bottom:calc(7px + env(safe-area-inset-bottom));min-height:calc(66px + env(safe-area-inset-bottom))}
+  html.venro-standalone .venro-app-bar a{transition:color .18s ease,transform .18s ease}
+  html.venro-standalone .venro-app-bar a:active{transform:scale(.92);color:#f0f0eb}
+  html.venro-standalone button:active,html.venro-standalone .cta:active{transform:scale(.985)}
+  html.venro-standalone .nav{padding-top:env(safe-area-inset-top)}
+  html.venro-standalone main{scroll-margin-top:env(safe-area-inset-top)}
+  html.venro-standalone ::-webkit-scrollbar{width:0;height:0}
+}
+@media(max-width:760px) and (prefers-reduced-motion:reduce){
+  html.venro-standalone .venro-app-bar a,html.venro-standalone button,html.venro-standalone .cta{transition:none}
+}
