@@ -5,7 +5,7 @@ A premium fashion-commerce storefront built with Next.js, React Three Fiber, Neo
 ## Product experience
 
 - Bespoke editorial direction: obsidian, chrome, ice white and volt; Bodoni Moda display paired with Manrope.
-- Interactive 3D runway hero showcasing floating product objects (sneaker, jersey and football), lighting and pointer-responsive movement.
+- Interactive 3D runway hero showcasing floating product objects (sneaker, jersey and football), lighting and pointer-responsive movement.\n- Editorial loading experience, smooth route-entry transitions, reduced-motion support and mobile-optimised sticky product actions.\n- Private recently viewed history and a saved-pieces shortlist stored on the shopper's device.\n- Full-screen product image zoom, visible size/colour availability and live shopping-bag count.\n- Product-specific material, fit, size, care and provenance panels, shown only when confirmed details have been entered.
 - Responsive storefront, curated featured-product section, catalogue search/filter/sort, product detail and variant-specific pricing.
 - Guest shopping bag backed by PostgreSQL, stock checks, delivery-zone pricing, discount validation and Paystack checkout.
 - Customer registration/sign-in through Neon Managed Auth, private order history and order detail pages.
@@ -14,7 +14,7 @@ A premium fashion-commerce storefront built with Next.js, React Three Fiber, Neo
 ## Operations
 
 - Protected admin sign-in with scrypt password hashes and signed HTTP-only session cookies.
-- Product creation and editing, per-product identity checks, individual price research workflow, inventory, Cloudinary media upload and primary-image selection.
+- Product creation and editing, per-product identity checks, individual price research workflow, size/colour variant studio, inventory, Cloudinary media upload and primary-image selection.
 - Order management with guarded partial/full Paystack refunds and refund webhooks, customer directory, coupon creation/activation, campaign drafts, payment ledger, review moderation, delivery zones, analytics, team access and store profile settings.
 - Revenue reporting is based on successful payment records, not unverified order states.
 - Product publication is blocked unless the exact product identity and its own researched price are verified.
