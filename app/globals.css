@@ -272,3 +272,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .product-review-grid p{font-size:11px;line-height:1.8;color:#bbc2b6;white-space:pre-wrap}
 .product-review-grid small{font-size:8px;color:#8a9484;letter-spacing:.12em}
 @media(max-width:760px){.product-review-grid{grid-template-columns:1fr}.product-reviews-head{align-items:start}.product-review-score strong{font-size:28px}.customer-review-form{padding:14px}}
+
+/* Native route transitions: restrained editorial motion, never block navigation. */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:venro-view-out .18s ease both}
+::view-transition-new(root){animation:venro-view-in .42s cubic-bezier(.2,.7,.2,1) both}
+@keyframes venro-view-out{to{opacity:0;filter:blur(2px)}}
+@keyframes venro-view-in{from{opacity:0;transform:translateY(8px);filter:blur(2px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
