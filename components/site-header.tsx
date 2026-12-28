@@ -16,7 +16,7 @@ export default async function SiteHeader({contained=true}:{contained?:boolean}){
    <Link href="/shop">Shop</Link><Link href="/shop?sort=newest">New arrivals</Link><Link href="/#collections">Collections</Link><Link href="/shop?category=football">Football</Link>
   </nav>
   <div className="navright"><ThemeToggle/><Link href="/saved">Saved</Link>{signedIn?<><Link href="/account">Account</Link><AccountSignOut/></>:<><Link href="/account">Sign in</Link><Link href="/account?register=1">Register</Link></>}<CartIndicator/></div>
-  <div className="mobile-quick-links"><Link href="/shop">SHOP</Link><Link href={signedIn?"/account":"/account"}>{signedIn?"ACCOUNT":"ACCOUNT"}</Link><Link href="/cart">Bag</Link></div>
+  <div className="mobile-quick-links"><Link href="/shop">SHOP</Link><Link href={signedIn?"/account":"/account"}>{signedIn?"ACCOUNT":"ACCOUNT"}</Link><Link href="/cart">BAG</Link></div>
   <MobileNavigation signedIn={signedIn}/>
  </header>;
 }
