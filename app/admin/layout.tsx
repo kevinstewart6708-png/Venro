@@ -42,7 +42,8 @@ export default async function AdminLayout({children}:{children:React.ReactNode})
       .venro-admin-drawer-head button{width:34px;height:34px;border:1px solid rgba(230,235,232,.18);border-radius:50%;background:rgba(255,255,255,.07);color:#f0f0eb;font-size:23px;line-height:1}
 
       .venro-admin-drawer a{display:flex;align-items:center;min-height:46px;padding:0 13px;border-bottom:1px solid rgba(230,235,232,.09);color:#e8ebe7;text-decoration:none;font-size:11px;letter-spacing:.1em}
-      .venro-admin-drawer a:last-child{border-bottom:0}\n      .venro-admin-drawer a span{margin-left:auto;color:#9ca5a0}
+      .venro-admin-drawer a:last-child{border-bottom:0}
+      .venro-admin-drawer a span{margin-left:auto;color:#9ca5a0}
       .venro-admin-drawer a:hover,.venro-admin-drawer a:focus-visible{background:rgba(255,255,255,.07);color:#fff;outline:none}
       .venro-admin-content{min-width:0}
       .venro-admin-content main{min-height:calc(100vh - 108px)}
@@ -141,7 +142,17 @@ export default async function AdminLayout({children}:{children:React.ReactNode})
       :root[data-theme="light"] .venro-admin-drawer a{color:#252d27;border-color:rgba(30,42,34,.12)}
       :root[data-theme="light"] .venro-admin-drawer a span{color:#69736c}
       :root[data-theme="light"] .venro-admin-drawer a:hover,:root[data-theme="light"] .venro-admin-drawer a:focus-visible{color:#111713;background:rgba(255,255,255,.7)}
-      :root[data-theme="light"] .venro-admin-content{color:#171c19}\n      :root[data-theme="light"] .venro-admin :is(a,button,[role="button"]):hover,:root[data-theme="light"] .venro-admin :is(a,button,[role="button"]):focus-visible{color:#171c19!important}\n      :root[data-theme="light"] .venro-admin-content main[style*="#090b09"]{background:#f2f4f1!important;color:#171c19!important}\n      :root[data-theme="light"] .venro-admin-content main[style*="#090b09"] [style*="#c7ff36"]{color:#39433d!important}\n      :root[data-theme="light"] .venro-admin-content main[style*="#090b09"] [style*="#f0f0eb"]{color:#171c19!important}\n      :root[data-theme="light"] .venro-admin-content main[style*="#090b09"] [style*="#929590"]{color:#59645d!important}\n      :root[data-theme="light"] .venro-admin-content main[style*="#090b09"] [style*="#303630"]{border-color:rgba(30,42,34,.16)!important}\n      :root[data-theme="light"] .venro-admin-content main[style*="#090b09"] [style*="#101410"]{background:rgba(255,255,255,.72)!important}\n      :root[data-theme="light"] .admin-module-grid>a{background:rgba(255,255,255,.76)}\n      :root[data-theme="light"] .admin-list-toolbar{background:rgba(255,255,255,.76)}\n      :root[data-theme="light"] .admin-list-toolbar input,:root[data-theme="light"] .admin-list-toolbar select{background:#fff;color:#171c19}
+      :root[data-theme="light"] .venro-admin-content{color:#171c19}
+      :root[data-theme="light"] .venro-admin :is(a,button,[role="button"]):hover,:root[data-theme="light"] .venro-admin :is(a,button,[role="button"]):focus-visible{color:#171c19!important}
+      :root[data-theme="light"] .venro-admin-content main[style*="#090b09"]{background:#f2f4f1!important;color:#171c19!important}
+      :root[data-theme="light"] .venro-admin-content main[style*="#090b09"] [style*="#c7ff36"]{color:#39433d!important}
+      :root[data-theme="light"] .venro-admin-content main[style*="#090b09"] [style*="#f0f0eb"]{color:#171c19!important}
+      :root[data-theme="light"] .venro-admin-content main[style*="#090b09"] [style*="#929590"]{color:#59645d!important}
+      :root[data-theme="light"] .venro-admin-content main[style*="#090b09"] [style*="#303630"]{border-color:rgba(30,42,34,.16)!important}
+      :root[data-theme="light"] .venro-admin-content main[style*="#090b09"] [style*="#101410"]{background:rgba(255,255,255,.72)!important}
+      :root[data-theme="light"] .admin-module-grid>a{background:rgba(255,255,255,.76)}
+      :root[data-theme="light"] .admin-list-toolbar{background:rgba(255,255,255,.76)}
+      :root[data-theme="light"] .admin-list-toolbar input,:root[data-theme="light"] .admin-list-toolbar select{background:#fff;color:#171c19}
       :root[data-theme="light"] .venro-admin-content :is(.admin-card,.admin-panel,.admin-metrics article,.admin-review-list article,.admin-settings-list article){background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(248,250,247,.72));border-color:rgba(30,42,34,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 14px 36px rgba(30,42,34,.07);color:#202722}
       :root[data-theme="light"] .venro-admin-content :is(p,small,label,.muted,.admin-muted){color:#59645d}
       :root[data-theme="light"] .venro-admin-content :is(input,select,textarea){background:#fff;color:#171c19;border-color:rgba(30,42,34,.2);color-scheme:light}
