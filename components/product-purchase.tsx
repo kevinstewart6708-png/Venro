@@ -1,7 +1,7 @@
 "use client";
 import {useState} from "react";
 type Variant={id:string;size:string|null;color:string|null;stock_quantity:number;price_minor:string;currency:string};
-export default function ProductPurchase({variants,sizeGuide}:{variants:Variant[];sizeGuide?:string|null}){
+export default function ProductPurchase({variants,sizeGuide,pricePending=false}:{variants:Variant[];sizeGuide?:string|null;pricePending?:boolean}){
  const [selected,setSelected]=useState(variants.find(v=>v.stock_quantity>0)?.id??variants[0]?.id??"");
  const [quantity,setQuantity]=useState(1);
  const [busy,setBusy]=useState(false);
