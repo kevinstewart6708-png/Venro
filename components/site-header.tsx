@@ -4,6 +4,7 @@ import MobileNavigation from "@/components/mobile-navigation";
 import CartIndicator from "@/components/cart-indicator";
 import { auth } from "@/lib/auth/server";
 import AccountSignOut from "@/components/sign-out-button";
+import ThemeToggle from "@/components/theme-toggle";
 
 export default async function SiteHeader({contained=true}:{contained?:boolean}){
  let signedIn=false;
@@ -14,7 +15,7 @@ export default async function SiteHeader({contained=true}:{contained?:boolean}){
   <nav className="navlinks" aria-label="Main navigation">
    <Link href="/shop">SHOP</Link><Link href="/shop?sort=newest">NEW ARRIVALS</Link><Link href="/#collections">COLLECTIONS</Link><Link href="/shop?category=football">FOOTBALL</Link>
   </nav>
-  <div className="navright"><Link href="/saved">SAVED</Link>{signedIn?<><Link href="/account">ACCOUNT</Link><AccountSignOut/></>:<><Link href="/account">SIGN IN</Link><Link href="/account?register=1">REGISTER</Link></>}<CartIndicator/></div>
+  <div className="navright"><ThemeToggle/><Link href="/saved">SAVED</Link>{signedIn?<><Link href="/account">ACCOUNT</Link><AccountSignOut/></>:<><Link href="/account">SIGN IN</Link><Link href="/account?register=1">REGISTER</Link></>}<CartIndicator/></div>
   <div className="mobile-quick-links"><Link href="/shop">SHOP</Link><Link href={signedIn?"/account":"/account"}>{signedIn?"ACCOUNT":"ACCOUNT"}</Link><Link href="/cart">BAG</Link></div>
   <MobileNavigation signedIn={signedIn}/>
  </header>;
