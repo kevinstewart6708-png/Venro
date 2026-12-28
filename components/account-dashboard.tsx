@@ -23,14 +23,22 @@ export default function AccountDashboard({name,email,phone:initialPhone,avatarUr
  return <div className="member-dashboard">
   <section className="member-topline"><div><span className="eyebrow">VÉNRO / YOUR ACCOUNT</span><h1 className="member-heading">Your account<span>.</span></h1><p>Welcome back, {displayName.split(" ")[0]||"there"}. Your orders, details and saved pieces — all in one place.</p></div><div className="appearance-switch" role="group" aria-label="Appearance"><span>APPEARANCE</span><button type="button" className={theme==="dark"?"active":""} onClick={()=>changeTheme("dark")} aria-pressed={theme==="dark"}>DARK</button><button type="button" className={theme==="light"?"active":""} onClick={()=>changeTheme("light")} aria-pressed={theme==="light"}>LIGHT</button></div></section>
 
+  <nav className="member-shortcuts" aria-label="Account shortcuts">
+   <Link href="#order-history"><span className="member-shortcut-icon">↗</span><span><strong>My orders</strong><small>History, status and receipts</small></span><b>↗</b></Link>
+   <Link href="/saved"><span className="member-shortcut-icon">♡</span><span><strong>Saved pieces</strong><small>Your considered collection</small></span><b>↗</b></Link>
+   <Link href="#profile-details"><span className="member-shortcut-icon">◎</span><span><strong>Personal details</strong><small>Profile and contact details</small></span><b>↗</b></Link>
+   <Link href="/cart"><span className="member-shortcut-icon">＋</span><span><strong>Your bag</strong><small>Pieces ready for checkout</small></span><b>↗</b></Link>
+   <Link href="/contact"><span className="member-shortcut-icon">↗</span><span><strong>Client care</strong><small>Speak with VÉNRO Concierge</small></span><b>↗</b></Link>
+  </nav>
+
   <section className="member-feature-order panel" aria-labelledby="account-latest-order">
-   <div className="member-feature-order-top"><span className="eyebrow">YOUR ORDER / 01</span>{orders.length>0&&<span className={"member-order-pill "+(orders[0].payment_status==="paid"?"is-paid":"")}>{orders[0].status.replaceAll("_"," ")}</span>}</div>
-   {orders.length>0?<div className="member-feature-order-content"><div><h2 id="account-latest-order">{orders[0].order_number}</h2><p>Placed {new Date(orders[0].created_at).toLocaleDateString("en-NG",{day:"2-digit",month:"long",year:"numeric"})} <span>·</span> {currency(orders[0].total_minor,orders[0].currency)}</p><small>PAYMENT: {orders[0].payment_status.replaceAll("_"," ").toUpperCase()}</small></div><Link className="member-action" href={"/account/orders/"+orders[0].id}>TRACK / VIEW ORDER ↗</Link></div>:<div className="member-feature-order-content"><div><h2 id="account-latest-order">Your first chapter.</h2><p>Your orders and delivery updates will appear here.</p></div><Link className="member-action" href="/shop">EXPLORE THE COLLECTION ↗</Link></div>}
+   <div className="member-feature-order-top"><span className="eyebrow">LATEST ORDER</span>{orders.length>0&&<span className={"member-order-pill "+(orders[0].payment_status==="paid"?"is-paid":"")}>{orders[0].status.replaceAll("_"," ")}</span>}</div>
+   {orders.length>0?<div className="member-feature-order-content"><div><h2 id="account-latest-order">{orders[0].order_number}</h2><p>Placed {new Date(orders[0].created_at).toLocaleDateString("en-NG",{day:"2-digit",month:"long",year:"numeric"})} <span>·</span> {currency(orders[0].total_minor,orders[0].currency)}</p><small>PAYMENT: {orders[0].payment_status.replaceAll("_"," ").toUpperCase()}</small></div><Link className="member-action" href={"/account/orders/"+orders[0].id}>VIEW ORDER & TRACKING ↗</Link></div>:<div className="member-feature-order-content"><div><h2 id="account-latest-order">Your first chapter.</h2><p>Your orders and delivery updates will appear here.</p></div><Link className="member-action" href="/shop">EXPLORE THE COLLECTION ↗</Link></div>}
    <div className="member-feature-order-foot"><span>{orders.length} {orders.length===1?"ORDER":"ORDERS"} IN YOUR ACCOUNT</span><Link href="#order-history">VIEW ORDER HISTORY ↗</Link></div>
   </section>
 
   <section className="member-profile panel" id="profile-details">
-   <div className="member-profile-top"><div><span className="eyebrow">YOUR DETAILS / 02</span><h2 className="member-panel-title">Personal details<span>.</span></h2></div><span className="member-status"><i/> ACCOUNT ACTIVE</span></div>
+   <div className="member-profile-top"><div><span className="eyebrow">PERSONAL DETAILS</span><h2 className="member-panel-title">Personal details<span>.</span></h2></div><span className="member-status"><i/> ACCOUNT ACTIVE</span></div>
    <div className="member-identity">
     <button className="member-avatar" type="button" onClick={()=>fileRef.current?.click()} aria-label="Change profile picture">{avatar?<Image src={avatar} alt="Your profile picture" fill sizes="112px" unoptimized/>:<span>{initials}</span>}<i>EDIT</i></button>
     <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp,image/avif" hidden onChange={e=>void upload(e.target.files?.[0])}/>
@@ -42,7 +50,7 @@ export default function AccountDashboard({name,email,phone:initialPhone,avatarUr
   </section>
   <section className="account-membership-wrap"><MembershipCard/></section>
 
-  <section className="member-orders panel" id="order-history"><div className="member-section-head"><div><span className="eyebrow">YOUR PURCHASES / 03</span><h2>Order history<span>.</span></h2></div><Link href="/shop">CONTINUE SHOPPING ↗</Link></div>
+  <section className="member-orders panel" id="order-history"><div className="member-section-head"><div><span className="eyebrow">ORDER HISTORY</span><h2>Order history<span>.</span></h2></div><Link href="/shop">CONTINUE SHOPPING ↗</Link></div>
    {!orders.length?<div className="member-empty"><span>YOUR FIRST CHAPTER</span><p>No orders yet. The next move is yours.</p><Link href="/shop" className="member-action">EXPLORE THE COLLECTION ↗</Link></div>:<div className="member-order-list">{orders.map(o=><Link href={"/account/orders/"+o.id} key={o.id} className="member-order-row"><div><span>{o.order_number}</span><small>{new Date(o.created_at).toLocaleDateString("en-NG",{day:"2-digit",month:"short",year:"numeric"})}</small></div><div><span className={"member-payment-state "+(o.payment_status==="paid"?"is-paid":"")}>{o.payment_status.replaceAll("_"," ").toUpperCase()}</span><small>{o.status.toUpperCase()}</small></div><strong>{currency(o.total_minor,o.currency)}</strong><b>↗</b></Link>)}</div>}
   </section>
  </div>;
