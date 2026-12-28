@@ -11,10 +11,7 @@ const editorial=[
  {name:"Move With Intent",eyebrow:"03 — PERFORMANCE",copy:"Purposeful design, considered down to the detail."}
 ];
 
-function cutoutUrl(source:string){
- if(!source.includes("res.cloudinary.com/")||!source.includes("/image/upload/"))return source;
- return source.replace("/image/upload/","/image/upload/e_background_removal/e_trim/c_pad,b_transparent,h_1200,w_1200/f_auto/q_auto/");
-}
+function cutoutUrl(source:string){return source;}
 
 function ProductCutout({src,alt,priority}:{src:string;alt:string;priority:boolean}){
  const [imageSrc,setImageSrc]=useState(()=>cutoutUrl(src));
@@ -27,7 +24,7 @@ function ProductCutout({src,alt,priority}:{src:string;alt:string;priority:boolea
 }
 
 export default function HorizontalProductRunway({products=[]}:{products?:Product[]}){
- const slides:Slide[]=products.length?products.map((p,i)=>({id:p.id,name:p.name,eyebrow:String(i+1).padStart(2,"0")+" — "+(p.category??"VÉNRO COLLECTION").toUpperCase(),copy:p.price_verified&&p.price_minor?new Intl.NumberFormat("en-NG",{style:"currency",currency:p.currency??"NGN",maximumFractionDigits:0}).format(Number(p.price_minor)/100):"PRICE PENDING REVIEW",image:p.image_url,href:"/product/"+p.slug})):editorial.map((p,i)=>({...p,id:String(i),image:"",href:"/shop"}));
+ const slides:Slide[]=products.length?products.map((p,i)=>({id:p.id,name:p.name,eyebrow:String(i+1).padStart(2,"0")+" — "+(p.category??"VÉNRO COLLECTION").toUpperCase(),copy:p.price_minor?new Intl.NumberFormat("en-NG",{style:"currency",currency:p.currency??"NGN",maximumFractionDigits:0}).format(Number(p.price_minor)/100):"PRICE ON REQUEST",image:p.image_url,href:"/product/"+p.slug})):editorial.map((p,i)=>({...p,id:String(i),image:"",href:"/shop"}));
  const section=useRef<HTMLElement>(null);const track=useRef<HTMLDivElement>(null);const [active,setActive]=useState(0);const [paused,setPaused]=useState(false);
  const go=useCallback((index:number)=>{const el=track.current;if(!el||!slides.length)return;const next=(index+slides.length)%slides.length;const card=el.children[next] as HTMLElement|undefined;if(card)el.scrollTo({left:card.offsetLeft-el.offsetLeft,behavior:"smooth"});setActive(next);},[slides.length]);
  const sync=useCallback(()=>{const el=track.current;if(!el)return;const cards=Array.from(el.children) as HTMLElement[];if(!cards.length)return;let nearest=0,dist=Infinity;cards.forEach((card,i)=>{const d=Math.abs(card.offsetLeft-el.offsetLeft-el.scrollLeft);if(d<dist){dist=d;nearest=i;}});setActive(nearest);},[]);
@@ -39,6 +36,6 @@ export default function HorizontalProductRunway({products=[]}:{products?:Product
    <div className="product-slide-content"><span className="eyebrow">{slide.eyebrow}</span><h3>{slide.name}</h3><p>{slide.copy}</p><Link href={slide.href} className="product-slide-link">{products.length?"DISCOVER THIS PIECE":"EXPLORE THE COLLECTION"} <span>↗</span></Link></div>
    <span className="product-slide-index">{String(i+1).padStart(2,"0")} / {String(slides.length).padStart(2,"0")}</span>
   </article>)}</div>
-  <div className="product-slideshow-footer"><span>SWIPE / SCROLL TO EXPLORE</span><div className="product-slide-dots" aria-label="Choose a slide">{slides.map((s,i)=><button key={s.id} type="button" aria-label={"Go to slide "+(i+1)} aria-current={i===active?"true":undefined} className={i===active?"active":""} onClick={()=>go(i)}/>)}</div><span>{products.length?"CURATED PRODUCT EDIT":"VÉNRO COLLECTION PREVIEW"}</span></div>
+  <div className="product-slideshow-footer"><span>SWIPE / SCROLL TO EXPLORE</span><div className="product-slide-dots" aria-label="Choose a slide">{slides.map((s,i)=><button key={s.id} type="button" aria-label={"Go to slide "+(i+1)} aria-current={i===active?"true":undefined} className={i===active?"active":""} onClick={()=>go(i)}/>)}</div><span>{products.length?"CURRENT PRODUCT EDIT":"VÉNRO COLLECTION PREVIEW"}</span></div>
  </section>;
 }
