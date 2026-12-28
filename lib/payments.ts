@@ -34,7 +34,6 @@ export async function settlePaystackReference(reference:string,cartToken?:string
    }
   }
   const sessionToken=cartToken||payment.cart_session_token;if(sessionToken)await client.query("DELETE FROM cart_items ci USING shopping_carts sc WHERE ci.cart_id=sc.id AND sc.session_token=$1",[sessionToken]);
-  const cartToken=cart.rows[0]?.cart_session_token;if(cartToken)await client.query("DELETE FROM cart_items ci USING shopping_carts sc WHERE ci.cart_id=sc.id AND sc.session_token=$1",[cartToken]);
   return {alreadyProcessed:false,stockReview,pointsEarned};
  });
  return {orderNumber:payment.order_number,...result};
@@ -69,6 +68,7 @@ export async function settleManualTransfer(orderId:string){
     }else pointsEarned=0;
    }
   }
+  const cartToken=cart.rows[0]?.cart_session_token;if(cartToken)await client.query("DELETE FROM cart_items ci USING shopping_carts sc WHERE ci.cart_id=sc.id AND sc.session_token=$1",[cartToken]);
   return {alreadyProcessed:false,stockReview,pointsEarned};
  });
  return {orderNumber:payment.order_number,...result};
