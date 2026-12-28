@@ -747,3 +747,28 @@ button,.cta,.producttile,.category,.recently-viewed-card{transition:transform .1
  .mobile-nav-public>.mobile-quick-links a{font-size:10px!important}
  .mobile-nav-public>.mobile-navigation{margin-left:2px!important}
 }
+
+
+/* Shared storefront header: one stable layout across every public route. */
+.mobile-nav-public{width:min(1320px,calc(100% - 64px));min-width:0;position:relative;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:clamp(12px,2vw,28px);isolation:isolate}
+.mobile-nav-public>.brand-lockup{display:flex;align-items:center;flex:0 0 170px;width:170px;height:42px;min-width:0}
+.mobile-nav-public>.brand-lockup img{display:block;width:100%;height:auto;max-height:42px;object-fit:contain}
+.mobile-nav-public>.navlinks{display:flex;flex:1 1 auto;min-width:0;align-items:center;justify-content:center;gap:clamp(12px,2vw,28px)}
+.mobile-nav-public>.navright{display:flex;flex:0 0 auto;align-items:center;gap:clamp(10px,1.5vw,20px)}
+.mobile-nav-public>.navlinks a,.mobile-nav-public>.navright a{font:600 11px/1.2 Arial,Helvetica,sans-serif;letter-spacing:0;white-space:nowrap}
+.mobile-nav-public>.mobile-quick-links{display:none}
+@media(max-width:1100px){
+ .mobile-nav-public{width:calc(100% - 48px);height:70px;min-height:70px;gap:clamp(8px,2vw,16px)}
+ .mobile-nav-public>.brand-lockup{flex:0 1 160px;width:160px;height:40px}
+ .mobile-nav-public>.navlinks,.mobile-nav-public>.navright{display:none!important}
+ .mobile-nav-public>.mobile-quick-links{display:flex;flex:0 1 auto;align-items:center;justify-content:flex-end;gap:clamp(10px,3vw,20px);margin-left:auto;min-width:0}
+ .mobile-nav-public>.mobile-quick-links a{font:700 11px/1 Arial,Helvetica,sans-serif;white-space:nowrap}
+ .mobile-nav-public>.mobile-navigation{display:block;flex:0 0 auto;margin-left:2px;position:relative;z-index:10001}
+}
+@media(max-width:520px){
+ .mobile-nav-public{width:calc(100% - 32px);gap:8px}
+ .mobile-nav-public>.brand-lockup{flex:0 1 132px;width:132px;height:36px}
+ .mobile-nav-public>.mobile-quick-links{gap:10px}
+ .mobile-nav-public>.mobile-quick-links a{font-size:10px}
+ .mobile-nav-public>.mobile-navigation{margin-left:0}
+}
