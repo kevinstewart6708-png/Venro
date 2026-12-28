@@ -47,7 +47,7 @@ export default async function AdminLayout({children}:{children:React.ReactNode})
         .venro-admin-top{padding:11px 14px;gap:10px}
         .venro-admin-topmeta{gap:10px;font-size:8px}
         .venro-admin-topmeta>span{display:none}
-        .venro-admin-mobile{display:block}
+        .venro-admin-mobile{display:flex;align-items:center}
         .venro-admin-nav{display:none}
         .venro-admin-content main{min-height:calc(100vh - 64px)}
       }
