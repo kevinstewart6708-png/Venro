@@ -2,17 +2,27 @@
 import dynamic from "next/dynamic";
 import { Component, useEffect, useRef, useState, type ErrorInfo, type ReactNode } from "react";
 const GarmentScrollCanvas = dynamic(() => import("@/components/garment-scroll-canvas"), { ssr:false, loading:() => null });
+function GarmentFallback(){
+ return <div className="garment-fallback" aria-hidden="true">
+  <div className="garment-fallback-rail"><i/><i/></div>
+  <div className="garment-fallback-piece piece-one"><b/><i/><span/></div>
+  <div className="garment-fallback-piece piece-two"><b/><i/><span/></div>
+  <div className="garment-fallback-piece piece-three"><b/><i/><span/></div>
+  <div className="garment-fallback-floor"/>
+ </div>;
+}
 class SceneErrorBoundary extends Component<{children:ReactNode},{failed:boolean}> {
  state={failed:false};
  static getDerivedStateFromError(){return {failed:true};}
  componentDidCatch(error:Error,info:ErrorInfo){console.error("VÉNRO garment scene unavailable",error,info);}
- render(){return this.state.failed?<span className="brand-world-fallback">V</span>:this.props.children;}
+ render(){return this.state.failed?<GarmentFallback/>:this.props.children;}
 }
 export default function BrandWorldScene(){
  const host=useRef<HTMLDivElement>(null);
  const progress=useRef(0);
  const [active,setActive]=useState(false);
  const [reducedMotion,setReducedMotion]=useState(false);
+ const [ready,setReady]=useState(false);
  useEffect(()=>{
   const section=host.current?.closest(".brand-world");
   if(!section)return;
@@ -33,8 +43,8 @@ export default function BrandWorldScene(){
    window.removeEventListener("scroll",measure); window.removeEventListener("resize",measure);
   };
  },[]);
- return <div ref={host} className="brand-world-canvas" aria-label="VÉNRO three-dimensional garment study">
-  <span className="brand-world-fallback">V</span>
-  <SceneErrorBoundary><GarmentScrollCanvas active={active} progress={progress} reducedMotion={reducedMotion}/></SceneErrorBoundary>
+ return <div ref={host} className={"brand-world-canvas"+(ready?" scene-ready":"")} aria-label="VÉNRO three-dimensional garment study">
+  {!ready&&<GarmentFallback/>}
+  <SceneErrorBoundary><GarmentScrollCanvas active={active} progress={progress} reducedMotion={reducedMotion} onReady={()=>setReady(true)}/></SceneErrorBoundary>
  </div>;
 }
