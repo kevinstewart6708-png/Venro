@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import ProductImage from "@/components/product-image";
-import {useMemo,useState} from "react";
+import {useEffect,useMemo,useState} from "react";
 import {SaveProductButton} from "@/components/saved-products";
 type Product={id:string;name:string;slug:string;description:string|null;category:string|null;image_url:string|null;price_minor:string|null;currency:string;price_verified?:boolean;in_stock?:boolean};
 export default function CatalogueGrid({products}:{products:Product[]}){
@@ -14,6 +14,20 @@ export default function CatalogueGrid({products}:{products:Product[]}){
  const [page,setPage]=useState(1);
  const pageSize=12;
  const categories=useMemo(()=>["ALL",...Array.from(new Set(products.map(p=>p.category??"OTHER"))).sort((a,b)=>a.localeCompare(b))],[products]);
+ useEffect(()=>{
+  const params=new URLSearchParams(window.location.search);
+  const initialSearch=params.get("search");
+  const initialCategory=params.get("category");
+  const initialSort=params.get("sort");
+  if(initialSearch)setSearch(initialSearch);
+  if(initialCategory){
+   const match=categories.find(value=>value.toLowerCase()===initialCategory.toLowerCase());
+   if(match)setCategory(match);
+  }
+  if(initialSort&&["newest","price-low","price-high","name"].includes(initialSort))setSort(initialSort);
+ },[categories]);
+ const activeFilters=search||category!=="ALL"||minPrice||maxPrice||availability!=="ALL";
+
  const visible=useMemo(()=>products.filter(p=>{
   const term=search.trim().toLowerCase();
   const matchesSearch=!term||(p.name+" "+(p.category??"")+" "+(p.description??"")).toLowerCase().includes(term);
@@ -35,7 +49,14 @@ export default function CatalogueGrid({products}:{products:Product[]}){
    <input aria-label="Maximum price in naira" inputMode="numeric" type="number" min="0" step="500" placeholder="MAX PRICE (₦)" value={maxPrice} onChange={e=>{setMaxPrice(e.target.value);setPage(1);}}/>
    <select aria-label="Filter availability" value={availability} onChange={e=>{setAvailability(e.target.value);setPage(1);}}><option value="ALL">ALL AVAILABILITY</option><option value="IN_STOCK">IN STOCK ONLY</option></select>
   </div>
-  <div className="catalogue-resultbar"><p className="catalogue-count">{visible.length} matching pieces of {products.length} products</p><button type="button" onClick={clear}>Reset filters ↺</button></div>
+  <div className="catalogue-resultbar"><p className="catalogue-count">Showing {visible.length} of {products.length} products</p>{activeFilters&&<button type="button" onClick={clear}>Clear all filters</button>}</div>
+  {activeFilters&&<div className="catalogue-active-filters" aria-label="Active filters">
+   {search&&<button type="button" onClick={()=>{setSearch("");setPage(1);}}>Search: {search} ×</button>}
+   {category!=="ALL"&&<button type="button" onClick={()=>{setCategory("ALL");setPage(1);}}>Category: {category} ×</button>}
+   {minPrice&&<button type="button" onClick={()=>{setMinPrice("");setPage(1);}}>From ₦{Number(minPrice).toLocaleString("en-NG")} ×</button>}
+   {maxPrice&&<button type="button" onClick={()=>{setMaxPrice("");setPage(1);}}>To ₦{Number(maxPrice).toLocaleString("en-NG")} ×</button>}
+   {availability!=="ALL"&&<button type="button" onClick={()=>{setAvailability("ALL");setPage(1);}}>In stock ×</button>}
+  </div>}
   {visible.length===0?<div className="catalogue-empty"><p className="muted">No pieces match those filters.</p><button type="button" onClick={clear}>Clear filters</button></div>:<div className="shopgrid">{pageItems.map(p=><article className="producttile" key={p.id}><Link className="catalogue-product-link" href={"/product/"+p.slug}><div className="productvisual">{p.image_url?<ProductImage src={p.image_url} alt={p.name} fill deliveryWidth={720} sizes="(max-width:760px) 50vw, 30vw" style={{objectFit:"contain"}}/>:<span>V / VÉNRO</span>}</div><div className="eyebrow" style={{marginTop:18}}>{p.category??"VÉNRO"}</div><h3>{p.name}</h3><div className="muted">{p.price_minor?new Intl.NumberFormat("en-NG",{style:"currency",currency:p.currency??"NGN",maximumFractionDigits:0}).format(Number(p.price_minor)/100):"Price on request"}</div>{p.in_stock&&<small className="catalogue-stock">AVAILABLE NOW</small>}</Link><div className="catalogue-save"><SaveProductButton product={{slug:p.slug,name:p.name,category:p.category,image_url:p.image_url,price_minor:p.price_minor,currency:p.currency}}/></div></article>)}</div>}
   {visible.length>pageSize&&<nav className="catalogue-pagination" aria-label="Catalogue pages"><button type="button" onClick={()=>setPage(p=>Math.max(1,p-1))} disabled={currentPage===1}>← Previous</button><div className="catalogue-page-numbers">{Array.from({length:totalPages},(_,i)=>i+1).map(n=><button type="button" key={n} onClick={()=>setPage(n)} aria-current={currentPage===n?"page":undefined} className={currentPage===n?"is-current":""}>{String(n).padStart(2,"0")}</button>)}</div><button type="button" onClick={()=>setPage(p=>Math.min(totalPages,p+1))} disabled={currentPage===totalPages}>Next →</button></nav>}
  </>;
