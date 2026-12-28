@@ -2613,3 +2613,22 @@ html.venro-standalone{scroll-padding-top:76px;scroll-padding-bottom:calc(82px + 
 
 .purchase-feedback{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--paper);font-size:11px;line-height:1.6}
 .purchase-feedback a{color:var(--volt);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+
+/* Match the latest-order action to the rounded homepage CTA. */
+.member-feature-order-content>.member-action.cta{
+  min-height:50px;
+  margin-top:0;
+  padding:0 26px;
+  gap:14px;
+  border:0;
+  border-radius:999px;
+  background:var(--volt);
+  color:var(--ink);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.16em;
+  transition:transform .2s ease,opacity .2s ease;
+}
+.member-feature-order-content>.member-action.cta:hover{transform:translateY(-1px)}
+@media(max-width:760px){.member-feature-order-content>.member-action.cta{min-height:48px;padding:0 22px}}
