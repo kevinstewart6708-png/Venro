@@ -10,7 +10,11 @@ async function AccountDetails(){
  const {data,error}=await auth.getSession();
  if(error||!data?.user?.email)return <AccountAuth/>;
  const email=data.user.email;
- const orders=await query<Order>(`SELECT o.id,o.order_number,o.status,o.currency::text,o.total_minor::text,o.created_at,COALESCE((SELECT status FROM order_payments WHERE order_id=o.id ORDER BY created_at DESC LIMIT 1),'pending') payment_status FROM store_orders o WHERE lower(o.email)=lower($1) ORDER BY o.created_at DESC LIMIT 50`,[email]);
- return <AccountDashboard name={data.user.name||"VÉNRO member"} orders={orders}/>;
+ const [orders,profiles]=await Promise.all([
+  query<Order>(`SELECT o.id,o.order_number,o.status,o.currency::text,o.total_minor::text,o.created_at,COALESCE((SELECT status FROM order_payments WHERE order_id=o.id ORDER BY created_at DESC LIMIT 1),'pending') payment_status FROM store_orders o WHERE lower(o.email)=lower($1) ORDER BY o.created_at DESC LIMIT 50`,[email]),
+  query<{first_name:string|null;last_name:string|null;phone:string|null;avatar_url:string|null}>(`SELECT first_name,last_name,phone,avatar_url FROM customer_profiles WHERE lower(email)=lower($1) LIMIT 1`,[email])
+ ]);
+ const profile=profiles[0];const profileName=[profile?.first_name,profile?.last_name].filter(Boolean).join(" ");
+ return <AccountDashboard name={profileName||data.user.name||"VÉNRO member"} email={email} phone={profile?.phone??""} avatarUrl={profile?.avatar_url??null} orders={orders}/>;
 }
 export default function Account(){return <><div className="account-site-header"><SiteHeader contained={false}/></div><main className="shell account-page"><Suspense fallback={<div className="account-loading">PREPARING YOUR SPACE…</div>}><AccountDetails/></Suspense></main></>}
