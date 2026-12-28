@@ -2002,3 +2002,41 @@ html.venro-standalone{scroll-padding-top:76px;scroll-padding-bottom:calc(82px + 
 }
 @media(max-width:380px){.shop-intro{padding:28px 19px}.catalogue-product-meta{letter-spacing:.06em}.shopgrid{gap:16px 9px}}
 @media(prefers-reduced-motion:reduce){.shop-intro:before{animation:none}.productvisual img,.catalogue-product-open{transition:none}}
+
+
+/* Shop intro rhythm and compact, adaptive catalogue pagination */
+.shop-intro{min-height:clamp(390px,43vw,510px);padding:clamp(48px,7vw,96px);align-items:center}
+.shop-intro-main{max-width:760px}
+.shop-intro-main h1{max-width:760px;margin:34px 0 27px;font-size:clamp(66px,9vw,116px);line-height:.94;letter-spacing:-.055em}
+.shop-intro-main h1 i{display:inline-block;margin-top:5px}
+.shop-intro-main p{max-width:430px;margin:0;font-size:14px;line-height:1.95;letter-spacing:.015em;color:#b1bbb2}
+.shop-intro-link{margin-top:34px;gap:34px;padding-bottom:12px}
+.shop-intro-aside{gap:14px;align-self:center;margin-top:58px}
+.shop-intro-index{right:clamp(22px,3vw,42px);bottom:24px}
+.shop-sectionhead{margin:clamp(68px,8vw,104px) 0 30px;gap:28px}
+.shop-sectionhead h2{font-size:clamp(42px,5vw,62px);letter-spacing:-.045em}
+.shop-sectionhead p{max-width:330px;font-size:12px;line-height:1.8;color:#aab4ab}
+.catalogue-page-ellipsis{display:grid;place-items:center;min-width:26px;color:#8e9990;font-size:15px;letter-spacing:.08em}
+.catalogue-page-numbers{align-items:center;gap:5px}
+.catalogue-pagination>button,.catalogue-page-numbers button{min-width:38px;min-height:38px;padding:0 10px}
+@media(max-width:760px){
+ .shop-intro{min-height:390px;padding:42px 27px 52px;align-items:center}
+ .shop-intro-main h1{font-size:clamp(56px,12vw,78px);line-height:.98;margin:29px 0 22px}
+ .shop-intro-main p{max-width:340px;font-size:12px;line-height:1.9}
+ .shop-intro-link{margin-top:27px;gap:20px;font-size:8px}
+ .shop-intro-index{right:18px;bottom:16px}
+ .shop-sectionhead{margin:62px 0 22px;gap:12px}
+ .shop-sectionhead h2{font-size:42px}
+ .shop-sectionhead p{max-width:360px;font-size:11px;line-height:1.75}
+ .catalogue-pagination{gap:8px}
+ .catalogue-pagination>button{min-width:34px;padding:0 8px;font-size:8px}
+ .catalogue-page-numbers{gap:3px}
+ .catalogue-page-numbers button{min-width:32px;min-height:36px;padding:0 7px;font-size:8px}
+ .catalogue-page-ellipsis{min-width:15px;font-size:13px}
+}
+@media(max-width:380px){
+ .shop-intro{min-height:370px;padding:34px 21px 48px}
+ .shop-intro-main h1{font-size:54px}
+ .catalogue-pagination>button{font-size:7px}
+ .catalogue-page-numbers button{min-width:28px;padding:0 5px}
+}
