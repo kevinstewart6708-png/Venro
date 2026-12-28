@@ -43,22 +43,22 @@ export default function RunwayLookbook({products}:{products:Piece[]}){
  };
  const position=(i:number)=>{let d=(i-active+looks.length)%looks.length;if(d>looks.length/2)d-=looks.length;return d===0?"active":d===-1?"left":d===1?"right":d===-2?"far-left":d===2?"far-right":"hidden";};
  return <section className="runway-lookbook" aria-labelledby="runway-title">
-  <header className="runway-heading"><div><span className="runway-kicker">VÉNRO / Styled in motion</span><h2 id="runway-title">Try the look.</h2><p>{looks.length} edits. Pieces worth a closer look.</p></div><div className="runway-count"><strong>{String(active+1).padStart(2,"0")}</strong><span>/ {String(looks.length).padStart(2,"0")}</span></div></header>
+  <header className="runway-heading"><div><span className="runway-kicker">VÉNRO / Styled in motion</span><h2 id="runway-title">Try the look.</h2><p>{looks.length} edits. Pieces worth a closer look.</p></div></header>
   <div className="runway-grid">
    <div className="runway-left">
     <div className="runway-stage" tabIndex={0} role="region" aria-label="Runway looks. Use arrow keys to change the look." onKeyDown={e=>{if(e.key==="ArrowLeft"){e.preventDefault();go(-1)}if(e.key==="ArrowRight"){e.preventDefault();go(1)}}} onTouchStart={e=>setTouch(e.changedTouches[0].clientX)} onTouchEnd={e=>{if(touch!==null){const dx=e.changedTouches[0].clientX-touch;if(Math.abs(dx)>42)go(dx<0?1:-1);setTouch(null)}}}>
      <div className="runway-floor" aria-hidden="true"/>
      <div className="runway-ring">{looks.map((item,i)=><button type="button" key={i} className={"runway-model runway-model-"+position(i)} aria-label={"View look "+(i+1)+": "+item.name} aria-pressed={active===i} onClick={()=>{setActive(i);setHot(0);setStatus("");}}><img src={item.image} alt={active===i?item.name+" editorial look":""} width="640" height="1138" loading={Math.abs(i-active)<=1?"eager":"lazy"} decoding="async" onError={e=>{const img=e.currentTarget,fallback=item.pieces[0]?.image_url;if(fallback&&img.src!==fallback)img.src=fallback;}}/></button>)}</div>
-     <div className="runway-pins">{look.pieces.map((p,i)=><button type="button" key={p.id} className={"runway-pin"+(hot===i?" hot":"")} style={{top:(17+i*29)+"%"}} onClick={()=>setHot(i)} aria-label={"Piece "+(i+1)+": "+p.name} aria-pressed={hot===i}>{i+1}</button>)}</div>
-     <div className="runway-stage-label"><span>VÉNRO / LOOK {String(active+1).padStart(2,"0")}</span><span>SELECT A LOOK</span></div>
+     <div className="runway-pins">{look.pieces.map((p,i)=><button type="button" key={p.id} className={"runway-pin"+(hot===i?" hot":"")} style={{top:(17+i*29)+"%"}} onClick={()=>setHot(i)} aria-label={"Piece "+(i+1)+": "+p.name} aria-pressed={hot===i}></button>)}</div>
+     <div className="runway-stage-label"><span>VÉNRO / LOOK</span><span>SELECT A LOOK</span></div>
     </div>
     <div className="runway-controls"><button type="button" onClick={()=>go(-1)} aria-label="Previous look">←</button><div className="runway-progress">{looks.map((_,i)=><button type="button" key={i} aria-label={"Go to look "+(i+1)} aria-current={active===i?"step":undefined} onClick={()=>{setActive(i);setHot(0);setStatus("");}}><span className={active===i?"current":""}/></button>)}</div><button type="button" onClick={()=>go(1)} aria-label="Next look">→</button></div>
     <div className="runway-caption"><span>{look.name}</span><span>{look.pieces.length} PIECES</span></div>
    </div>
    <aside className="runway-panel" aria-label={"Pieces in "+look.name}>
-    <div className="runway-panel-heading"><div><span className="runway-kicker">The edit / {String(active+1).padStart(2,"0")}</span><h3>In this look</h3></div><span>{look.pieces.length} pieces</span></div>
+    <div className="runway-panel-heading"><div><span className="runway-kicker">The edit</span><h3>In this look</h3></div><span>{look.pieces.length} pieces</span></div>
     <div className="runway-items">{look.pieces.map((piece,i)=>{const variant=piece.variants.find(v=>v.id===sizes[piece.id])??piece.variants[0];return <article className={"runway-item"+(hot===i?" selected":"")} key={piece.id}>
-     <button type="button" className="runway-thumb" onClick={()=>setHot(i)} aria-label={"Highlight "+piece.name}><ProductImage src={piece.image_url} alt={piece.name} fill deliveryWidth={360} sizes="84px" style={{objectFit:"contain"}}/><span>{String(i+1).padStart(2,"0")}</span></button>
+     <button type="button" className="runway-thumb" onClick={()=>setHot(i)} aria-label={"Highlight "+piece.name}><ProductImage src={piece.image_url} alt={piece.name} fill deliveryWidth={360} sizes="84px" style={{objectFit:"contain"}}/></button>
      <div className="runway-info"><small>{piece.category??"VÉNRO"}</small><Link href={"/product/"+piece.slug}>{piece.name}</Link><strong>{variant?money(variant.price_minor,variant.currency):"Unavailable"}</strong><label><span>Size / colour</span><select aria-label={"Choose size or colour for "+piece.name} value={variant?.id??""} onChange={e=>setSizes(old=>({...old,[piece.id]:e.target.value}))}>{piece.variants.map(v=><option key={v.id} value={v.id}>{[v.size,v.color].filter(Boolean).join(" / ")||"One size"} · {v.stock_quantity} available</option>)}</select></label></div>
      <button type="button" className="runway-add" onClick={()=>add(piece)} disabled={busy||!variant} aria-label={"Add "+piece.name+" to bag"}>+</button>
     </article>})}</div>
