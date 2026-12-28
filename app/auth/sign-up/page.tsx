@@ -1,8 +1,16 @@
-import {redirect} from "next/navigation";
+import {Suspense} from "react";
+import SiteHeader from "@/components/site-header";
+import AccountAuth from "@/components/account-auth";
 
-export default async function SignUpRoute({searchParams}:{searchParams:Promise<{next?:string}>}){
-  const {next}=await searchParams;
-  const query=new URLSearchParams({register:"1"});
-  if(next)query.set("next",next);
-  redirect("/account?"+query.toString());
+export const dynamic = "force-dynamic";
+
+export default function SignUpPage() {
+  return <>
+    <div className="account-site-header"><SiteHeader /></div>
+    <main className="shell account-page auth-route-page">
+      <Suspense fallback={<div className="account-loading">PREPARING YOUR SPACE…</div>}>
+        <AccountAuth initialMode="sign-up" />
+      </Suspense>
+    </main>
+  </>;
 }
