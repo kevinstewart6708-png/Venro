@@ -48,13 +48,24 @@ export default async function Home(){
       LIMIT 4`);
   }catch(error){console.error("VÉNRO homepage category query failed",error);}
   try{
-    runwayProducts=await query<RunwayPiece>(`SELECT p.id,p.name,p.slug,c.name AS category,im.secure_url AS image_url,
-      json_agg(json_build_object('id',pv.id::text,'size',pv.size,'color',pv.color,'stock_quantity',pv.stock_quantity,'price_minor',pv.price_minor::text,'currency',pv.currency::text) ORDER BY pv.size NULLS LAST,pv.color NULLS LAST) AS variants
-      FROM products p LEFT JOIN store_categories c ON c.id=p.category_id
+    runwayProducts=await query<RunwayPiece>(`WITH eligible AS (
+      SELECT p.id,p.name,p.slug,c.name AS category,im.secure_url AS image_url,
+        CASE WHEN c.name IN ('Football Jerseys','Streetwear Apparel') THEN 'top'
+             WHEN c.name IN ('Sportswear Bottoms','Bottoms') THEN 'bottom'
+             WHEN c.name IN ('Sneakers','Slides','Football Boots') THEN 'footwear' END AS outfit_group,
+        p.featured,p.created_at,
+        json_agg(json_build_object('id',pv.id::text,'size',pv.size,'color',pv.color,'stock_quantity',pv.stock_quantity,'price_minor',pv.price_minor::text,'currency',pv.currency::text) ORDER BY pv.size NULLS LAST,pv.color NULLS LAST) AS variants
+      FROM products p JOIN store_categories c ON c.id=p.category_id
       JOIN LATERAL(SELECT secure_url FROM product_images WHERE product_id=p.id ORDER BY is_primary DESC,sort_order LIMIT 1) im ON true
       JOIN product_variants pv ON pv.product_id=p.id AND pv.is_active=true AND pv.stock_quantity>0 AND pv.price_review_status='verified'
       WHERE p.status='active' AND p.identity_verified=true AND p.name NOT ILIKE 'SOURCE PHOTO%' AND im.secure_url IS NOT NULL AND btrim(im.secure_url)<>''
-      GROUP BY p.id,p.name,p.slug,c.name,im.secure_url ORDER BY p.featured DESC,p.created_at DESC LIMIT 18`);
+        AND c.name IN ('Football Jerseys','Streetwear Apparel','Sportswear Bottoms','Bottoms','Sneakers','Slides','Football Boots')
+      GROUP BY p.id,p.name,p.slug,c.name,im.secure_url
+    ), ranked AS (
+      SELECT *,row_number() OVER(PARTITION BY outfit_group ORDER BY featured DESC,created_at DESC,name) AS group_rank FROM eligible
+    )
+    SELECT id,name,slug,category,image_url,variants FROM ranked WHERE group_rank<=6
+    ORDER BY group_rank,CASE outfit_group WHEN 'top' THEN 1 WHEN 'bottom' THEN 2 ELSE 3 END`);
   }catch(error){console.error("VÉNRO runway catalogue query failed",error);}
   const hero=featured[0];
   const selected=featured.slice(1,8);
