@@ -2196,3 +2196,8 @@ html.venro-standalone{scroll-padding-top:76px;scroll-padding-bottom:calc(82px + 
  .member-bottom-links a:last-child{border-bottom:0}
  .member-edit-form{grid-template-columns:1fr}
 }
+
+
+.member-order-summary .member-order-number{font-size:clamp(30px,4vw,48px);line-height:1.1;letter-spacing:-.025em;overflow-wrap:anywhere}
+.member-order-total-count{display:block;margin-top:18px;color:var(--muted);font-size:8px;letter-spacing:.14em}
+@media(max-width:760px){.member-order-summary .member-order-number{font-size:34px}}
