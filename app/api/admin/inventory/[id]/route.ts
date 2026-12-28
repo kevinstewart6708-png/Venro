@@ -20,8 +20,8 @@ export async function PATCH(request:NextRequest,{params}:{params:Promise<{id:str
   if(!await isAdmin())return NextResponse.json({error:"Unauthorized."},{status:401});
   const {id}=await params;
   const body=await request.json().catch(()=>({}));
-  const stock=Number(body.stockQuantity);
-  if(!/^[0-9a-f-]{36}$/i.test(id)||!Number.isInteger(stock)||stock<0){
+  const stock=Number(body.stockQuantity);\n  const expectedStock=Number(body.expectedStockQuantity);
+  if(!/^[0-9a-f-]{36}$/i.test(id)||!Number.isInteger(stock)||stock<0||!Number.isInteger(expectedStock)||expectedStock<0){
     return NextResponse.json({error:"Enter a valid stock quantity."},{status:400});
   }
   const current=await query<CurrentVariant>(
