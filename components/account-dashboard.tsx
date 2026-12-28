@@ -33,7 +33,7 @@ export default function AccountDashboard({name,email,phone:initialPhone,avatarUr
    <Link href="#order-history"><span className="member-shortcut-icon">01</span><span><strong>My orders</strong><small>Track purchases and receipts</small></span><b>↗</b></Link>
    <Link href="/saved"><span className="member-shortcut-icon">02</span><span><strong>Saved pieces</strong><small>Your considered selections</small></span><b>↗</b></Link>
    <a href="#profile-details"><span className="member-shortcut-icon">03</span><span><strong>Personal details</strong><small>Manage your profile</small></span><b>↗</b></a>
-   <Link href="/support"><span className="member-shortcut-icon">04</span><span><strong>Client care</strong><small>We're here to help</small></span><b>↗</b></Link>
+   <Link href="/cart"><span className="member-shortcut-icon">04</span><span><strong>Your bag</strong><small>Review your selection</small></span><b>↗</b></Link>
   </section>
 
   <section className="member-profile panel" id="profile-details">
