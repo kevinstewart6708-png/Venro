@@ -5,6 +5,7 @@ import CartIndicator from "@/components/cart-indicator";
 import { auth } from "@/lib/auth/server";
 import AccountSignOut from "@/components/sign-out-button";
 import ThemeToggle from "@/components/theme-toggle";
+import SupportChatLauncher from "@/components/support-chat-launcher";
 
 export default async function SiteHeader({contained=true}:{contained?:boolean}){
  let signedIn=false;
@@ -17,6 +18,6 @@ export default async function SiteHeader({contained=true}:{contained?:boolean}){
   </nav>
   <div className="navright"><ThemeToggle/><Link href="/saved">Saved</Link>{signedIn?<><Link href="/account">Account</Link><AccountSignOut/></>:<><Link href="/account">Sign in</Link><Link href="/account?register=1">Register</Link></>}<CartIndicator/></div>
   <div className="mobile-quick-links"><Link href="/shop">SHOP</Link><Link href={signedIn?"/account":"/account"}>{signedIn?"ACCOUNT":"ACCOUNT"}</Link><Link href="/cart">BAG</Link></div>
-  <MobileNavigation signedIn={signedIn}/>
+  <MobileNavigation signedIn={signedIn}/><SupportChatLauncher signedIn={signedIn}/>
  </header>;
 }
