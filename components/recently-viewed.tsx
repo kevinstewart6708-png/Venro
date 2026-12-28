@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import ProductImage from "@/components/product-image";
 import Link from "next/link";
 import {useEffect,useState} from "react";
 
@@ -19,6 +19,6 @@ export default function RecentlyViewed(){
   if(items.length===0)return null;
   return <section className="shell recently-viewed" aria-label="Recently viewed products">
     <div className="recently-viewed-head"><div><div className="eyebrow">YOUR VÉNRO HISTORY / 001</div><h2 className="serif">Recently <i>viewed.</i></h2></div><span className="recently-viewed-count">{items.length.toString().padStart(2,"0")} PIECES</span></div>
-    <div className="recently-viewed-track">{items.map(item=><Link className="recently-viewed-card" href={"/product/"+item.slug} key={item.slug}><div className="recently-viewed-image">{item.image_url?<Image src={item.image_url} alt={item.name} fill sizes="(max-width:760px) 42vw, 18vw" style={{objectFit:"cover"}}/>:<span>V / VÉNRO</span>}<span className="recently-viewed-arrow">↗</span></div><div className="recently-viewed-category">{item.category??"VÉNRO"}</div><h3>{item.name}</h3><div className="recently-viewed-price">{item.price_minor?new Intl.NumberFormat("en-NG",{style:"currency",currency:item.currency||"NGN",maximumFractionDigits:0}).format(Number(item.price_minor)/100):"PRICE PENDING REVIEW"}</div></Link>)}</div>
+    <div className="recently-viewed-track">{items.map(item=><Link className="recently-viewed-card" href={"/product/"+item.slug} key={item.slug}><div className="recently-viewed-image">{item.image_url?<ProductImage src={item.image_url} alt={item.name} fill deliveryWidth={560} sizes="(max-width:760px) 42vw, 18vw" style={{objectFit:"cover"}}/>:<span>V / VÉNRO</span>}<span className="recently-viewed-arrow">↗</span></div><div className="recently-viewed-category">{item.category??"VÉNRO"}</div><h3>{item.name}</h3><div className="recently-viewed-price">{item.price_minor?new Intl.NumberFormat("en-NG",{style:"currency",currency:item.currency||"NGN",maximumFractionDigits:0}).format(Number(item.price_minor)/100):"PRICE PENDING REVIEW"}</div></Link>)}</div>
   </section>;
 }
