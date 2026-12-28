@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {useEffect,useRef,useState} from "react";
 import AccountSignOut from "@/components/sign-out-button";
+import MembershipCard from "@/components/membership-card";
 type Order={id:string;order_number:string;status:string;currency:string;total_minor:string;created_at:string;payment_status:string};
 export default function AccountDashboard({name,email,phone:initialPhone,avatarUrl:initialAvatar,orders}:{name:string;email:string;phone:string;avatarUrl:string|null;orders:Order[]}){
  const [theme,setTheme]=useState<"dark"|"light">("dark");
@@ -36,6 +37,7 @@ export default function AccountDashboard({name,email,phone:initialPhone,avatarUr
    </section>
    <section className="member-order-summary panel"><span className="eyebrow">YOUR HISTORY / 02</span><div className="member-order-number">{orders.length.toString().padStart(2,"0")}</div><h2>Orders placed</h2><p>{orders.length? "Your VÉNRO orders, all together.":"Your first VÉNRO order will appear here."}</p><Link href="#order-history">VIEW ORDER HISTORY ↗</Link></section>
   </div>
+  <section className="account-membership-wrap"><MembershipCard/></section>
   <section className="member-orders panel" id="order-history"><div className="member-section-head"><div><span className="eyebrow">THE JOURNEY SO FAR / 03</span><h2>Order history<span>.</span></h2></div><Link href="/shop">CONTINUE SHOPPING ↗</Link></div>
    {!orders.length?<div className="member-empty"><span>01 — YOUR FIRST CHAPTER</span><p>No orders yet. The next move is yours.</p><Link href="/shop" className="member-action">EXPLORE THE COLLECTION ↗</Link></div>:<div className="member-order-list">{orders.map(o=><Link href={"/account/orders/"+o.id} key={o.id} className="member-order-row"><div><span>{o.order_number}</span><small>{new Date(o.created_at).toLocaleDateString("en-NG",{day:"2-digit",month:"short",year:"numeric"})}</small></div><div><span className={"member-payment-state "+(o.payment_status==="paid"?"is-paid":"")}>{o.payment_status.replaceAll("_"," ").toUpperCase()}</span><small>{o.status.toUpperCase()}</small></div><strong>{currency(o.total_minor,o.currency)}</strong><b>↗</b></Link>)}</div>}
   </section>
