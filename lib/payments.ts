@@ -1,2 +1,39 @@
 import {withTransaction,query} from "@/lib/db";
-export async function settlePaystackReference(reference:string,cartToken?:string){const secret=process.env.PAYSTACK_SECRET_KEY;if(!secret)throw new Error("Payments are not configured.");const response=await fetch("https://api.paystack.co/transaction/verify/"+encodeURIComponent(reference),{headers:{Authorization:"Bearer "+secret},cache:"no-store"});const payload=await response.json();if(!response.ok||!payload.status||payload.data?.status!=="success")throw new Error("Payment has not been verified as successful.");const tx=payload.data;const payments=await query<{id:string;order_id:string;amount_minor:string;currency:string;status:string;order_number:string}>(`SELECT op.id,op.order_id,op.amount_minor::text,op.currency::text,op.status,o.order_number FROM order_payments op JOIN store_orders o ON o.id=op.order_id WHERE op.provider='paystack' AND op.provider_reference=$1 LIMIT 1`,[reference]);if(!payments.length)throw new Error("Payment reference was not found.");const payment=payments[0];if(Number(tx.amount)!==Number(payment.amount_minor)||tx.currency!==payment.currency)throw new Error("The verified payment amount does not match the order.");const result=await withTransaction(async client=>{const locked=await client.query("SELECT status FROM order_payments WHERE id=$1 FOR UPDATE",[payment.id]);if(!locked.rows.length)throw new Error("Payment record not found.");if(["successful","refunded"].includes(locked.rows[0].status))return {alreadyProcessed:true,stockReview:false};const lines=await client.query<{variant_id:string;quantity:number;product_name:string}>(`SELECT variant_id,quantity,product_name FROM store_order_items WHERE order_id=$1`,[payment.order_id]);let stockReview=false;for(const line of lines.rows){if(!line.variant_id)continue;const available=await client.query("SELECT stock_quantity FROM product_variants WHERE id=$1 FOR UPDATE",[line.variant_id]);if(!available.rows.length||available.rows[0].stock_quantity<line.quantity){stockReview=true;break;}}if(!stockReview){for(const line of lines.rows){if(line.variant_id)await client.query("UPDATE product_variants SET stock_quantity=stock_quantity-$1 WHERE id=$2",[line.quantity,line.variant_id]);}}await client.query("UPDATE order_payments SET status='successful',paid_at=now() WHERE id=$1",[payment.id]);await client.query("UPDATE store_orders SET status=$1,updated_at=now(),customer_note=CASE WHEN $2 THEN concat_ws(' | ',customer_note,'Payment verified; inventory review required') ELSE customer_note END WHERE id=$3",[stockReview?"pending":"confirmed",stockReview,payment.order_id]);await client.query("UPDATE store_coupons SET used_count=used_count+1 WHERE code=(SELECT coupon_code FROM store_orders WHERE id=$1) AND coupon_code IS NOT NULL",[payment.order_id]);if(cartToken)await client.query("DELETE FROM cart_items ci USING shopping_carts sc WHERE ci.cart_id=sc.id AND sc.session_token=$1",[cartToken]);return {alreadyProcessed:false,stockReview};});return {orderNumber:payment.order_number,...result};}
+export async function settlePaystackReference(reference:string,cartToken?:string){
+ const secret=process.env.PAYSTACK_SECRET_KEY;
+ if(!secret)throw new Error("Payments are not configured.");
+ const response=await fetch("https://api.paystack.co/transaction/verify/"+encodeURIComponent(reference),{headers:{Authorization:"Bearer "+secret},cache:"no-store"});
+ const payload=await response.json();
+ if(!response.ok||!payload.status||payload.data?.status!=="success")throw new Error("Payment has not been verified as successful.");
+ const tx=payload.data;
+ const payments=await query<{id:string;order_id:string;amount_minor:string;currency:string;status:string;order_number:string}>(`SELECT op.id,op.order_id,op.amount_minor::text,op.currency::text,op.status,o.order_number FROM order_payments op JOIN store_orders o ON o.id=op.order_id WHERE op.provider='paystack' AND op.provider_reference=$1 LIMIT 1`,[reference]);
+ if(!payments.length)throw new Error("Payment reference was not found.");
+ const payment=payments[0];
+ if(Number(tx.amount)!==Number(payment.amount_minor)||tx.currency!==payment.currency)throw new Error("The verified payment amount does not match the order.");
+ const result=await withTransaction(async client=>{
+  const locked=await client.query("SELECT status FROM order_payments WHERE id=$1 FOR UPDATE",[payment.id]);
+  if(!locked.rows.length)throw new Error("Payment record not found.");
+  if(["successful","refunded"].includes(locked.rows[0].status))return {alreadyProcessed:true,stockReview:false,pointsEarned:0};
+  const lines=await client.query<{variant_id:string;quantity:number;product_name:string}>(`SELECT variant_id,quantity,product_name FROM store_order_items WHERE order_id=$1`,[payment.order_id]);
+  let stockReview=false;
+  for(const line of lines.rows){if(!line.variant_id)continue;const available=await client.query("SELECT stock_quantity FROM product_variants WHERE id=$1 FOR UPDATE",[line.variant_id]);if(!available.rows.length||available.rows[0].stock_quantity<line.quantity){stockReview=true;break;}}
+  if(!stockReview){for(const line of lines.rows){if(line.variant_id)await client.query("UPDATE product_variants SET stock_quantity=stock_quantity-$1 WHERE id=$2",[line.quantity,line.variant_id]);}}
+  await client.query("UPDATE order_payments SET status='successful',paid_at=now() WHERE id=$1",[payment.id]);
+  await client.query("UPDATE store_orders SET status=$1,updated_at=now(),customer_note=CASE WHEN $2 THEN concat_ws(' | ',customer_note,'Payment verified; inventory review required') ELSE customer_note END WHERE id=$3",[stockReview?"pending":"confirmed",stockReview,payment.order_id]);
+  await client.query("UPDATE store_coupons SET used_count=used_count+1 WHERE code=(SELECT coupon_code FROM store_orders WHERE id=$1) AND coupon_code IS NOT NULL",[payment.order_id]);
+  const customer=await client.query<{customer_id:string|null;total_minor:string}>( "SELECT customer_id,total_minor::text FROM store_orders WHERE id=$1",[payment.order_id]);
+  let pointsEarned=0;
+  if(customer.rows[0]?.customer_id){
+   pointsEarned=Math.floor(Number(customer.rows[0].total_minor)/100000);
+   if(pointsEarned>0){
+    const ledger=await client.query(`INSERT INTO customer_loyalty_ledger(customer_id,order_id,points,event_type,note) VALUES($1,$2,$3,'earned','1 point per ₦1,000 of verified order spend') ON CONFLICT DO NOTHING RETURNING points`,[customer.rows[0].customer_id,payment.order_id,pointsEarned]);
+    if(ledger.rows.length){
+     await client.query(`INSERT INTO customer_loyalty_accounts(customer_id,points_balance,lifetime_points,tier) VALUES($1,$2,$2,CASE WHEN $2>=1000 THEN 'ICON' WHEN $2>=250 THEN 'MOTION' ELSE 'FOUNDATION' END) ON CONFLICT(customer_id) DO UPDATE SET points_balance=customer_loyalty_accounts.points_balance+EXCLUDED.points_balance,lifetime_points=customer_loyalty_accounts.lifetime_points+EXCLUDED.lifetime_points,tier=CASE WHEN customer_loyalty_accounts.lifetime_points+EXCLUDED.lifetime_points>=1000 THEN 'ICON' WHEN customer_loyalty_accounts.lifetime_points+EXCLUDED.lifetime_points>=250 THEN 'MOTION' ELSE 'FOUNDATION' END,updated_at=now()`,[customer.rows[0].customer_id,pointsEarned]);
+    }else pointsEarned=0;
+   }
+  }
+  if(cartToken)await client.query("DELETE FROM cart_items ci USING shopping_carts sc WHERE ci.cart_id=sc.id AND sc.session_token=$1",[cartToken]);
+  return {alreadyProcessed:false,stockReview,pointsEarned};
+ });
+ return {orderNumber:payment.order_number,...result};
+}
