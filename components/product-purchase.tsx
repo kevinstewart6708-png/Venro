@@ -18,7 +18,7 @@ export default function ProductPurchase({variants,sizeGuide,pricePending=false}:
   finally{setBusy(false);}
  }
  return <div className="purchase-options">
-  <div className="variant-price">{price||"PRICE ON REQUEST"}</div>
+  <div className="variant-price">{pricePending?"PRICE PENDING REVIEW":price||"PRICE ON REQUEST"}</div>
   <div className="variant-picker-label"><span className="eyebrow">SELECT SIZE / COLOUR</span><span className="muted">{current?([current.size,current.color].filter(Boolean).join(" / ")||"STANDARD"):"NO APPROVED OPTIONS"}</span></div>
   <div className="variant-picker">{variants.map(v=>{const isAvailable=v.stock_quantity>0;return <button type="button" key={v.id} className={"variant-chip"+(selected===v.id?" selected":"")+(isAvailable?"":" sold-out")} onClick={()=>{setSelected(v.id);setQuantity(1);setMessage("");}} disabled={!isAvailable} aria-pressed={selected===v.id} title={isAvailable?"Select "+[v.size,v.color].filter(Boolean).join(" / "):"Out of stock"}><strong>{v.size||"ONE SIZE"}</strong>{v.color&&<small>{v.color}</small>}{!isAvailable&&<em>SOLD OUT</em>}</button>;})}</div>
   {sizeGuide&&<button type="button" className="size-guide-trigger" onClick={()=>setGuideOpen(true)}>VIEW SIZE & FIT GUIDE ↗</button>}
@@ -26,7 +26,7 @@ export default function ProductPurchase({variants,sizeGuide,pricePending=false}:
   <button type="button" className="cta" onClick={add} disabled={busy||unavailable}>{unavailable?"CURRENTLY UNAVAILABLE":busy?"ADDING…":"ADD TO BAG ↗"}</button>
   {message&&<p role="status" className="muted" style={{fontSize:12}}>{message}</p>}
   <p className="muted" style={{fontSize:11}}>Stock is checked again when your bag is updated.</p>
-  <div className="purchase-sticky"><div><small>YOUR SELECTION</small><strong>{price||"PRICE ON REQUEST"}</strong></div><button type="button" onClick={add} disabled={busy||unavailable}>{unavailable?"UNAVAILABLE":busy?"ADDING…":"ADD TO BAG ↗"}</button></div>
+  <div className="purchase-sticky"><div><small>YOUR SELECTION</small><strong>{pricePending?"PRICE PENDING REVIEW":price||"PRICE ON REQUEST"}</strong></div><button type="button" onClick={add} disabled={busy||unavailable}>{unavailable?"UNAVAILABLE":busy?"ADDING…":"ADD TO BAG ↗"}</button></div>
   {guideOpen&&<div className="size-guide-modal" role="dialog" aria-modal="true" aria-labelledby="size-guide-title" onClick={()=>setGuideOpen(false)}><section onClick={e=>e.stopPropagation()}><button type="button" className="size-guide-close" onClick={()=>setGuideOpen(false)} aria-label="Close size guide">CLOSE ×</button><div className="eyebrow">VÉNRO / FIT NOTES</div><h2 className="serif" id="size-guide-title">The right <i>fit.</i></h2><p>{sizeGuide}</p><small>Use the product-specific guidance above. If measurements are not supplied, contact VÉNRO before ordering rather than guessing your size.</small></section></div>}
  </div>;
 }
