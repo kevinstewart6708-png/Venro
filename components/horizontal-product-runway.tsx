@@ -11,15 +11,10 @@ const editorial=[
  {name:"Move With Intent",eyebrow:"03 — PERFORMANCE",copy:"Purposeful design, considered down to the detail."}
 ];
 
-function cutoutUrl(source:string){return source;}
-
 function ProductCutout({src,alt,priority}:{src:string;alt:string;priority:boolean}){
- const [imageSrc,setImageSrc]=useState(()=>cutoutUrl(src));
- const [failed,setFailed]=useState(false);
- useEffect(()=>{setImageSrc(cutoutUrl(src));setFailed(false);},[src]);
  return <div className="product-slide-visual" aria-label={alt}>
   <div className="product-slide-halo"/>
-  <Image src={imageSrc} alt={alt} fill priority={priority} sizes="(max-width:760px) 94vw, 82vw" className="product-slide-image" style={{objectFit:"contain"}} onError={()=>{if(!failed&&imageSrc!==src){setFailed(true);setImageSrc(src);}}}/>
+  <ProductImage src={src} alt={alt} fill priority deliveryWidth={1400} sizes="(max-width:760px) 94vw, 82vw" className="product-slide-image" style={{objectFit:"contain"}}/>
  </div>;
 }
 
