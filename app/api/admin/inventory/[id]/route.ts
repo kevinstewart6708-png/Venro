@@ -20,7 +20,8 @@ export async function PATCH(request:NextRequest,{params}:{params:Promise<{id:str
   if(!await isAdmin())return NextResponse.json({error:"Unauthorized."},{status:401});
   const {id}=await params;
   const body=await request.json().catch(()=>({}));
-  const stock=Number(body.stockQuantity);\n  const expectedStock=Number(body.expectedStockQuantity);
+  const stock=Number(body.stockQuantity);
+  const expectedStock=Number(body.expectedStockQuantity);
   if(!/^[0-9a-f-]{36}$/i.test(id)||!Number.isInteger(stock)||stock<0||!Number.isInteger(expectedStock)||expectedStock<0){
     return NextResponse.json({error:"Enter a valid stock quantity."},{status:400});
   }
@@ -33,8 +34,8 @@ export async function PATCH(request:NextRequest,{params}:{params:Promise<{id:str
   );
   if(!current.length)return NextResponse.json({error:"Variant not found."},{status:404});
   const before=current[0];
-  const rows=await query("UPDATE product_variants SET stock_quantity=$1 WHERE id=$2 RETURNING id",[stock,id]);
-  if(!rows.length)return NextResponse.json({error:"Variant not found."},{status:404});
+  const rows=await query("UPDATE product_variants SET stock_quantity=$1 WHERE id=$2 AND stock_quantity=$3 RETURNING id",[stock,id,expectedStock]);
+  if(!rows.length)return NextResponse.json({error:"Stock changed in another session. Refresh the inventory before retrying."},{status:409});
   let restockResult:{configured:boolean;sent:number;failed:number}|null=null;
   if(before.stock_quantity<=0&&stock>0&&before.is_active&&before.price_review_status==="verified"&&before.identity_verified&&before.product_status==="active"){
     try{
