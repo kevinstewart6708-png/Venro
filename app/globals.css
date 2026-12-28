@@ -1920,31 +1920,19 @@ html.venro-standalone{scroll-padding-top:76px;scroll-padding-bottom:calc(82px + 
 }
 @media(prefers-reduced-motion:reduce){.venro-support-launch,.venro-support-topic-grid button,.venro-support-compose-box>button{transition:none}.venro-support-loading span,.venro-support-send-loader{animation:none}}
 
-/* PWA signature V — precision-drawn launch emblem */
+/* PWA editorial light reveal — abstract, quiet and logo-free. */
 .venro-launch-content{width:min(460px,82vw)}
-.venro-launch-emblem{position:relative;display:grid;place-items:center;width:clamp(104px,24vw,146px);height:clamp(118px,27vw,164px);margin:clamp(24px,6vh,48px) 0 5px;isolation:isolate}
-.venro-launch-emblem svg{position:relative;z-index:1;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 20px rgba(210,224,211,.08))}
-.venro-launch-v-shadow,.venro-launch-v-main{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.venro-launch-v-shadow{stroke:#303a32;stroke-width:10;transform:translate(0 2px)}
-.venro-launch-v-main{stroke:url(#venroVMetal);stroke:#e6e9df;stroke-width:5.2;stroke-dasharray:330;stroke-dashoffset:330;animation:venro-v-draw 1.15s cubic-bezier(.65,0,.25,1) .15s forwards}
-.venro-launch-v-cut{fill:none;stroke:#f4f5ee;stroke-width:1.1;stroke-linecap:round;opacity:0;animation:venro-v-flash .55s 1.15s ease forwards}
-.venro-launch-emblem:before{content:"";position:absolute;inset:5% -20%;background:radial-gradient(ellipse,rgba(187,205,188,.12),transparent 65%);filter:blur(13px);opacity:0;animation:venro-v-aura 1.4s .25s ease forwards}
-.venro-launch-emblem-glint{position:absolute;z-index:2;top:7%;left:8%;width:1px;height:0;background:linear-gradient(180deg,transparent,#e6eee4,transparent);transform:rotate(22deg);transform-origin:top;opacity:0;animation:venro-v-glint .9s 1.05s ease-out forwards}
-.venro-launch-wordmark{margin:16px 0 25px;font-size:clamp(42px,10vw,68px);font-weight:600;letter-spacing:.16em;padding-left:.16em;opacity:0;animation:venro-launch-rise .75s 1.02s both}
+.venro-launch-lightfield{position:relative;display:grid;place-items:center;width:clamp(210px,58vw,320px);height:clamp(74px,18vw,104px);margin:clamp(30px,7vh,54px) 0 12px;isolation:isolate;overflow:visible}
+.venro-launch-lightfield:before{content:"";position:absolute;inset:12% -8%;background:radial-gradient(ellipse at center,rgba(194,211,195,.14),rgba(133,153,136,.045) 38%,transparent 72%);filter:blur(18px);opacity:0;animation:venro-field-bloom 1.15s .05s ease-out forwards}
+.venro-launch-light-ribbon{position:absolute;width:94%;height:1px;top:50%;left:3%;background:linear-gradient(90deg,transparent,rgba(214,226,213,.16) 18%,rgba(238,241,230,.9) 50%,rgba(214,226,213,.16) 82%,transparent);transform:scaleX(.05);transform-origin:center;opacity:0;filter:drop-shadow(0 0 8px rgba(221,235,220,.55));animation:venro-ribbon-reveal .95s cubic-bezier(.2,.7,.2,1) .08s forwards}
+.venro-launch-light-core{position:absolute;width:34%;height:46%;left:33%;top:27%;border-radius:50%;background:radial-gradient(ellipse,rgba(225,236,222,.2),rgba(190,211,191,.055) 40%,transparent 72%);filter:blur(12px);opacity:0;animation:venro-core-breathe 1.05s .15s ease-out forwards}
+.venro-launch-wordmark{margin:8px 0 26px;font-size:clamp(43px,10vw,70px);font-weight:600;letter-spacing:.16em;padding-left:.16em;opacity:0;animation:venro-launch-rise .55s .38s both}
 .venro-launch-overline{letter-spacing:.3em}
 .venro-launch-rule{width:min(160px,45vw);background:#29312b}
-.venro-launch-rule i{background:#d6dfd4;animation-duration:1.35s}
+.venro-launch-rule i{background:#d6dfd4;animation-duration:1.05s}
 .venro-launch-bottom{width:min(250px,70vw);margin-top:16px}
-@keyframes venro-v-draw{0%{stroke-dashoffset:330;opacity:.3}70%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
-@keyframes venro-v-flash{to{opacity:.75}}
-@keyframes venro-v-aura{to{opacity:1}}
-@keyframes venro-v-glint{0%{height:0;opacity:0}25%{opacity:.8}100%{height:110px;opacity:0}}
-@media(max-height:650px){.venro-launch-emblem{height:95px;width:88px;margin:14px 0 2px}.venro-launch-wordmark{margin:10px 0 17px}.venro-launch-overline{font-size:7px}}
-@media(prefers-reduced-motion:reduce){.venro-launch-v-main{stroke-dashoffset:0;animation:none}.venro-launch-v-cut,.venro-launch-emblem:before,.venro-launch-emblem-glint{animation:none;opacity:0}.venro-launch-wordmark{opacity:1;animation:none}}
-
-/* Keep the signature reveal within the existing PWA intro window. */
-.venro-launch-v-main{animation-duration:.58s;animation-delay:.04s}
-.venro-launch-v-cut{animation-delay:.52s}
-.venro-launch-emblem:before{animation-delay:.08s}
-.venro-launch-emblem-glint{animation-delay:.42s;animation-duration:.48s}
-.venro-launch-wordmark{animation-delay:.4s;animation-duration:.42s}
+@keyframes venro-field-bloom{0%{opacity:0;transform:scale(.78)}65%{opacity:1}100%{opacity:.72;transform:scale(1)}}
+@keyframes venro-ribbon-reveal{0%{opacity:0;transform:scaleX(.05)}35%{opacity:1}100%{opacity:.8;transform:scaleX(1)}}
+@keyframes venro-core-breathe{0%{opacity:0;transform:scale(.5)}55%{opacity:.8;transform:scale(1.35)}100%{opacity:.42;transform:scale(1)}}
+@media(max-height:650px){.venro-launch-lightfield{height:64px;width:210px;margin:18px 0 8px}.venro-launch-wordmark{margin:7px 0 18px}.venro-launch-overline{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.venro-launch-lightfield:before,.venro-launch-light-ribbon,.venro-launch-light-core{animation:none;opacity:.65}.venro-launch-wordmark{opacity:1;animation:none}}
