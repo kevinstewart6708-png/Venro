@@ -14,5 +14,5 @@ export const metadata: Metadata = {
 };
 export const viewport:Viewport={themeColor:"#080909",width:"device-width",initialScale:1};
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body className={`${display.variable} ${sans.variable}`}><PwaRegister/>{children}</body></html>;
+  return <html lang="en"><body className={`${display.variable} ${sans.variable}`}><PwaRegister/><div className="page-transition">{children}</div></body></html>;
 }
