@@ -7,7 +7,7 @@ import AdminMobileNav from "@/components/admin-mobile-nav";
 import ThemeToggle from "@/components/theme-toggle";
 
 const links=[
-  ["Overview","/admin"],["Products","/admin/products"],["Orders","/admin/orders"],
+  ["Overview","/admin"],["Products","/admin/products"],["Orders","/admin/orders"],["Support","/admin/support"],
   ["Inventory","/admin/inventory"],["Media","/admin/media"],["Customers","/admin/customers"],
   ["Discounts","/admin/discounts"],["Campaigns","/admin/campaigns"],["Analytics","/admin/analytics"],
   ["Payments","/admin/payments"],["Shipping","/admin/shipping"],["Reviews","/admin/reviews"],
