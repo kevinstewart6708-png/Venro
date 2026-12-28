@@ -196,14 +196,14 @@ function RailScene({ progress, reducedMotion }: SceneProps) {
 }
 
 
-export default function GarmentScrollCanvas({ active, progress, reducedMotion }: { active: boolean; progress: MutableRefObject<number>; reducedMotion: boolean }) {
+export default function GarmentScrollCanvas({ active, progress, reducedMotion, onReady }: { active: boolean; progress: MutableRefObject<number>; reducedMotion: boolean; onReady: () => void }) {
   return <Canvas
     frameloop={active && !reducedMotion ? "always" : "demand"}
     dpr={[1, 1.35]}
     shadows
     camera={{ position: [0,0.1,7.2], fov: 34, near: 0.1, far: 40 }}
     gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
-    onCreated={({ gl }) => { gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.1; }}
+    onCreated={({ gl }) => { gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.1; onReady(); }}
   >
     <RailScene progress={progress} reducedMotion={reducedMotion}/>
   </Canvas>;
