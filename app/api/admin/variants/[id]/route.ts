@@ -27,7 +27,7 @@ export async function PATCH(request:NextRequest,{params}:{params:Promise<{id:str
  try{
   await withTransaction(async client=>{
    const current=await client.query(
-    "SELECT v.id,p.identity_verified,v.price_minor,v.price_source_url,v.price_notes,v.price_review_status FROM product_variants v JOIN products p ON p.id=v.product_id WHERE v.id=$1 FOR UPDATE OF v,p",
+    "SELECT v.id,p.identity_verified,v.sku,v.size,v.color,v.price_minor,v.price_source_url,v.price_notes,v.price_review_status FROM product_variants v JOIN products p ON p.id=v.product_id WHERE v.id=$1 FOR UPDATE OF v,p",
     [id]
    );
    if(!current.rows.length)throw new Error("Variant not found.");
@@ -35,7 +35,9 @@ export async function PATCH(request:NextRequest,{params}:{params:Promise<{id:str
    const nextPrice=price===undefined?Number(row.price_minor):Math.round(price*100);
    const nextSource=source===undefined?(row.price_source_url??""):source;
    const nextNotes=notes===undefined?(row.price_notes??""):notes;
-   const evidenceChanged=nextPrice!==Number(row.price_minor)||nextSource!==(row.price_source_url??"")||nextNotes!==(row.price_notes??"");
+   const nextSize=size===undefined?row.size:size;
+   const nextColor=color===undefined?row.color:color;
+   const evidenceChanged=nextPrice!==Number(row.price_minor)||nextSource!==(row.price_source_url??"")||nextNotes!==(row.price_notes??"")||nextSize!==row.size||nextColor!==row.color;
    // Changing any evidence on an approved variant automatically returns it to research.
    const nextReview=row.price_review_status==="verified"&&evidenceChanged?"researching":(requestedReview??row.price_review_status);
    if(nextReview==="verified"){
