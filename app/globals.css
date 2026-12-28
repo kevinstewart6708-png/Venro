@@ -373,3 +373,48 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 @media(prefers-reduced-motion:reduce){
  .product-slide-image,.product-slide-link span,.product-slide-dots button,.horizontal-runway-controls button{transition:none}
 }
+
+
+/* VÉNRO roadmap additions: discovery, fit, editorial and membership */
+.catalogue-resultbar{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.catalogue-resultbar button,.catalogue-empty button{border:0;background:transparent;color:var(--volt);font-size:9px;letter-spacing:.16em;cursor:pointer}
+.catalogue-stock{display:inline-block;margin-top:10px;color:var(--volt);font-size:8px;letter-spacing:.14em}
+.catalogue-empty{border:1px solid var(--line);padding:26px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.catalogue-empty p{margin:0}
+.membership-card{border:1px solid #3c4938;background:radial-gradient(ellipse at 85% 0,#c7ff3618,transparent 50%),#101410;padding:clamp(22px,4vw,38px);margin:32px 0 40px}
+.membership-top{display:flex;justify-content:space-between;align-items:start;gap:18px}
+.membership-top h2{font-size:clamp(32px,4vw,48px);font-weight:400;margin:12px 0}
+.membership-tier{border:1px solid var(--volt);color:var(--volt);padding:9px 12px;font-size:9px;letter-spacing:.17em}
+.membership-points{display:flex;align-items:baseline;gap:14px;margin:20px 0 14px}
+.membership-points strong{font-family:var(--font-display),Georgia,serif;font-size:clamp(48px,7vw,76px);font-weight:400}
+.membership-points span,.membership-foot{font-size:9px;letter-spacing:.16em;color:#aab1a6}
+.membership-progress{height:3px;background:#343c33;overflow:hidden}.membership-progress div{height:100%;background:var(--volt);transition:width .4s ease}
+.membership-foot{display:flex;justify-content:space-between;gap:12px;margin-top:10px}
+.membership-card>p{font-size:11px;line-height:1.7;margin:20px 0 0}
+.size-guide-trigger{justify-self:start;border:0;border-bottom:1px solid var(--volt);background:transparent;color:var(--paper);padding:8px 0;font-size:9px;letter-spacing:.16em;cursor:pointer}
+.size-guide-modal{position:fixed;inset:0;z-index:1000;background:#000d;display:grid;place-items:center;padding:20px}
+.size-guide-modal section{position:relative;width:min(600px,100%);max-height:85vh;overflow:auto;padding:clamp(26px,5vw,48px);background:#101410;border:1px solid #465143}
+.size-guide-modal h2{font-size:clamp(42px,7vw,66px);font-weight:400;margin:18px 0}
+.size-guide-modal section>p{white-space:pre-wrap;color:#d2d6ce;font-size:14px;line-height:1.9}
+.size-guide-modal section>small{display:block;color:var(--muted);font-size:10px;line-height:1.8;margin-top:22px}
+.size-guide-close{position:absolute;right:20px;top:20px;border:0;background:transparent;color:var(--paper);font-size:9px;letter-spacing:.15em;cursor:pointer}
+.related-products{border-top:1px solid var(--line)}
+.related-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.related-card{min-width:0}
+.related-image{position:relative;aspect-ratio:4/5;background:#141915;overflow:hidden}
+.related-card small{display:block;color:var(--volt);font-size:8px;letter-spacing:.16em;margin-top:14px}
+.related-card h3{font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.related-card>span{font-size:12px;color:#b8beb5}
+.editorial-campaigns{padding:70px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.editorial-campaign-head{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:28px}
+.editorial-campaign-head>span{font-size:9px;letter-spacing:.18em;color:var(--muted)}
+.editorial-campaign-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.editorial-campaign-grid article{min-height:250px;padding:26px;border:1px solid var(--line);background:radial-gradient(ellipse at 80% 0,#c7ff3612,transparent 65%),#101410;display:flex;flex-direction:column;align-items:start}
+.editorial-campaign-grid h2{font-size:clamp(28px,3vw,42px);font-weight:400;margin:22px 0 10px}
+.editorial-campaign-grid p{font-size:12px;color:#aeb5aa;line-height:1.8}
+.editorial-campaign-grid a{margin-top:auto;padding-top:18px;color:var(--volt);font-size:9px;letter-spacing:.15em}
+.campaign-detail article{padding:clamp(60px,12vw,150px) 0;max-width:900px;margin:auto}
+.campaign-detail h1{font-size:clamp(58px,10vw,120px);font-weight:400;line-height:.95;margin:24px 0}
+.campaign-date{color:var(--muted);font-size:9px;letter-spacing:.16em;margin:28px 0 50px}
+.campaign-body{white-space:pre-wrap;max-width:680px;color:#d4d8d0;font-size:clamp(15px,1.5vw,18px);line-height:2}
+@media(max-width:760px){.related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.editorial-campaign-grid{grid-template-columns:1fr}.editorial-campaigns{padding:52px 0}.catalogue-empty{align-items:start;flex-direction:column}.membership-foot{font-size:8px}.catalogue-resultbar{align-items:start}.catalogue-resultbar button{padding:0}.catalogue-controls{grid-template-columns:1fr 1fr}.catalogue-controls input:first-child{grid-column:1/-1}}
