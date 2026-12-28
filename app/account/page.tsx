@@ -17,4 +17,4 @@ async function AccountDetails(){
  const profile=profiles[0];const profileName=[profile?.first_name,profile?.last_name].filter(Boolean).join(" ");
  return <AccountDashboard name={profileName||data.user.name||"VÉNRO member"} email={email} phone={profile?.phone??""} avatarUrl={profile?.avatar_url??null} orders={orders}/>;
 }
-export default function Account(){return <main className="shell account-page"><SiteHeader contained={false}/><Suspense fallback={<div className="account-loading">PREPARING YOUR SPACE…</div>}><AccountDetails/></Suspense></main>}
+export default function Account(){return <><SiteHeader contained={false}/><main className="shell account-page"><Suspense fallback={<div className="account-loading">PREPARING YOUR SPACE…</div>}><AccountDetails/></Suspense></main></>}
