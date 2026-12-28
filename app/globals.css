@@ -2494,3 +2494,48 @@ html.venro-standalone{scroll-padding-top:76px;scroll-padding-bottom:calc(82px + 
  .catalogue-card-actions{gap:6px}
  .catalogue-card-actions .product-share-button{min-height:32px;padding:0 10px}
 }
+
+/* Make product-page service links read as clear, tappable actions. */
+.product-service{
+ gap:9px;
+ margin:22px 0;
+ padding:14px 0;
+ border-top:1px solid var(--line);
+ border-bottom:1px solid var(--line);
+}
+.product-service>a{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:14px;
+ width:100%;
+ max-width:100%;
+ min-height:48px;
+ padding:0 16px;
+ border:1px solid var(--glass-border);
+ border-radius:12px;
+ background:var(--surface-soft);
+ color:var(--paper);
+ font-size:11px;
+ font-weight:650;
+ letter-spacing:.075em;
+ line-height:1.45;
+ transition:background .2s ease,border-color .2s ease,transform .2s ease;
+}
+.product-service>a:hover{
+ border-color:var(--paper);
+ background:var(--surface-raised);
+ text-decoration:none;
+ transform:translateY(-1px);
+}
+.product-service p{
+ margin-top:3px;
+ color:var(--muted);
+ font-size:11px;
+ line-height:1.65;
+}
+@media(max-width:760px){
+ .product-service{gap:8px;margin:18px 0;padding:12px 0}
+ .product-service>a{min-height:50px;padding:0 14px;font-size:10px;letter-spacing:.055em}
+ .product-service p{font-size:11px}
+}
