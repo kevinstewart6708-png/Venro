@@ -1740,3 +1740,20 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 :root[data-theme="light"] .venro-support-chat-area>header select{background:#fff;color:#172019}
 :root[data-theme="light"] .venro-support-admin-compose>div button{color:#4f5b52;border-color:rgba(20,35,25,.2)}
 :root[data-theme="light"] .venro-support-admin-compose>div button.active{background:#e1e8e1;color:#172019}
+
+
+/* VÉNRO native-app entry — a restrained editorial reveal, only on PWA launch. */
+.venro-launch-screen{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:#080909;color:#f1f0e9;opacity:1;visibility:visible;animation:venro-launch-out .72s cubic-bezier(.76,0,.24,1) .12s both}
+.venro-launch-content{position:relative;z-index:1;width:min(440px,78vw);display:flex;flex-direction:column;align-items:center;text-align:center;animation:venro-launch-content-in .9s cubic-bezier(.2,.75,.25,1) both}
+.venro-launch-overline{font:500 8px/1.4 Arial, sans-serif;letter-spacing:.28em;color:#a7aaa4;animation:venro-launch-rise .8s .08s both}
+.venro-launch-wordmark{margin:25px 0 28px;padding-left:.12em;font-family:var(--font-archivo),Arial,sans-serif;font-size:clamp(54px,12vw,88px);font-weight:650;letter-spacing:.105em;line-height:.9;color:#f1f0e9}
+.venro-launch-rule{display:block;position:relative;width:min(190px,54vw);height:1px;overflow:hidden;background:#343a35}
+.venro-launch-rule i{position:absolute;inset:0 auto 0 0;width:36%;background:#c7d0c4;animation:venro-launch-progress 1.1s cubic-bezier(.4,0,.2,1) .12s both}
+.venro-launch-bottom{display:flex;justify-content:space-between;width:min(260px,68vw);margin-top:18px;color:#777e76;font:500 7px/1.4 Arial,sans-serif;letter-spacing:.2em;animation:venro-launch-rise .8s .18s both}
+.venro-launch-grain{position:absolute;inset:-50%;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");animation:venro-grain-drift 1.8s steps(3) infinite}
+@keyframes venro-launch-out{0%,72%{opacity:1;visibility:visible;clip-path:inset(0)}100%{opacity:0;visibility:hidden;clip-path:inset(0 0 100%)}}
+@keyframes venro-launch-content-in{from{opacity:0;transform:translateY(12px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes venro-launch-rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes venro-launch-progress{from{transform:translateX(-110%)}to{transform:translateX(300%)}}
+@keyframes venro-grain-drift{0%{transform:translate(0,0)}33%{transform:translate(2%,-1%)}66%{transform:translate(-1%,2%)}100%{transform:translate(1%,1%)}}
+@media(prefers-reduced-motion:reduce){.venro-launch-screen,.venro-launch-content,.venro-launch-overline,.venro-launch-bottom,.venro-launch-grain,.venro-launch-rule i{animation:none!important}.venro-launch-screen{transition:opacity .2s ease}.venro-launch-rule i{width:100%}}
