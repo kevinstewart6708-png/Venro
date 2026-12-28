@@ -110,7 +110,6 @@ function Orbit() {
 function Scene() {
   return (
     <>
-      <perspectiveCamera makeDefault position={[0, 0.12, 6.2]} fov={34} />
       <ambientLight intensity={0.72} />
       <directionalLight position={[3.5, 5, 4]} intensity={2.1} />
       <pointLight position={[-3.8, 1.2, 2.5]} intensity={18} color="#dce7ee" />
