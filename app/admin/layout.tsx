@@ -2,6 +2,7 @@ import Link from "next/link";
 import {isAdmin} from "@/lib/auth";
 import {redirect} from "next/navigation";
 import AdminLogout from "@/components/admin-logout";
+import AdminMobileNav from "@/components/admin-mobile-nav";
 
 const links=[
   ["Overview","/admin"],["Products","/admin/products"],["Orders","/admin/orders"],
@@ -31,9 +32,14 @@ export default async function AdminLayout({children}:{children:React.ReactNode})
       .venro-admin-mobile[open] .venro-admin-burger i:first-child{transform:translateY(3.25px) rotate(45deg)}
       .venro-admin-mobile[open] .venro-admin-burger i:last-child{transform:translateY(-3.25px) rotate(-45deg)}
       .venro-admin-burger i{transition:transform .2s}
-      .venro-admin-drawer{position:absolute;top:calc(100% + 12px);right:0;width:min(88vw,360px);max-height:min(72vh,680px);overflow-y:auto;padding:12px;border:1px solid rgba(230,235,232,.18);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.045) 38%,transparent 70%),rgba(17,21,19,.88);box-shadow:0 24px 70px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.16);-webkit-backdrop-filter:blur(34px) saturate(190%);backdrop-filter:blur(34px) saturate(190%)}
+      .venro-admin-menu-layer{position:fixed;inset:0;z-index:10000}
+      .venro-admin-menu-backdrop{position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(4,6,5,.48);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+      .venro-admin-drawer{position:absolute;top:0;right:0;width:min(88vw,390px);height:100%;height:100dvh;overflow-y:auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(22px + env(safe-area-inset-bottom));border-left:1px solid rgba(230,235,232,.2);background:linear-gradient(145deg,rgba(255,255,255,.19),rgba(255,255,255,.055) 38%,transparent 70%),rgba(17,21,19,.88);box-shadow:-24px 0 70px rgba(0,0,0,.48),inset 1px 0 0 rgba(255,255,255,.16);-webkit-backdrop-filter:blur(36px) saturate(195%);backdrop-filter:blur(36px) saturate(195%)}
+      .venro-admin-drawer-head{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 18px;color:#aeb4b0;font-size:9px;letter-spacing:.2em}
+      .venro-admin-drawer-head button{width:34px;height:34px;border:1px solid rgba(230,235,232,.18);border-radius:50%;background:rgba(255,255,255,.07);color:#f0f0eb;font-size:23px;line-height:1}
+
       .venro-admin-drawer a{display:flex;align-items:center;min-height:46px;padding:0 13px;border-bottom:1px solid rgba(230,235,232,.09);color:#e8ebe7;text-decoration:none;font-size:11px;letter-spacing:.1em}
-      .venro-admin-drawer a:last-child{border-bottom:0}
+      .venro-admin-drawer a:last-child{border-bottom:0}\n      .venro-admin-drawer a span{margin-left:auto;color:#9ca5a0}
       .venro-admin-drawer a:hover,.venro-admin-drawer a:focus-visible{background:rgba(255,255,255,.07);color:#fff;outline:none}
       .venro-admin-content{min-width:0}
       .venro-admin-content main{min-height:calc(100vh - 108px)}
@@ -44,6 +50,41 @@ export default async function AdminLayout({children}:{children:React.ReactNode})
         .venro-admin-mobile{display:block}
         .venro-admin-nav{display:none}
         .venro-admin-content main{min-height:calc(100vh - 64px)}
+      }
+      /* Admin-wide responsive surfaces and neutral VÉNRO colour system. */
+      .venro-admin{--admin-accent:#c5ccca;--admin-line:rgba(226,232,228,.15);--admin-glass:rgba(25,30,28,.68);overflow-x:clip}
+      .venro-admin :is(a,button,[role="button"]):hover,.venro-admin :is(a,button,[role="button"]):focus-visible{color:#f3f5f3!important}
+      .venro-admin :is(a,button,[role="button"]):focus-visible{outline-color:rgba(220,228,223,.65)}
+      .venro-admin [style*="c7ff36"],.venro-admin [style*="lime"],.venro-admin [style*="84cc16"]{color:#d7ddda!important;border-color:rgba(220,228,223,.45)!important;background-color:rgba(220,228,223,.08)!important}
+      .venro-admin :is(input,select,textarea){max-width:100%;min-width:0}
+      .venro-admin :is(img,video,canvas,svg){max-width:100%}
+      .venro-admin :is(.admin-table,.table-wrap,.admin-table-wrap){display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+      .venro-admin .admin-table{min-width:640px}
+      .venro-admin :is(.admin-metrics,.admin-grid,.admin-dashboard-grid,.admin-stats-grid){grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+      .venro-admin :is(.admin-card,.admin-panel,.admin-metrics article,.admin-review-list article,.admin-settings-list article){background:linear-gradient(145deg,rgba(255,255,255,.055),transparent 42%),rgba(24,29,27,.68);border-color:var(--admin-line);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 14px 36px rgba(0,0,0,.12);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%)}
+      .venro-admin :is(main,section,article,form){min-width:0}
+      .venro-admin-content{width:100%;max-width:100%;overflow-x:clip}
+      .venro-admin-content main{width:100%;max-width:100%;padding-left:clamp(16px,3vw,42px);padding-right:clamp(16px,3vw,42px)}
+      .venro-admin-menu-trigger{display:flex!important;align-items:center;justify-content:center;gap:10px;min-width:88px;min-height:44px;padding:0 14px;border:1px solid rgba(230,235,232,.25);border-radius:15px;color:#f0f0eb!important;background:linear-gradient(145deg,rgba(255,255,255,.19),rgba(255,255,255,.045) 56%,rgba(0,0,0,.14))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 8px 24px rgba(0,0,0,.2);-webkit-backdrop-filter:blur(24px) saturate(200%);backdrop-filter:blur(24px) saturate(200%);font-size:10px;font-weight:650;letter-spacing:.14em;cursor:pointer}
+      .venro-admin-burger{display:grid;gap:5px;width:18px;flex:none}
+      .venro-admin-burger i{display:block;width:18px;height:2px;border-radius:2px;background:#f0f0eb}
+      .venro-admin-burger.is-open i:first-child{transform:translateY(3.5px) rotate(45deg)}
+      .venro-admin-burger.is-open i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+      @media(max-width:680px){
+        .venro-admin-top{display:grid;grid-template-columns:1fr auto auto;align-items:center}
+        .venro-admin-content main{padding-left:16px;padding-right:16px}
+        .venro-admin-content :is(h1,h2){overflow-wrap:anywhere}
+        .venro-admin-content :is(.admin-metrics,.admin-grid,.admin-dashboard-grid,.admin-stats-grid){grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+        .venro-admin-content :is(.admin-metrics article,.admin-card,.admin-panel){padding:14px;min-width:0}
+        .venro-admin-content :is(.admin-actions,.admin-toolbar,.admin-review-actions){display:flex;flex-wrap:wrap;gap:9px}
+        .venro-admin-content :is(form,.admin-edit-form){width:100%;max-width:100%}
+        .venro-admin-content :is(input,select,textarea,button){font-size:16px}
+        .venro-admin-content :is(.admin-settings-list article){align-items:flex-start}
+      }
+      @media(max-width:390px){
+        .venro-admin-content :is(.admin-metrics,.admin-grid,.admin-dashboard-grid,.admin-stats-grid){grid-template-columns:minmax(0,1fr)}
+        .venro-admin-top{padding-left:10px;padding-right:10px}
+        .venro-admin-menu-trigger{min-width:78px;padding:0 10px}
       }
       @media(prefers-reduced-transparency:reduce){
         .venro-admin-top,.venro-admin-nav,.venro-admin-menu-trigger,.venro-admin-drawer{-webkit-backdrop-filter:none;backdrop-filter:none}
