@@ -3,7 +3,7 @@ import ProductImage from "@/components/product-image";
 import Link from "next/link";
 import {useCallback,useEffect,useRef,useState} from "react";
 
-type Product={id:string;name:string;slug:string;category:string|null;image_url:string;price_minor:string|null;currency:string;price_verified:boolean};
+type Product={id:string;name:string;slug:string;category:string|null;image_url:string|null;price_minor:string|null;currency:string;price_verified:boolean};
 type Slide={id:string;name:string;eyebrow:string;copy:string;image:string;href:string};
 const editorial=[
  {name:"Street / Everyday",eyebrow:"01 — THE DAILY UNIFORM",copy:"A sharper point of view on everyday movement."},
@@ -19,7 +19,7 @@ function ProductCutout({src,alt,priority}:{src:string;alt:string;priority:boolea
 }
 
 export default function HorizontalProductRunway({products=[]}:{products?:Product[]}){
- const slides:Slide[]=products.length?products.map((p,i)=>({id:p.id,name:p.name,eyebrow:String(i+1).padStart(2,"0")+" — "+(p.category??"VÉNRO COLLECTION").toUpperCase(),copy:p.price_minor?new Intl.NumberFormat("en-NG",{style:"currency",currency:p.currency??"NGN",maximumFractionDigits:0}).format(Number(p.price_minor)/100):"PRICE ON REQUEST",image:p.image_url,href:"/product/"+p.slug})):editorial.map((p,i)=>({...p,id:String(i),image:"",href:"/shop"}));
+ const slides:Slide[]=products.length?products.map((p,i)=>({id:p.id,name:p.name,eyebrow:String(i+1).padStart(2,"0")+" — "+(p.category??"VÉNRO COLLECTION").toUpperCase(),copy:p.price_minor?new Intl.NumberFormat("en-NG",{style:"currency",currency:p.currency??"NGN",maximumFractionDigits:0}).format(Number(p.price_minor)/100):"PRICE ON REQUEST",image:p.image_url??"",href:"/product/"+p.slug})):editorial.map((p,i)=>({...p,id:String(i),image:"",href:"/shop"}));
  const section=useRef<HTMLElement>(null);const track=useRef<HTMLDivElement>(null);const [active,setActive]=useState(0);const [paused,setPaused]=useState(false);
  const go=useCallback((index:number)=>{const el=track.current;if(!el||!slides.length)return;const next=(index+slides.length)%slides.length;const card=el.children[next] as HTMLElement|undefined;if(card)el.scrollTo({left:card.offsetLeft-el.offsetLeft,behavior:"smooth"});setActive(next);},[slides.length]);
  const sync=useCallback(()=>{const el=track.current;if(!el)return;const cards=Array.from(el.children) as HTMLElement[];if(!cards.length)return;let nearest=0,dist=Infinity;cards.forEach((card,i)=>{const d=Math.abs(card.offsetLeft-el.offsetLeft-el.scrollLeft);if(d<dist){dist=d;nearest=i;}});setActive(nearest);},[]);
@@ -31,6 +31,6 @@ export default function HorizontalProductRunway({products=[]}:{products?:Product
    <div className="product-slide-content"><span className="eyebrow">{slide.eyebrow}</span><h3>{slide.name}</h3><p>{slide.copy}</p><Link href={slide.href} className="product-slide-link">{products.length?"DISCOVER THIS PIECE":"EXPLORE THE COLLECTION"} <span>↗</span></Link></div>
    <span className="product-slide-index">{String(i+1).padStart(2,"0")} / {String(slides.length).padStart(2,"0")}</span>
   </article>)}</div>
-  <div className="product-slideshow-footer"><span>SWIPE / SCROLL TO EXPLORE</span><div className="product-slide-dots" aria-label="Choose a slide">{slides.length<=12?slides.map((s,i)=><button key={s.id} type="button" aria-label={"Go to slide "+(i+1)} aria-current={i===active?"true":undefined} className={i===active?"active":""} onClick={()=>go(i)}/>):<span className="product-slide-count-progress"><i style={{transform:"scaleX("+(slides.length?(active+1)/slides.length:0)+")"}}/></span>}}</div><span>{products.length?"CURRENT PRODUCT EDIT":"VÉNRO COLLECTION PREVIEW"}</span></div>
+  <div className="product-slideshow-footer"><span>SWIPE / SCROLL TO EXPLORE</span><div className="product-slide-dots" aria-label="Choose a slide">{slides.length<=12?slides.map((s,i)=><button key={s.id} type="button" aria-label={"Go to slide "+(i+1)} aria-current={i===active?"true":undefined} className={i===active?"active":""} onClick={()=>go(i)}/>):<span className="product-slide-count-progress"><i style={{transform:"scaleX("+(slides.length?(active+1)/slides.length:0)+")"}}/></span>}</div><span>{products.length?"CURRENT PRODUCT EDIT":"VÉNRO COLLECTION PREVIEW"}</span></div>
  </section>;
 }
