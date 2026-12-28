@@ -1087,3 +1087,6 @@ html{background:var(--ink);color-scheme:dark}
 @keyframes payment-pulse{70%,100%{box-shadow:0 0 0 10px transparent}}
 @media(prefers-reduced-motion:reduce){.payment-confirmation-mark,.payment-confirmation-mark svg,.payment-pulse{animation:none}.payment-confirmation-mark svg{stroke-dashoffset:0}}
 @media(max-width:600px){.payment-confirmation{min-height:480px;padding:28px 22px}.payment-confirmation-mark{width:76px;height:76px;margin-bottom:28px}}
+
+/* Keep editorial emphasis upright; VÉNRO does not use italic display copy. */
+em,i{font-style:normal}
