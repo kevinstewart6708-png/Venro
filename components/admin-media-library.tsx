@@ -30,9 +30,12 @@ export default function AdminMediaLibrary({products,initialImages}:{products:Pro
   if(input.current)input.current.value="";
  }
  async function makePrimary(image:Media){
-  const response=await fetch("/api/admin/products/"+image.product_id+"/images",{method:"PATCH",headers:{"content-type":"application/json"},body:JSON.stringify({imageId:image.id})});
-  const data=await response.json();if(!response.ok){setProgress(data.error||"Unable to update primary image.");return;}
-  setImages(current=>current.map(x=>x.product_id===image.product_id?{...x,is_primary:x.id===image.id}:x));setProgress("Primary image updated for "+image.product_name+".");
+  setProgress("Updating primary image…");
+  try{
+   const response=await fetch("/api/admin/products/"+image.product_id+"/images",{method:"PATCH",headers:{"content-type":"application/json"},body:JSON.stringify({imageId:image.id})});
+   const data=await response.json();if(!response.ok)throw new Error(data.error||"Unable to update primary image.");
+   setImages(current=>current.map(x=>x.product_id===image.product_id?{...x,is_primary:x.id===image.id}:x));setProgress("Primary image updated for "+image.product_name+".");
+  }catch(e){setProgress(e instanceof Error?e.message:"Network error while updating primary image.");}
  }
  return <section className="admin-media" style={{maxWidth:"none",marginTop:26}}>
   <div className="admin-media-head"><div><div className="eyebrow">UPLOAD / CLOUDINARY</div><h2 className="serif">Add product imagery.</h2><p className="muted">Choose a catalogue product, then upload one or multiple JPG, PNG, WebP or AVIF images. Each file is uploaded to the VÉNRO Cloudinary products folder and attached to the selected product.</p></div><label className="cta admin-upload">{busy?"UPLOADING…":"SELECT IMAGES ↗"}<input ref={input} type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple disabled={busy||!products.length} onChange={e=>void upload(e.target.files)}/></label></div>
