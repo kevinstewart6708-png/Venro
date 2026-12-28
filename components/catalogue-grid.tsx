@@ -12,6 +12,7 @@ export default function CatalogueGrid({products}:{products:Product[]}){
  const [maxPrice,setMaxPrice]=useState("");
  const [availability,setAvailability]=useState("ALL");
  const [page,setPage]=useState(1);
+ const [filtersOpen,setFiltersOpen]=useState(false);
  const pageSize=12;
  const categories=useMemo(()=>["ALL",...Array.from(new Set(products.map(p=>p.category??"OTHER"))).sort((a,b)=>a.localeCompare(b))],[products]);
  useEffect(()=>{
@@ -41,16 +42,21 @@ export default function CatalogueGrid({products}:{products:Product[]}){
  const pageItems=visible.slice((currentPage-1)*pageSize,currentPage*pageSize);
  function clear(){setSearch("");setCategory("ALL");setSort("newest");setMinPrice("");setMaxPrice("");setAvailability("ALL");setPage(1);}
  return <>
-  <div className="catalogue-category-rail" aria-label="Browse categories">{categories.map(value=><button type="button" key={value} onClick={()=>{setCategory(value);setPage(1);}} className={category===value?"is-active":""}>{value==="ALL"?"ALL PIECES":value}</button>)}</div>
-  <div className="catalogue-controls">
-   <input aria-label="Search products" placeholder="Search pieces, categories or details…" value={search} onChange={e=>{setSearch(e.target.value);setPage(1);}}/>
+  <div className="catalogue-search-row">
+   <input className="catalogue-search" aria-label="Search products" placeholder="Search pieces, categories or details…" value={search} onChange={e=>{setSearch(e.target.value);setPage(1);}}/>
+  </div>
+  <div className="catalogue-filter-heading">
+   <span className="catalogue-count">Showing {visible.length} of {products.length} pieces</span>
+   <button type="button" className="catalogue-filter-toggle" aria-expanded={filtersOpen} onClick={()=>setFiltersOpen(open=>!open)}><span>{filtersOpen?"CLOSE FILTERS":"FILTER & SORT"}</span><span aria-hidden="true">{filtersOpen?"−":"＋"}</span></button>
+  </div>
+  {filtersOpen&&<div className="catalogue-controls">
    <select aria-label="Filter category" value={category} onChange={e=>{setCategory(e.target.value);setPage(1);}}>{categories.map(x=><option key={x} value={x}>{x==="ALL"?"All categories":x}</option>)}</select>
    <select aria-label="Sort products" value={sort} onChange={e=>{setSort(e.target.value);setPage(1);}}><option value="newest">Newest</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name: A to Z</option></select>
    <input aria-label="Minimum price in naira" inputMode="numeric" type="number" min="0" step="500" placeholder="MIN PRICE (₦)" value={minPrice} onChange={e=>{setMinPrice(e.target.value);setPage(1);}}/>
    <input aria-label="Maximum price in naira" inputMode="numeric" type="number" min="0" step="500" placeholder="MAX PRICE (₦)" value={maxPrice} onChange={e=>{setMaxPrice(e.target.value);setPage(1);}}/>
    <select aria-label="Filter availability" value={availability} onChange={e=>{setAvailability(e.target.value);setPage(1);}}><option value="ALL">ALL AVAILABILITY</option><option value="IN_STOCK">IN STOCK ONLY</option></select>
-  </div>
-  <div className="catalogue-resultbar"><p className="catalogue-count">Showing {visible.length} of {products.length} products</p>{activeFilters&&<button type="button" onClick={clear}>Clear all filters</button>}</div>
+  </div>}
+  <div className="catalogue-resultbar">{activeFilters&&<button type="button" onClick={clear}>Clear all filters</button>}</div>
   {activeFilters&&<div className="catalogue-active-filters" aria-label="Active filters">
    {search&&<button type="button" onClick={()=>{setSearch("");setPage(1);}}>Search: {search} ×</button>}
    {category!=="ALL"&&<button type="button" onClick={()=>{setCategory("ALL");setPage(1);}}>Category: {category} ×</button>}
