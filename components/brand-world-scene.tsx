@@ -1,12 +1,24 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
+import { Component, useEffect, useRef, useState, type ErrorInfo, type ReactNode } from "react";
 
 const BrandWorldCanvas = dynamic(() => import("@/components/brand-world-canvas"), {
   ssr: false,
   loading: () => null,
 });
+
+class SceneErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    console.error("VÉNRO 3D scene unavailable; using static brand mark", error, info);
+  }
+  render() {
+    if (this.state.failed) return null;
+    return this.props.children;
+  }
+}
 
 export default function BrandWorldScene() {
   const host = useRef<HTMLDivElement>(null);
@@ -35,7 +47,7 @@ export default function BrandWorldScene() {
   return (
     <div ref={host} className="brand-world-canvas" aria-hidden="true">
       <span className="brand-world-fallback">V</span>
-      <BrandWorldCanvas active={active && !reducedMotion} />
+      <SceneErrorBoundary><BrandWorldCanvas active={active && !reducedMotion} /></SceneErrorBoundary>
     </div>
   );
 }
