@@ -4,6 +4,7 @@ import {isAdmin} from "@/lib/auth";
 import {redirect} from "next/navigation";
 import AdminLogout from "@/components/admin-logout";
 import AdminMobileNav from "@/components/admin-mobile-nav";
+import ThemeToggle from "@/components/theme-toggle";
 
 const links=[
   ["Overview","/admin"],["Products","/admin/products"],["Orders","/admin/orders"],
@@ -90,6 +91,29 @@ export default async function AdminLayout({children}:{children:React.ReactNode})
         .venro-admin-top{width:calc(100% - 20px);padding-left:12px;padding-right:12px;border-radius:999px}
         .venro-admin-menu-trigger{width:42px;min-width:42px;height:42px;padding:0}
       }
+      /* Admin light theme: retain the same floating glass geometry with a complete readable light palette. */
+      :root[data-theme="light"] .venro-admin{background:#f2f4f1!important;color:#171c19!important;--admin-line:rgba(25,35,28,.14);--admin-glass:rgba(255,255,255,.76)}
+      :root[data-theme="light"] .venro-admin-top{background:rgba(250,252,249,.78);border-color:rgba(30,42,34,.15);box-shadow:0 14px 38px rgba(30,42,34,.10),inset 0 1px 0 rgba(255,255,255,.95);color:#171c19}
+      :root[data-theme="light"] .venro-admin-topmeta{color:#59645d}
+      :root[data-theme="light"] .venro-admin-nav{background:rgba(248,250,247,.82);border-color:rgba(30,42,34,.13)}
+      :root[data-theme="light"] .venro-admin-nav a{color:#59645d}
+      :root[data-theme="light"] .venro-admin-nav a:hover,:root[data-theme="light"] .venro-admin-nav a:focus-visible{color:#111713!important;border-color:rgba(30,42,34,.22)}
+      :root[data-theme="light"] .venro-admin-menu-trigger{color:#171c19!important;background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(235,240,235,.82))!important;border-color:rgba(30,42,34,.18);box-shadow:inset 0 1px 0 #fff,0 8px 22px rgba(30,42,34,.10)}
+      :root[data-theme="light"] .venro-admin-burger i{background:#171c19}
+      :root[data-theme="light"] .venro-admin-menu-backdrop{background:rgba(27,35,29,.18)}
+      :root[data-theme="light"] .venro-admin-drawer{background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(245,248,244,.84) 38%,rgba(232,238,232,.9) 70%);border-color:rgba(30,42,34,.16);box-shadow:-24px 0 70px rgba(30,42,34,.14),inset 1px 0 0 #fff}
+      :root[data-theme="light"] .venro-admin-drawer-head{color:#59645d}
+      :root[data-theme="light"] .venro-admin-drawer-head button{color:#171c19;background:rgba(255,255,255,.72);border-color:rgba(30,42,34,.15)}
+      :root[data-theme="light"] .venro-admin-drawer a{color:#252d27;border-color:rgba(30,42,34,.12)}
+      :root[data-theme="light"] .venro-admin-drawer a span{color:#69736c}
+      :root[data-theme="light"] .venro-admin-drawer a:hover,:root[data-theme="light"] .venro-admin-drawer a:focus-visible{color:#111713;background:rgba(255,255,255,.7)}
+      :root[data-theme="light"] .venro-admin-content{color:#171c19}
+      :root[data-theme="light"] .venro-admin-content :is(.admin-card,.admin-panel,.admin-metrics article,.admin-review-list article,.admin-settings-list article){background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(248,250,247,.72));border-color:rgba(30,42,34,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 14px 36px rgba(30,42,34,.07);color:#202722}
+      :root[data-theme="light"] .venro-admin-content :is(p,small,label,.muted,.admin-muted){color:#59645d}
+      :root[data-theme="light"] .venro-admin-content :is(input,select,textarea){background:#fff;color:#171c19;border-color:rgba(30,42,34,.2);color-scheme:light}
+      :root[data-theme="light"] .venro-admin-content :is(table,th,td){border-color:rgba(30,42,34,.14)}
+      :root[data-theme="light"] .venro-admin-content :is(th){color:#59645d}
+      :root[data-theme="light"] .venro-admin-content :is(button,[role="button"]){border-color:rgba(30,42,34,.2)}
       @media(prefers-reduced-transparency:reduce){
         .venro-admin-top,.venro-admin-nav,.venro-admin-menu-trigger,.venro-admin-drawer{-webkit-backdrop-filter:none;backdrop-filter:none}
         .venro-admin-top,.venro-admin-nav{background:#090b09}
@@ -99,7 +123,7 @@ export default async function AdminLayout({children}:{children:React.ReactNode})
     `}</style>
     <header className="venro-admin-top">
       <Link href="/admin" className="venro-admin-brand" aria-label="VÉNRO admin home"><Image src="/brand/venro-chrome.svg" alt="VÉNRO" width={210} height={46} priority/></Link>
-      <div className="venro-admin-topmeta"><span>PRIVATE CONTROL ROOM</span><AdminLogout/></div>
+      <div className="venro-admin-topmeta"><span>PRIVATE CONTROL ROOM</span><ThemeToggle/><AdminLogout/></div>
       <div className="venro-admin-mobile"><AdminMobileNav/></div>
     </header>
     <nav className="venro-admin-nav" aria-label="Admin sections">
