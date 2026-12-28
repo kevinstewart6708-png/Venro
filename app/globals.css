@@ -116,3 +116,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .catalogue-product-link{display:block}
 .catalogue-save{display:flex;justify-content:flex-end;margin-top:12px}
 .catalogue-save .save-piece-button{padding:8px 11px}
+
+.detail-image-zoom{display:block;width:100%;border:0;padding:0;text-align:left;cursor:zoom-in;overflow:hidden}
+.detail-image-zoom img{transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+.detail-image-zoom:hover img{transform:scale(1.035)}
+.gallery-zoom-hint{position:absolute;z-index:1;right:16px;bottom:16px;padding:10px 13px;background:#080909cf;color:var(--volt);font-size:8px;letter-spacing:.18em}
+.gallery-zoom{position:fixed;z-index:100;inset:0;background:#050605f5;display:grid;grid-template-rows:1fr auto;place-items:center;padding:clamp(16px,4vw,42px);animation:venro-page-enter .22s ease both}
+.gallery-zoom-image{position:relative;width:min(100%,1100px);height:min(82svh,1000px)}
+.gallery-zoom-close{position:absolute;z-index:2;right:24px;top:22px;background:#111512;border:1px solid #566050;color:#f0f0eb;padding:12px 16px;font-size:9px;letter-spacing:.16em;cursor:pointer}
+.gallery-zoom-caption{color:#a2aa9e;font-size:9px;letter-spacing:.18em;padding-top:14px}
+@media(prefers-reduced-motion:reduce){.detail-image-zoom img{transition:none}.detail-image-zoom:hover img{transform:none}.gallery-zoom{animation:none}}
