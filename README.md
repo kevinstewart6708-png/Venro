@@ -5,7 +5,11 @@ A premium fashion-commerce storefront built with Next.js, React Three Fiber, Neo
 ## Product experience
 
 - Bespoke editorial direction: obsidian, chrome, ice white and volt; Bodoni Moda display paired with Manrope.
-- Interactive 3D runway hero showcasing floating product objects (sneaker, jersey and football), lighting and pointer-responsive movement.\n- Editorial loading experience, smooth route-entry transitions, reduced-motion support and mobile-optimised sticky product actions.\n- Private recently viewed history and a saved-pieces shortlist stored on the shopper's device.\n- Full-screen product image zoom, visible size/colour availability and live shopping-bag count.\n- Product-specific material, fit, size, care and provenance panels, shown only when confirmed details have been entered.
+- Interactive 3D runway hero showcasing floating product objects (sneaker, jersey and football), lighting and pointer-responsive movement.
+- Editorial loading experience, smooth route-entry transitions, reduced-motion support and mobile-optimised sticky product actions.
+- Private recently viewed history and a saved-pieces shortlist stored on the shopper's device.
+- Full-screen product image zoom, visible size/colour availability and live shopping-bag count.
+- Product-specific material, fit, size, care and provenance panels, shown only when confirmed details have been entered.
 - Responsive storefront, curated featured-product section, catalogue search/filter/sort, product detail and variant-specific pricing.
 - Guest shopping bag backed by PostgreSQL, stock checks, delivery-zone pricing, discount validation and Paystack checkout.
 - Customer registration/sign-in through Neon Managed Auth, private order history and order detail pages.
@@ -69,7 +73,8 @@ SQL files are in `migrations/`:
 - `003_checkout_discounts.sql` — order coupon-code tracking.
 - `004_product_media.sql` — product image ordering index.
 - `005_paystack_refunds.sql` — auditable partial/full refund ledger.
-- `006_customer_email_identity.sql` — unique case-insensitive customer email identity.\n- `007_product_information.sql` — supplier-confirmed materials, fit, size, care and origin fields.
+- `006_customer_email_identity.sql` — unique case-insensitive customer email identity.
+- `007_product_information.sql` — supplier-confirmed materials, fit, size, care and origin fields.
 
 The development branch has the relevant migrations applied. Re-check each migration against the target branch before applying; do not run them against production without an explicit production cutover plan.
 
