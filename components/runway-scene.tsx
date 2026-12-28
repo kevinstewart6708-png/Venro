@@ -58,13 +58,14 @@ function ProductDisplay({progress=0}:{progress?:number}) {
   useFrame(({clock,pointer})=>{
     if(!group.current)return;
     const t=clock.elapsedTime;
-    group.current.rotation.y=(reduced.current?-.12:Math.sin(t*.22)*.18+pointer.x*.08)+progress*Math.PI*2;
+    group.current.rotation.y=(reduced.current?-.12:Math.sin(t*.22)*.18+pointer.x*.08)+progress*.55;
     group.current.position.y=(reduced.current?-.1:Math.sin(t*.8)*.07)+Math.sin(progress*Math.PI*2)*.08;
+    group.current.position.x=-progress*3.1;
   });
   return <group ref={group} position={[0,-.12,0]}>
     <group position={[0,.05,.25]} rotation={[-.12,-.32,.08]} scale={1.18}><Sneaker/></group>
-    <group position={[-1.58,.05,-.55]} rotation={[.02,.34,-.08]} scale={.68}><Jersey/></group>
-    <group position={[1.55,.12,-.5]} scale={.82}><Football/></group>
+    <group position={[1.58,.05,-.55]} rotation={[.02,.34,-.08]} scale={.68}><Jersey/></group>
+    <group position={[3.16,.12,-.5]} scale={.82}><Football/></group>
     <mesh position={[0,-.86,0]} material={chrome}><cylinderGeometry args={[1.55,1.75,.16,96]}/></mesh>
     <mesh position={[0,-.97,0]} material={obsidian}><cylinderGeometry args={[1.75,1.82,.08,96]}/></mesh>
     <mesh position={[0,-.77,0]} material={volt}><torusGeometry args={[1.56,.012,8,96]}/></mesh>
