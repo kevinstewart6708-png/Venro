@@ -1843,3 +1843,79 @@ html.venro-standalone{scroll-padding-top:76px;scroll-padding-bottom:calc(82px + 
 }
 :root[data-theme="light"] .venro-support-launch{color:#172019}
 @media(max-width:760px){:root[data-theme="light"] .venro-support-launch{background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(235,241,236,.9));border-color:rgba(20,35,25,.18);box-shadow:0 10px 28px rgba(20,35,25,.18)}}
+
+
+/* VÉNRO concierge — premium messenger refinement */
+.venro-support-panel{width:min(420px,calc(100vw - 36px));height:min(700px,calc(100dvh - 116px));border-radius:25px;border-color:rgba(220,230,222,.17);background:#0c100e;box-shadow:0 34px 100px rgba(0,0,0,.58),0 3px 12px rgba(0,0,0,.2);backdrop-filter:blur(32px) saturate(155%);-webkit-backdrop-filter:blur(32px) saturate(155%)}
+.venro-support-head{min-height:76px;padding:15px 17px;gap:12px;background:linear-gradient(115deg,rgba(218,229,218,.09),transparent 70%),#141b16}
+.venro-support-brandmark{display:grid;place-items:center;width:40px;height:40px;border:1px solid rgba(226,235,226,.3);border-radius:13px;background:linear-gradient(145deg,#29352c,#111713);font-family:var(--font-display,Georgia,serif);font-size:20px;letter-spacing:-.08em;color:#f2f4ef}
+.venro-support-head-copy{display:grid;gap:6px}.venro-support-head-copy strong{font-size:9px;letter-spacing:.2em}.venro-support-head-copy small{font-size:7px;letter-spacing:.16em;color:#a6b2a8}
+.venro-support-head-copy small i{width:6px;height:6px;border-radius:50%;background:#a8c4a9;box-shadow:0 0 9px #a8c4a9}
+.venro-support-head-spacer{flex:1}.venro-support-secure{font-size:7px;letter-spacing:.13em;color:#849187}
+.venro-support-head>button{display:grid;place-items:center;margin-left:3px;width:34px;height:34px;border:1px solid rgba(235,241,237,.14);border-radius:50%;background:rgba(255,255,255,.035);color:#dfe7df}
+.venro-support-thread{padding:18px 17px 22px;background:radial-gradient(ellipse at 50% -5%,rgba(130,153,133,.12),transparent 50%),#0c110e;scrollbar-width:thin;scrollbar-color:#354039 transparent}
+.venro-support-intro{position:relative;overflow:hidden;margin:0 0 20px;padding:22px 20px 19px;border:1px solid rgba(221,232,222,.12);border-radius:17px;background:linear-gradient(140deg,rgba(255,255,255,.075),rgba(255,255,255,.018) 65%),#111813}
+.venro-support-intro:after{content:"V";position:absolute;right:12px;top:13px;font-family:var(--font-display,Georgia,serif);font-size:105px;line-height:1;color:rgba(221,232,222,.035);pointer-events:none}
+.venro-support-kicker,.venro-support-section-label{font-size:7px;letter-spacing:.2em;color:#9eaa9f}
+.venro-support-intro h3{position:relative;margin:15px 0 9px;font-family:var(--font-display,Georgia,serif);font-size:clamp(36px,9vw,44px);line-height:.92;letter-spacing:-.045em;font-weight:400;color:#f0f2ed}
+.venro-support-intro p{position:relative;max-width:270px;margin:0;color:#a3aea5;font-size:11px;line-height:1.7}
+.venro-support-response{display:flex;align-items:center;gap:8px;margin-top:18px;padding-top:13px;border-top:1px solid rgba(230,239,231,.1);font-size:9px;color:#c1ccc2}
+.venro-support-response span{width:6px;height:6px;border-radius:50%;background:#a8c4a9;box-shadow:0 0 8px #a8c4a9}
+.venro-support-start{gap:13px;margin:0 0 18px}.venro-support-section-label{margin:0 0 1px}
+.venro-support-topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.venro-support-topic-grid button{display:grid;grid-template-columns:20px 1fr 14px;align-items:center;gap:7px;min-height:54px;padding:10px;border:1px solid rgba(225,235,226,.12);border-radius:12px;background:rgba(255,255,255,.035);color:#dce4dc;text-align:left;transition:background .18s,border-color .18s,transform .18s}
+.venro-support-topic-grid button:active{transform:scale(.98)}.venro-support-topic-grid button>svg:first-child{color:#a9b9aa}.venro-support-topic-grid button>svg:last-child{color:#78877b}.venro-support-topic-grid button span{font-size:10px}
+.venro-support-order-label{display:grid;gap:7px;color:#9eaa9f;font-size:7px;letter-spacing:.17em}
+.venro-support-start select{min-height:43px;padding:0 12px;border:1px solid rgba(225,235,226,.14);border-radius:9px;background:#151d17;color:#e8eee8;font-size:11px}
+.venro-support-conversation-meta{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 13px;padding-bottom:10px;border-bottom:1px solid rgba(225,235,226,.09);font-size:7px;letter-spacing:.16em;color:#98a49a}
+.venro-support-status{padding:5px 8px;border:1px solid rgba(174,203,177,.2);border-radius:20px;color:#b7d0b9;font-size:7px}.venro-support-status.pending{color:#dfc49b;border-color:#dfc49b44}.venro-support-status.closed{color:#a4aaa5;border-color:#a4aaa544}
+.venro-chat-message{max-width:86%;margin:13px 0 16px;gap:6px}.venro-chat-message>div{padding:12px 14px;border:1px solid rgba(226,236,227,.09);border-radius:15px 15px 15px 5px;background:#1b241e;color:#e9eee9;font-size:12px;line-height:1.65}
+.venro-chat-message.is-mine>div{border-color:rgba(196,216,198,.18);border-radius:15px 15px 5px 15px;background:linear-gradient(145deg,#35483a,#293a2e);color:#f2f5f0}
+.venro-chat-message>small{display:flex;align-items:center;color:#849187;font-size:7px;letter-spacing:.1em}.venro-chat-seen{display:inline-flex;align-items:center;color:#b8cdb9}
+.venro-support-compose{display:block;padding:12px 14px 13px;border-top:1px solid rgba(225,235,226,.1);background:linear-gradient(180deg,#121914,#0e140f)}
+.venro-support-compose-box{display:flex;align-items:end;gap:8px;padding:7px 7px 7px 12px;border:1px solid rgba(225,235,226,.15);border-radius:15px;background:#0a100c;box-shadow:inset 0 1px 5px rgba(0,0,0,.18)}
+.venro-support-compose-box textarea{flex:1;min-height:40px;max-height:112px;padding:9px 2px;border:0!important;border-radius:0!important;background:transparent!important;color:#eef2ed;font-size:12px;resize:none;outline:none;box-shadow:none}
+.venro-support-compose-box textarea::placeholder{color:#758177}
+.venro-support-compose-box>button{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;min-width:38px;border:0;border-radius:11px;background:#dce5dc;color:#111812;transition:opacity .2s,transform .2s}
+.venro-support-compose-box>button:disabled{opacity:.25}.venro-support-compose-box>button:not(:disabled):active{transform:scale(.94)}
+.venro-support-compose-foot{display:flex;justify-content:space-between;gap:8px;padding:10px 3px 0}.venro-support-compose-foot small{font-size:6px;letter-spacing:.13em;color:#758177}
+.venro-support-send-loader{width:15px;height:15px;border:1.5px solid #18201955;border-top-color:#182019;border-radius:50%;animation:venroSpin .7s linear infinite}
+.venro-support-loading{display:flex;align-items:center;gap:9px;color:#a8b3aa;font-size:10px;padding:12px 2px}.venro-support-loading span{width:7px;height:7px;border-radius:50%;background:#b8cdb9;box-shadow:0 0 12px #b8cdb9;animation:venroSupportPulse 1.2s infinite}
+@keyframes venroSupportPulse{50%{opacity:.35;transform:scale(.75)}}
+.venro-support-launch{transition:transform .2s,border-color .2s,box-shadow .2s}.venro-support-launch:hover{transform:translateY(-2px);border-color:rgba(226,237,227,.42);box-shadow:0 18px 42px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.2)}
+.venro-support-workspace{overflow:hidden;border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.13)}
+.venro-support-sidebar{background:rgba(12,17,14,.55)}.venro-support-filters{padding:15px}
+.venro-support-filters input,.venro-support-filters select{border-radius:9px;background:#111813}
+.venro-support-list>button{min-height:76px;padding:13px 14px;transition:background .18s}.venro-support-list>button:hover{background:rgba(210,225,211,.07)}
+.venro-support-list>button.is-selected{background:linear-gradient(90deg,rgba(183,207,185,.14),rgba(183,207,185,.045));box-shadow:inset 2px 0 #b7cdb8}
+.venro-support-chat-area>header{min-height:70px;background:rgba(255,255,255,.018)}
+.venro-support-admin-thread{scrollbar-width:thin;scrollbar-color:#354039 transparent}
+.venro-support-admin-compose{padding:15px;background:#121914}
+.venro-support-admin-compose>div:first-child button{border-radius:8px;padding:9px 12px}.venro-support-admin-compose>div:first-child button.active{background:#dce5dc;color:#172019;border-color:#dce5dc}
+.venro-support-quick-replies button{border-radius:20px;transition:background .18s,border-color .18s}.venro-support-quick-replies button:hover{background:rgba(220,230,220,.1);border-color:rgba(220,230,220,.3)}
+.venro-support-admin-compose textarea{border-radius:11px;background:#0d130f}
+.venro-support-admin-compose>button{border-radius:9px;min-height:42px}
+:root[data-theme="light"] .venro-support-panel{background:#f4f6f2;color:#172019}
+:root[data-theme="light"] .venro-support-head{background:linear-gradient(115deg,rgba(255,255,255,.7),transparent 70%),#e7ece7}
+:root[data-theme="light"] .venro-support-brandmark{background:linear-gradient(145deg,#fff,#e0e8e0);color:#172019;border-color:#17201922}
+:root[data-theme="light"] .venro-support-head-copy strong,:root[data-theme="light"] .venro-support-secure{color:#172019}
+:root[data-theme="light"] .venro-support-thread{background:radial-gradient(ellipse at 50% -5%,rgba(112,139,116,.1),transparent 50%),#edf1ec}
+:root[data-theme="light"] .venro-support-intro{background:linear-gradient(140deg,#fff,#f3f6f1);border-color:#1b2b1f18}
+:root[data-theme="light"] .venro-support-intro h3{color:#172019}
+:root[data-theme="light"] .venro-support-intro p,:root[data-theme="light"] .venro-support-response,:root[data-theme="light"] .venro-support-kicker,:root[data-theme="light"] .venro-support-section-label,:root[data-theme="light"] .venro-support-order-label{color:#58645b}
+:root[data-theme="light"] .venro-support-topic-grid button{background:#fff;color:#172019;border-color:#1b2b1f18}
+:root[data-theme="light"] .venro-support-topic-grid button>svg{color:#596d5b}
+:root[data-theme="light"] .venro-support-start select{background:#fff;color:#172019;border-color:#1b2b1f25}
+:root[data-theme="light"] .venro-support-compose{background:#f4f6f2}
+:root[data-theme="light"] .venro-support-compose-box{background:#fff;border-color:#1b2b1f25}
+:root[data-theme="light"] .venro-support-compose-box textarea{color:#172019}
+:root[data-theme="light"] .venro-support-compose-foot small{color:#69766b}
+:root[data-theme="light"] .venro-support-compose-box>button{background:#172019;color:#f4f6f2}
+@media(max-width:480px){
+ .venro-support-panel{right:7px;bottom:calc(151px + env(safe-area-inset-bottom));width:calc(100vw - 14px);height:min(680px,calc(100dvh - 185px - env(safe-area-inset-bottom)));border-radius:22px}
+ .venro-support-head{min-height:68px;padding:12px 13px}.venro-support-secure{display:none}
+ .venro-support-thread{padding:14px 12px 18px}.venro-support-intro{padding:18px 16px}
+ .venro-support-intro h3{font-size:38px}.venro-support-compose{padding:10px}
+ .venro-support-compose-foot small{font-size:6px}
+}
+@media(prefers-reduced-motion:reduce){.venro-support-launch,.venro-support-topic-grid button,.venro-support-compose-box>button{transition:none}.venro-support-loading span,.venro-support-send-loader{animation:none}}
