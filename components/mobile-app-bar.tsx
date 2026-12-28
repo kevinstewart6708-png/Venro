@@ -51,7 +51,7 @@ export default function MobileAppBar() {
         <Link key={href} href={href} className={active ? "is-active" : ""} aria-current={active ? "page" : undefined}>
           <span className="venro-app-bar-icon">
             <Icon size={20} strokeWidth={active ? 2.1 : 1.65} />
-            {label === "Bag" && badgeCount > 0 ? <i>{badgeCount > 99 ? "99+" : badgeCount}</i> : null}
+            {label === "Bag" && (badgeCount ?? 0) > 0 ? <i>{(badgeCount ?? 0) > 99 ? "99+" : badgeCount}</i> : null}
           </span>
           <span>{label}</span>
         </Link>
