@@ -22,7 +22,6 @@ export default function PwaLaunchScreen() {
     };
     const scheduleFinish = () => {
       window.clearTimeout(finishTimer);
-      window.clearTimeout(revealTimer);
       finishTimer = window.setTimeout(finish, 2050);
     };
 
@@ -36,6 +35,7 @@ export default function PwaLaunchScreen() {
     return () => {
       dismissed = true;
       window.clearTimeout(finishTimer);
+      window.clearTimeout(revealTimer);
       window.removeEventListener("load", scheduleFinish);
     };
   }, []);
@@ -45,18 +45,28 @@ export default function PwaLaunchScreen() {
   return (
     <div className="venro-launch-screen" role="status" aria-label="Opening VÉNRO">
       <div className="venro-launch-grain" aria-hidden="true" />
-      <div className="venro-launch-content">
-        <span className="venro-launch-overline">A NEW UNIFORM FOR MOVEMENT</span>
-        <div className="venro-launch-lightfield" aria-hidden="true">
-          <span className="venro-launch-light-ribbon" />
-          <span className="venro-launch-light-core" />
-        </div>
-        <div className="venro-launch-wordmark" aria-label="VÉNRO">VÉNRO</div>
-        <span className="venro-launch-rule" aria-hidden="true"><i /></span>
-        <div className="venro-launch-bottom">
-          <span>BEYOND THE ORDINARY</span>
-          <span>VÉNRO®</span>
-        </div>
+      <div className={`venro-launch-content ${phase === "mark" ? "is-mark" : "is-reveal"}`}>
+        {phase === "mark" ? (
+          <div className="venro-launch-mark" aria-label="VÉNRO">
+            <svg viewBox="0 0 180 180" role="img" aria-hidden="true">
+              <path d="M22 35 90 151 158 35" />
+            </svg>
+          </div>
+        ) : (
+          <>
+            <span className="venro-launch-overline">A NEW UNIFORM FOR MOVEMENT</span>
+            <div className="venro-launch-lightfield" aria-hidden="true">
+              <span className="venro-launch-light-ribbon" />
+              <span className="venro-launch-light-core" />
+            </div>
+            <div className="venro-launch-wordmark" aria-label="VÉNRO">VÉNRO</div>
+            <span className="venro-launch-rule" aria-hidden="true"><i /></span>
+            <div className="venro-launch-bottom">
+              <span>BEYOND THE ORDINARY</span>
+              <span>VÉNRO®</span>
+            </div>
+          </>
+        )}
       </div>
     </div>
   );
