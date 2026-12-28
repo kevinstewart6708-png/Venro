@@ -2373,3 +2373,8 @@ html.venro-standalone{scroll-padding-top:76px;scroll-padding-bottom:calc(82px + 
 .venro-receipt-foot a{text-decoration:underline;text-underline-offset:2px}
 @media(max-width:720px){.venro-receipt-meta{grid-template-columns:1fr 1fr}.venro-receipt-status{align-items:flex-start;flex-wrap:wrap}.venro-receipt-status-tag{margin-left:21px}}
 @media(max-width:480px){.venro-receipt-meta{grid-template-columns:1fr 1fr}.venro-receipt-line{grid-template-columns:minmax(0,1fr) 24px 64px 70px}.venro-receipt-line-head{font-size:7px}.venro-receipt-status>div{flex-basis:calc(100% - 40px)}}
+
+/* Direct authentication routes use the same shared VÉNRO account experience. */
+.auth-route-page{width:min(1320px,calc(100% - 64px));padding-top:clamp(24px,4vw,54px);padding-bottom:clamp(48px,7vw,88px)}
+@media(max-width:820px){.auth-route-page{width:calc(100% - 36px);padding-top:20px}}
+@media(max-width:380px){.auth-route-page{width:calc(100% - 28px)}}
