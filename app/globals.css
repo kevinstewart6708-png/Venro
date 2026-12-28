@@ -508,3 +508,22 @@ button:disabled, .cta:disabled {
     transition: none;
   }
 }
+
+/* VÉNRO chrome identity and editorial homepage */
+.brand-lockup{display:inline-flex;align-items:center;width:210px;height:46px;flex:0 0 auto}
+.brand-lockup img{display:block;width:100%;height:auto;object-fit:contain}
+.hero-editorial{min-height:690px;grid-template-columns:.92fr 1.08fr}
+.hero-editorial .hero-copy{z-index:2}
+.hero-product-stage{position:absolute;inset:0 0 0 43%;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 55% 48%,#333a35 0,#171b18 38%,#080909 76%)}
+.hero-product-stage:before{content:"";position:absolute;inset:10% 8%;border:1px solid rgba(230,236,232,.13);background:linear-gradient(135deg,rgba(255,255,255,.035),transparent 42%);transform:skewY(-5deg)}
+.hero-product-link{position:absolute;inset:8%;display:block}
+.hero-product-link img{filter:drop-shadow(0 32px 45px rgba(0,0,0,.48));transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.hero-product-link:hover img{transform:scale(1.035)}
+.hero-product-caption{position:absolute;left:0;right:0;bottom:0;display:grid;gap:8px;padding:22px;background:linear-gradient(0deg,rgba(8,9,9,.88),transparent);text-transform:uppercase;letter-spacing:.14em}
+.hero-product-caption small{font-size:9px;color:var(--volt)}
+.hero-product-caption strong{font-family:Georgia,serif;font-size:18px;font-weight:400;letter-spacing:.04em}
+.hero-product-empty{display:grid;justify-items:center;gap:24px;opacity:.7}
+.hero-product-empty span{font-size:9px;letter-spacing:.28em;color:var(--volt)}
+.hero-editorial .hero-index{z-index:3}
+.wordmark{background:linear-gradient(110deg,#f8fbff 0%,#79848a 22%,#fff 42%,#7a858b 63%,#e8edf0 82%,#626d74 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:760px){.brand-lockup{width:164px;height:38px}.hero-editorial{min-height:760px}.hero-editorial .hero-copy{padding-top:58px;max-width:94%}.hero-product-stage{inset:40% 0 0 0;opacity:.98}.hero-product-link{inset:5% 3%}.hero-product-caption{padding:14px}.hero-product-caption strong{font-size:15px}.hero-editorial .hero-index{bottom:12px}}
