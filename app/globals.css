@@ -2864,3 +2864,64 @@ html.venro-standalone{scroll-padding-top:76px;scroll-padding-bottom:calc(82px + 
  .about-image-credit{font-size:6px}
 }
 @media(prefers-reduced-motion:reduce){.about-hero-image img,.about-image-tall img,.about-visual-pair img,.about-close-image img{transition:none}}
+
+
+/* About closing CTA — clear, tactile collection button */
+.venro-about .about-close-actions .about-shop-link{
+  display:inline-flex;
+  min-height:54px;
+  align-items:center;
+  justify-content:center;
+  gap:26px;
+  padding:0 12px 0 24px;
+  border:1px solid var(--paper);
+  border-radius:999px;
+  background:var(--paper);
+  color:var(--ink);
+  font-size:9px;
+  font-weight:650;
+  letter-spacing:.14em;
+  line-height:1;
+  text-decoration:none;
+  white-space:nowrap;
+  transition:background .25s ease,color .25s ease,border-color .25s ease,transform .25s ease;
+}
+.venro-about .about-close-actions .about-shop-link span{
+  display:grid;
+  width:34px;
+  height:34px;
+  place-items:center;
+  border-radius:50%;
+  background:var(--ink);
+  color:var(--paper);
+  font-size:17px;
+  line-height:1;
+  transition:transform .25s ease,background .25s ease,color .25s ease;
+}
+.venro-about .about-close-actions .about-shop-link:hover{
+  transform:translateY(-2px);
+  background:transparent;
+  color:var(--paper);
+}
+.venro-about .about-close-actions .about-shop-link:hover span{
+  transform:translate(2px,-2px);
+  background:var(--volt);
+  color:var(--ink);
+}
+.venro-about .about-close-actions .about-shop-link:focus-visible{
+  outline:2px solid var(--volt);
+  outline-offset:4px;
+}
+@media(max-width:760px){
+  .venro-about .about-close-actions .about-shop-link{
+    min-height:50px;
+    gap:18px;
+    padding:0 10px 0 19px;
+    font-size:8px;
+    letter-spacing:.12em;
+  }
+  .venro-about .about-close-actions .about-shop-link span{
+    width:32px;
+    height:32px;
+  }
+}
