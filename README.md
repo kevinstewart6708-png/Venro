@@ -9,7 +9,8 @@ A premium fashion-commerce storefront built with Next.js, React Three Fiber, Neo
 - Editorial loading experience, smooth route-entry transitions, reduced-motion support and mobile-optimised sticky product actions.
 - Private recently viewed history and a saved-pieces shortlist stored on the shopper's device.
 - Full-screen product image zoom, visible size/colour availability, live shopping-bag count and an animated full-screen mobile navigation with live bag quantity.
-- Product-specific material, fit, size, care and provenance panels, shown only when confirmed details have been entered.\n- Verified-purchase reviews submitted from delivered orders, one review per customer/product, queued for admin moderation and published only after approval.
+- Product-specific material, fit, size, care and provenance panels, shown only when confirmed details have been entered.
+- Verified-purchase reviews submitted from delivered orders, one review per customer/product, queued for admin moderation and published only after approval.
 - Responsive storefront, curated featured-product section, catalogue search/filter/sort, product detail and variant-specific pricing.
 - Guest shopping bag backed by PostgreSQL, stock checks, delivery-zone pricing, discount validation and Paystack checkout.
 - Customer registration/sign-in through Neon Managed Auth, private order history and order detail pages.
@@ -74,7 +75,8 @@ SQL files are in `migrations/`:
 - `004_product_media.sql` — product image ordering index.
 - `005_paystack_refunds.sql` — auditable partial/full refund ledger.
 - `006_customer_email_identity.sql` — unique case-insensitive customer email identity.
-- `007_product_information.sql` — supplier-confirmed materials, fit, size, care and origin fields.\n- `008_customer_product_reviews.sql` — one moderated review per customer/product.
+- `007_product_information.sql` — supplier-confirmed materials, fit, size, care and origin fields.
+- `008_customer_product_reviews.sql` — one moderated review per customer/product.
 
 The development branch has the relevant migrations applied. Re-check each migration against the target branch before applying; do not run them against production without an explicit production cutover plan.
 
