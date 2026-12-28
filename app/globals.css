@@ -2549,7 +2549,7 @@ html.venro-standalone{scroll-padding-top:76px;scroll-padding-bottom:calc(82px + 
 .cart-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,360px);gap:clamp(32px,6vw,88px);align-items:start}
 .cart-list-heading{display:flex;justify-content:space-between;padding:0 4px 12px;color:var(--muted);font-size:8px;letter-spacing:.16em}
 .cart-item{grid-template-columns:clamp(96px,12vw,144px) minmax(0,1fr) auto;gap:clamp(14px,2.2vw,26px);padding:24px 0;align-items:start}
-.cart-item-image{display:block;width:100%;aspect-ratio:4/5;border-radius:10px;background:var(--surface-soft);color:var(--muted)}
+.cart-item-image{display:grid;place-items:center;width:100%;aspect-ratio:4/5;border-radius:10px;background:var(--surface-soft);color:var(--muted)}
 .cart-item-image img{border-radius:10px}
 .cart-item-name{display:block;width:max-content;max-width:100%}
 .cart-item-info h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(18px,2vw,23px);font-weight:400;letter-spacing:-.02em;line-height:1.15;margin:8px 0}
@@ -2595,3 +2595,18 @@ html.venro-standalone{scroll-padding-top:76px;scroll-padding-bottom:calc(82px + 
  .cart-list-heading{padding-bottom:8px}
 }
 @media(prefers-reduced-motion:reduce){.cart-summary .cta:hover{transform:none}}
+
+
+/* Checkout totals and action stay together so the final amount is clear before placing an order. */
+.checkout-summary .checkout-grand-total{margin-top:4px;padding:20px 0;border-top:1px solid var(--line);font-size:11px;font-weight:700;letter-spacing:.12em}
+.checkout-summary .checkout-grand-total strong{font-family:Georgia,"Times New Roman",serif;font-size:clamp(23px,3vw,30px);font-weight:400;letter-spacing:0}
+.checkout-summary .checkout-submit-button{width:100%;min-height:54px;justify-content:space-between;margin:20px 0 0;border:0;cursor:pointer}
+.checkout-summary .checkout-submit-button:disabled{opacity:.42;cursor:not-allowed;transform:none}
+.checkout-quote-error{color:#e19b8e!important;font-size:11px!important;line-height:1.65!important;text-align:left!important}
+.checkout-summary .checkout-subtotal{border-bottom:1px solid #303630}
+.checkout-summary .checkout-subtotal strong{font-variant-numeric:tabular-nums}
+@media(max-width:820px){
+ .checkout-summary{order:2}
+ .checkout-layout .checkout-form{order:1}
+ .checkout-summary .checkout-submit-button{position:sticky;bottom:12px;z-index:4;box-shadow:0 8px 30px #0008}
+}
