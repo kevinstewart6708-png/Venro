@@ -6,8 +6,9 @@ import { auth } from "@/lib/auth/server";
 import AccountSignOut from "@/components/sign-out-button";
 
 export default async function SiteHeader({contained=true}:{contained?:boolean}){
- const {data}=await auth.getSession();
- const signedIn=Boolean(data?.user);
+ let signedIn=false;
+ try{const {data}=await auth.getSession();signedIn=Boolean(data?.user);}
+ catch(error){console.error("VÉNRO header auth lookup failed; rendering public navigation",error);}
  return <header className={(contained?"shell ":"")+"nav mobile-nav-public"}>
   <Link href="/" className="brand-lockup" aria-label="VÉNRO home"><Image src="/brand/venro-chrome.svg" alt="VÉNRO" width={210} height={46} priority/></Link>
   <nav className="navlinks" aria-label="Main navigation">
