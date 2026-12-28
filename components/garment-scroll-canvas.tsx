@@ -96,7 +96,7 @@ function Garment({ index, progress }: { index: number; progress: MutableRefObjec
     const scale = index === 1 ? 1 + focus * 0.2 : 1 - focus * 0.08;
     group.current.scale.setScalar(THREE.MathUtils.damp(group.current.scale.x, scale, 4, delta));
   });
-  return <group ref={group} position={[(index - 1) * 1.12, 0, -0.35}>
+  return <group ref={group} position={[(index - 1) * 1.12, 0, -0.35]}>
     <Hanger/>
     <mesh geometry={shirtGeometry} material={material} castShadow receiveShadow/>
     <mesh position={[0, 0.82, 0.088]} rotation={[Math.PI / 2, 0, 0]}>
