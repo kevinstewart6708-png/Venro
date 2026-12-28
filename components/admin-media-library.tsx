@@ -1,5 +1,5 @@
 "use client";
-import Image from "next/image";
+import ProductImage from "@/components/product-image";
 import {useMemo,useRef,useState} from "react";
 type Product={id:string;name:string;slug:string};
 type Media={id:string;product_id:string;product_name:string;slug:string;secure_url:string;alt_text:string|null;is_primary:boolean;sort_order:number;created_at:string};
@@ -39,7 +39,7 @@ export default function AdminMediaLibrary({products,initialImages}:{products:Pro
   <div className="admin-media-toolbar"><label>ASSIGN UPLOADS TO<select value={productId} onChange={e=>setProductId(e.target.value)} disabled={busy}><option value="">Choose product</option>{products.map(p=><option key={p.id} value={p.id}>{p.name} / {p.slug}</option>)}</select></label><label>SEARCH MEDIA<input value={filter} onChange={e=>setFilter(e.target.value)} placeholder="Product, slug or image name"/></label></div>
   {progress&&<p role="status" className="muted" style={{fontSize:11,margin:"16px 0"}}>{progress}</p>}
   <div className="admin-media-summary"><span>{images.length} ASSETS IN CATALOGUE</span><span>{products.length} PRODUCTS</span><span>MAX 10 MB / IMAGE</span></div>
-  <div className="admin-media-grid">{visible.map(image=><article key={image.id} className={image.is_primary?"is-primary":""}><div className="admin-media-image"><Image src={image.secure_url} alt={image.alt_text??image.product_name} fill sizes="(max-width:760px) 45vw, 220px" style={{objectFit:"cover"}}/></div><div className="admin-media-meta"><span>{image.is_primary?"PRIMARY":"GALLERY"} · {image.product_name}</span>{!image.is_primary&&<button type="button" onClick={()=>void makePrimary(image)}>MAKE PRIMARY</button>}</div><div className="admin-media-url">{image.slug}</div></article>)}</div>
+  <div className="admin-media-grid">{visible.map(image=><article key={image.id} className={image.is_primary?"is-primary":""}><div className="admin-media-image"><ProductImage src={image.secure_url} alt={image.alt_text??image.product_name} fill deliveryWidth={560} sizes="(max-width:760px) 45vw, 220px" style={{objectFit:"cover"}}/></div><div className="admin-media-meta"><span>{image.is_primary?"PRIMARY":"GALLERY"} · {image.product_name}</span>{!image.is_primary&&<button type="button" onClick={()=>void makePrimary(image)}>MAKE PRIMARY</button>}</div><div className="admin-media-url">{image.slug}</div></article>)}</div>
   {!visible.length&&<div className="muted" style={{border:"1px solid #303630",padding:22}}>{images.length?"No assets match this search.":"No product images have been attached yet."}</div>}
  </section>;
 }
