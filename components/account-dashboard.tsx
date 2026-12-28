@@ -1,8 +1,6 @@
 "use client";
-import Image from "next/image";
 import Link from "next/link";
-import {useEffect,useRef,useState} from "react";
-import AccountSignOut from "@/components/sign-out-button";
+import {useEffect,useState} from "react";
 import MembershipCard from "@/components/membership-card";
 type Order={id:string;order_number:string;status:string;currency:string;total_minor:string;created_at:string;payment_status:string};
 export default function AccountDashboard({name,email,phone:initialPhone,avatarUrl:initialAvatar,orders}:{name:string;email:string;phone:string;avatarUrl:string|null;orders:Order[]}){
@@ -27,26 +25,6 @@ export default function AccountDashboard({name,email,phone:initialPhone,avatarUr
    <div className="member-feature-order-top"><span className="eyebrow">YOUR ORDER / 01</span>{orders.length>0&&<span className={"member-order-pill "+(orders[0].payment_status==="paid"?"is-paid":"")}>{orders[0].status.replaceAll("_"," ")}</span>}</div>
    {orders.length>0?<div className="member-feature-order-content"><div><h2 id="account-latest-order">{orders[0].order_number}</h2><p>Placed {new Date(orders[0].created_at).toLocaleDateString("en-NG",{day:"2-digit",month:"long",year:"numeric"})} <span>·</span> {currency(orders[0].total_minor,orders[0].currency)}</p><small>PAYMENT: {orders[0].payment_status.replaceAll("_"," ").toUpperCase()}</small></div><Link className="member-action" href={"/account/orders/"+orders[0].id}>TRACK / VIEW ORDER ↗</Link></div>:<div className="member-feature-order-content"><div><h2 id="account-latest-order">Your first chapter.</h2><p>Your orders and delivery updates will appear here.</p></div><Link className="member-action" href="/shop">EXPLORE THE COLLECTION ↗</Link></div>}
    <div className="member-feature-order-foot"><span>{orders.length} {orders.length===1?"ORDER":"ORDERS"} IN YOUR ACCOUNT</span><Link href="#order-history">VIEW ORDER HISTORY ↗</Link></div>
-  </section>
-
-  <section className="member-shortcuts" aria-label="Account shortcuts">
-   <Link href="#order-history"><span className="member-shortcut-icon">01</span><span><strong>My orders</strong><small>Track purchases and receipts</small></span><b>↗</b></Link>
-   <Link href="/saved"><span className="member-shortcut-icon">02</span><span><strong>Saved pieces</strong><small>Your considered selections</small></span><b>↗</b></Link>
-   <a href="#profile-details"><span className="member-shortcut-icon">03</span><span><strong>Personal details</strong><small>Manage your profile</small></span><b>↗</b></a>
-   <Link href="/cart"><span className="member-shortcut-icon">04</span><span><strong>Your bag</strong><small>Review your selection</small></span><b>↗</b></Link>
-  </section>
-
-  <section className="member-profile panel" id="profile-details">
-   <div className="member-profile-top"><div><span className="eyebrow">YOUR DETAILS / 02</span><h2 className="member-panel-title">Personal details<span>.</span></h2></div><span className="member-status"><i/> ACCOUNT ACTIVE</span></div>
-   <div className="member-identity">
-    <button className="member-avatar" type="button" onClick={()=>fileRef.current?.click()} aria-label="Change profile picture">{avatar?<Image src={avatar} alt="Your profile picture" fill sizes="112px" unoptimized/>:<span>{initials}</span>}<i>EDIT</i></button>
-    <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp,image/avif" hidden onChange={e=>void upload(e.target.files?.[0])}/>
-    <div className="member-identity-copy"><h3>{displayName||"VÉNRO member"}</h3><p>{email}</p><button type="button" onClick={()=>setEditing(v=>!v)}>{editing?"CLOSE EDIT":"EDIT PROFILE ↗"}</button></div>
-   </div>
-   {editing&&<form className="member-edit-form" onSubmit={saveProfile}><label>FULL NAME<input value={displayName} onChange={e=>setDisplayName(e.target.value)} required minLength={2}/></label><label>PHONE NUMBER<input value={phone} onChange={e=>setPhone(e.target.value)} placeholder="+234…"/></label><button className="member-action" disabled={busy}>{busy?"SAVING…":"SAVE DETAILS ↗"}</button></form>}
-   {message&&<p className="member-feedback" role="status">{message}</p>}
-   <div className="member-profile-foot"><span>ACCOUNT EMAIL</span><strong>{email}</strong></div>
-   <div className="member-profile-actions"><Link href="/saved">SAVED PIECES ↗</Link><Link href="/cart">YOUR BAG ↗</Link><AccountSignOut/></div>
   </section>
 
   <section className="account-membership-wrap"><MembershipCard/></section>
