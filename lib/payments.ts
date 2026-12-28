@@ -18,7 +18,7 @@ export async function settlePaystackReference(reference:string,cartToken?:string
   let stockReview=false;
   for(const line of lines.rows){if(!line.variant_id)continue;const available=await client.query("SELECT stock_quantity FROM product_variants WHERE id=$1 FOR UPDATE",[line.variant_id]);if(!available.rows.length||available.rows[0].stock_quantity<line.quantity){stockReview=true;break;}}
   if(!stockReview){for(const line of lines.rows){if(line.variant_id)await client.query("UPDATE product_variants SET stock_quantity=stock_quantity-$1 WHERE id=$2",[line.quantity,line.variant_id]);}}
-  await client.query("UPDATE order_payments SET status='successful',paid_at=now() WHERE id=$1",[payment.id]);
+  await client.query("UPDATE order_payments SET status='successful',paid_at=now(),proof_delete_after=CASE WHEN proof_public_id IS NOT NULL THEN COALESCE(proof_delete_after,now()+interval '30 days') ELSE proof_delete_after END WHERE id=$1",[payment.id]);
   await client.query("UPDATE store_orders SET status=$1,updated_at=now(),customer_note=CASE WHEN $2 THEN concat_ws(' | ',customer_note,'Payment verified; inventory review required') ELSE customer_note END WHERE id=$3",[stockReview?"pending":"confirmed",stockReview,payment.order_id]);
   await client.query("INSERT INTO store_order_events(order_id,event_type,status,message,customer_visible) VALUES($1,'status',$2,$3,true)",[payment.order_id,stockReview?"pending":"confirmed",stockReview?"Your payment is verified. Our team is checking a stock allocation before dispatch.":"Your payment has been confirmed and your order is being prepared."]);
   await client.query("UPDATE store_coupons SET used_count=used_count+1 WHERE code=(SELECT coupon_code FROM store_orders WHERE id=$1) AND coupon_code IS NOT NULL",[payment.order_id]);
@@ -52,7 +52,7 @@ export async function settleManualTransfer(orderId:string){
   let stockReview=false;
   for(const line of lines.rows){if(!line.variant_id)continue;const available=await client.query("SELECT stock_quantity FROM product_variants WHERE id=$1 FOR UPDATE",[line.variant_id]);if(!available.rows.length||available.rows[0].stock_quantity<line.quantity){stockReview=true;break;}}
   if(!stockReview){for(const line of lines.rows){if(line.variant_id)await client.query("UPDATE product_variants SET stock_quantity=stock_quantity-$1 WHERE id=$2",[line.quantity,line.variant_id]);}}
-  await client.query("UPDATE order_payments SET status='successful',paid_at=now() WHERE id=$1",[payment.id]);
+  await client.query("UPDATE order_payments SET status='successful',paid_at=now(),proof_delete_after=CASE WHEN proof_public_id IS NOT NULL THEN COALESCE(proof_delete_after,now()+interval '30 days') ELSE proof_delete_after END WHERE id=$1",[payment.id]);
   await client.query("UPDATE store_orders SET status=$1,updated_at=now(),customer_note=CASE WHEN $2 THEN concat_ws(' | ',customer_note,'Bank transfer verified; inventory review required') ELSE customer_note END WHERE id=$3",[stockReview?"pending":"confirmed",stockReview,orderId]);
   await client.query("INSERT INTO store_order_events(order_id,event_type,status,message,customer_visible) VALUES($1,'status',$2,$3,true)",[orderId,stockReview?"pending":"confirmed",stockReview?"Your bank transfer is verified. Our team is checking a stock allocation before dispatch.":"Your bank transfer has been verified and your order is confirmed."]);
   await client.query("UPDATE store_coupons SET used_count=used_count+1 WHERE code=(SELECT coupon_code FROM store_orders WHERE id=$1) AND coupon_code IS NOT NULL",[orderId]);
