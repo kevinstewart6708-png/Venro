@@ -7,8 +7,8 @@ export async function POST(request:NextRequest){
   const body=await request.json().catch(()=>({}));
   const variantId=typeof body.variantId==="string"?body.variantId:"";
   if(!/^[0-9a-f-]{36}$/i.test(variantId))return NextResponse.json({error:"Choose a valid size or colour."},{status:400});
-  let signedInEmail="";let authUserId:string|null=null;
-  try{const {data,error}=await auth.getSession();if(!error&&data?.user?.email){signedInEmail=data.user.email.trim().toLowerCase();authUserId=data.user.id??null;}}catch{}
+  let signedInEmail="";
+  try{const {data,error}=await auth.getSession();if(!error&&data?.user?.email)signedInEmail=data.user.email.trim().toLowerCase();}catch{}
   const suppliedEmail=typeof body.email==="string"?body.email.trim().toLowerCase():"";
   if(signedInEmail&&suppliedEmail&&suppliedEmail!==signedInEmail)return NextResponse.json({error:"Use the email address on your signed-in account."},{status:403});
   const email=signedInEmail||suppliedEmail;
