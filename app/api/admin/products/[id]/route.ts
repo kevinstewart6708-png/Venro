@@ -35,6 +35,7 @@ export async function PATCH(request:NextRequest,{params}:{params:Promise<{id:str
    const current=await client.query("SELECT identity_verified,status FROM products WHERE id=$1 FOR UPDATE",[id]);
    if(!current.rows.length)throw new Error("Product not found.");
    const nextIdentity=identityVerified??current.rows[0].identity_verified;
+   const identityRevoked=current.rows[0].identity_verified===true&&identityVerified===false;
    const variant=variantId
     ?await client.query("SELECT id,price_minor,price_source_url,price_notes,price_review_status FROM product_variants WHERE id=$1 AND product_id=$2 FOR UPDATE",[variantId,id])
     :await client.query("SELECT id,price_minor,price_source_url,price_notes,price_review_status FROM product_variants WHERE product_id=$1 ORDER BY created_at LIMIT 1 FOR UPDATE",[id]);
@@ -45,7 +46,7 @@ export async function PATCH(request:NextRequest,{params}:{params:Promise<{id:str
    const changedNotes=notes!==undefined&&notes!==(target.price_notes??"");
    const evidenceChanged=changedPrice||changedSource||changedNotes;
    // Evidence changes invalidate a previous approval, even if an old client still submits "verified".
-   const nextReview=target.price_review_status==="verified"&&evidenceChanged?"researching":(requestedReview??target.price_review_status);
+   const nextReview=target.price_review_status==="verified"&&(evidenceChanged||identityRevoked)?"researching":(requestedReview??target.price_review_status);
    const nextPrice=priceMinor??Number(target.price_minor);
    const nextSource=sourceUrl===undefined?(target.price_source_url??""):sourceUrl;
    const nextNotes=notes===undefined?(target.price_notes??""):notes;
@@ -69,6 +70,13 @@ export async function PATCH(request:NextRequest,{params}:{params:Promise<{id:str
     [priceMinor??null,stockQuantity??null,nextReview,sourceUrl!==undefined,sourceUrl??null,notes!==undefined,notes??null,evidenceChanged,target.id]
    );
 
+   if(identityRevoked){
+    await client.query(
+     "UPDATE product_variants SET price_review_status=CASE WHEN price_review_status='verified' THEN 'researching' ELSE price_review_status END,is_active=false,price_checked_at=CASE WHEN price_review_status='verified' THEN NULL ELSE price_checked_at END WHERE product_id=$1",
+     [id]
+    );
+   }
+
    const approvedSiblings=await client.query<{count:string}>(
     "SELECT count(*)::text AS count FROM product_variants WHERE product_id=$1 AND id<>$2 AND is_active=true AND price_review_status='verified'",
     [id,target.id]
@@ -76,7 +84,7 @@ export async function PATCH(request:NextRequest,{params}:{params:Promise<{id:str
    const approvedAfter=Number(approvedSiblings.rows[0]?.count??0)+(nextReview==="verified"?1:0);
    const losesLastApproval=target.price_review_status==="verified"&&evidenceChanged&&current.rows[0].status==="active"&&approvedAfter===0;
    // If the edited variant was the product's last approved price, automatically return the product to draft.
-   const nextStatus=losesLastApproval?"draft":(status??current.rows[0].status);
+   const nextStatus=identityRevoked||losesLastApproval?"draft":(status??current.rows[0].status);
    if(nextStatus==="active"&&(!nextIdentity||approvedAfter===0))throw new Error("A product cannot be published until its identity and at least one individual variant price are verified.");
    await client.query(
     `UPDATE products SET
