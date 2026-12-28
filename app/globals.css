@@ -112,3 +112,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .saved-card p{font-size:10px;letter-spacing:.08em;color:#b7bcb3}
 @media(max-width:900px){.saved-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:640px){.saved-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.saved-intro{padding:54px 0 32px}.saved-nav nav{gap:12px;font-size:8px}.saved-card h2{font-size:18px}}
+
+.catalogue-product-link{display:block}
+.catalogue-save{display:flex;justify-content:flex-end;margin-top:12px}
+.catalogue-save .save-piece-button{padding:8px 11px}
