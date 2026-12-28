@@ -1781,3 +1781,24 @@ html.venro-standalone{scroll-padding-top:76px;scroll-padding-bottom:calc(82px + 
 }
 html.venro-standalone .venro-app-bar{display:none}
 @media(max-width:760px) and (prefers-reduced-transparency:reduce){html.venro-standalone .venro-app-bar{backdrop-filter:none;-webkit-backdrop-filter:none;background:#101311}}
+
+/* VÉNRO PAY — cinematic timed transfer checkout */
+.manual-payment-result{max-width:760px;margin:44px auto 0;padding:clamp(22px,5vw,54px);border:1px solid #343d38;background:radial-gradient(ellipse at 50% -12%,#b9c1c71b,transparent 58%),linear-gradient(145deg,#111713,#080b09 72%);position:relative;overflow:hidden}
+.manual-payment-result:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(135deg,transparent 0 34px,#ffffff04 35px,transparent 36px);mask-image:linear-gradient(180deg,#000,transparent 65%)}
+.manual-payment-result>*{position:relative}.manual-payment-result h2{font-size:clamp(48px,8vw,82px);line-height:.92;margin:22px 0}
+.venro-pay-hero{position:relative;display:grid;justify-items:center;gap:18px;margin:34px 0;padding:30px 16px;border:1px solid #b9c1c72a;background:radial-gradient(circle at 50% 35%,#b9c1c716,transparent 48%),#0a0e0b;overflow:hidden}
+.venro-pay-orbit{position:absolute;width:360px;height:360px;border:1px solid #b9c1c718;border-radius:50%;animation:venroOrbit 22s linear infinite}
+.venro-pay-orbit:before,.venro-pay-orbit:after{content:"";position:absolute;border:1px solid #b9c1c718;border-radius:50%;inset:28px}.venro-pay-orbit:after{inset:58px}
+.venro-pay-clock{width:180px;height:180px;position:relative;display:grid;place-items:center}.venro-pay-clock svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}.venro-pay-clock circle{fill:none;stroke-width:2}
+.venro-pay-track{stroke:#38423b}.venro-pay-progress{stroke:#c5d0c5;stroke-linecap:round;stroke-dasharray:326.7;transition:stroke-dashoffset .8s linear;filter:drop-shadow(0 0 5px #c5d0c588)}
+.venro-pay-clock>div{display:grid;justify-items:center;gap:7px}.venro-pay-clock strong{font-family:Georgia,serif;font-size:48px;font-weight:400;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.venro-pay-clock small,.venro-pay-total span,.venro-pay-reference{font-size:8px;letter-spacing:.2em;color:#9ba69c;text-align:center}
+.venro-pay-total{display:grid;gap:8px;text-align:center}.venro-pay-total strong{font-family:Georgia,serif;font-size:clamp(32px,6vw,48px);font-weight:400}
+.venro-pay-reference{padding-top:12px;border-top:1px solid #ffffff1b;width:100%;overflow-wrap:anywhere}.venro-pay-reference b{display:block;color:#e9eee8;font-size:11px;letter-spacing:.13em;margin-top:8px}
+.manual-payment-details{border:1px solid #303a33;background:#0b100c}.manual-payment-details>div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:17px 18px;border-bottom:1px solid #263029}.manual-payment-details>div:last-child{border:0}
+.manual-payment-details span{font-size:8px;letter-spacing:.18em;color:#9ba69c}.manual-payment-details strong{font-size:12px;letter-spacing:.04em;text-align:right;overflow-wrap:anywhere}.manual-payment-details button{grid-column:2;border:0;background:transparent;color:#c5d0c5;font-size:8px;letter-spacing:.15em;cursor:pointer;text-align:right}
+.venro-pay-expired{margin:22px 0;padding:22px;border:1px solid #875b4b;background:#21130f}.venro-pay-expired strong{font-size:10px;letter-spacing:.2em;color:#e0a38e}.venro-pay-expired p{color:#c8aaa0;font-size:12px;line-height:1.8}
+.venro-pay-spinner{width:13px;height:13px;border:1px solid #08090966;border-top-color:#080909;border-radius:50%;display:inline-block;animation:venroSpin .7s linear infinite;vertical-align:-2px}
+.admin-settings-divider{grid-column:1/-1;border-top:1px solid #303630;padding-top:22px;margin-top:16px}.admin-settings-divider p{font-size:11px;line-height:1.7}
+@keyframes venroSpin{to{transform:rotate(360deg)}}@keyframes venroOrbit{to{transform:rotate(360deg)}}
+@media(max-width:640px){.manual-payment-result{padding:22px 16px;margin-top:24px}.venro-pay-hero{padding:26px 12px}.manual-payment-details>div{grid-template-columns:1fr auto}.manual-payment-details strong{font-size:11px}}
