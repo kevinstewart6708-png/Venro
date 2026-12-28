@@ -12,7 +12,9 @@ function cloudinaryDeliveryUrl(source:string,width:number){
  const versionIndex=source.indexOf("/v",uploadIndex+uploadMarker.length);
  if(versionIndex<0)return source;
  const nextSlash=source.indexOf("/",versionIndex+2);
- const versionDigits=source.slice(versionIndex+2,nextSlash);\n if(nextSlash<0||!versionDigits||[...versionDigits].some(char=>char<"0"||char>"9"))return source;
+ if(nextSlash<0)return source;
+ const versionDigits=source.slice(versionIndex+2,nextSlash);
+ if(!versionDigits||[...versionDigits].some(char=>char<"0"||char>"9"))return source;
  const prefix=source.slice(0,versionIndex+1);
  const suffix=source.slice(versionIndex+1);
  const hasFormat=prefix.includes("/f_auto");
