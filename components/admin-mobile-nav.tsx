@@ -1,7 +1,8 @@
 "use client";
 
 import {useState} from "react";
-import Link from "next/link";\nimport ThemeToggle from "@/components/theme-toggle";
+import Link from "next/link";
+import ThemeToggle from "@/components/theme-toggle";
 
 const links=[
   ["Overview","/admin"],["Products","/admin/products"],["Orders","/admin/orders"],["Support","/admin/support"],
