@@ -8,8 +8,8 @@ import * as THREE from "three";
 const obsidian = new THREE.MeshPhysicalMaterial({ color: "#101512", metalness: .42, roughness: .3, clearcoat: 1, clearcoatRoughness: .16 });
 const graphite = new THREE.MeshPhysicalMaterial({ color: "#303a33", metalness: .22, roughness: .43, clearcoat: .7 });
 const chrome = new THREE.MeshStandardMaterial({ color: "#b9c5bb", metalness: .94, roughness: .16 });
-const volt = new THREE.MeshStandardMaterial({ color: "#c7ff36", metalness: .38, roughness: .26, emissive: "#536d14", emissiveIntensity: .32 });
-const fabric = new THREE.MeshPhysicalMaterial({ color: "#dce4dc", metalness: .08, roughness: .72, sheen: 1, sheenColor: "#c7ff36", side: THREE.DoubleSide });
+const volt = new THREE.MeshStandardMaterial({ color: "#b9c5cb", metalness: .78, roughness: .22, emissive: "#4c5960", emissiveIntensity: .18 });
+const fabric = new THREE.MeshPhysicalMaterial({ color: "#dce4dc", metalness: .08, roughness: .72, sheen: 1, sheenColor: "#b9c5cb", side: THREE.DoubleSide });
 const rubber = new THREE.MeshStandardMaterial({ color: "#080b09", roughness: .82 });
 
 function Sneaker({ scale = 1 }: { scale?: number }) {
@@ -75,7 +75,7 @@ function ProductDisplay({progress=0,carousel=false}:{progress?:number;carousel?:
 function Runway() {
   return <group rotation={[-Math.PI/2,0,0]} position={[0,-1.16,0]}>
     <mesh receiveShadow><planeGeometry args={[13,32]}/><meshStandardMaterial color="#111713" metalness={.48} roughness={.48}/></mesh>
-    {Array.from({length:19},(_,i)=><mesh key={"v"+i} position={[(i-9)*.68,0,.012]}><boxGeometry args={[.009,32,.009]}/><meshBasicMaterial color="#c7ff36" transparent opacity={i===9?.45:.12}/></mesh>)}
+    {Array.from({length:19},(_,i)=><mesh key={"v"+i} position={[(i-9)*.68,0,.012]}><boxGeometry args={[.009,32,.009]}/><meshBasicMaterial color="#b9c5cb" transparent opacity={i===9?.45:.12}/></mesh>)}
     {Array.from({length:28},(_,i)=><mesh key={"h"+i} position={[0,(i-10)*1.1,.014]}><boxGeometry args={[13,.009,.009]}/><meshBasicMaterial color="#c7ff36" transparent opacity={.1}/></mesh>)}
   </group>;
 }
@@ -90,9 +90,9 @@ function Scene({progress=0,carousel=false}:{progress?:number;carousel?:boolean})
     <Runway/><ProductDisplay progress={progress} carousel={carousel}/>
     <ContactShadows position={[0,-1.145,0]} opacity={.55} scale={8} blur={2.4}/>
     <Environment resolution={256}>
-      <Lightformer form="rect" intensity={2.2} position={[0,5,-5]} scale={[9,5,1]} color="#e7eee5"/>
+      <Lightformer form="rect" intensity={2.2} position={[0,5,-5]} scale={[9,5,1]} color="#e7edf0"/>
       <Lightformer form="strip" intensity={3} position={[-4,1,2]} scale={[1,6,1]} color="#c7ff36"/>
-      <Lightformer form="strip" intensity={2.4} position={[4,2,2]} scale={[1,6,1]} color="#dce5dc"/>
+      <Lightformer form="strip" intensity={2.4} position={[4,2,2]} scale={[1,6,1]} color="#dce5ea"/>
       <Lightformer form="rect" intensity={1.2} position={[0,-2,3]} scale={[8,2,1]} color="#8a9489"/>
     </Environment>
   </>;
