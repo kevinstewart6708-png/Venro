@@ -140,3 +140,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .admin-variant-create .cta{justify-content:center;border:0;cursor:pointer}
 .admin-variant-create .cta:disabled{opacity:.5}
 @media(max-width:650px){.admin-variant-fields{grid-template-columns:1fr 1fr}.admin-variant-card,.admin-variant-create{padding:14px}}
+
+.product-service{display:grid;gap:10px;margin:24px 0;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.product-service>a{font-size:9px;letter-spacing:.15em;color:var(--volt);width:max-content;max-width:100%}
+.product-service>a:hover{text-decoration:underline}
+.product-service p{font-size:10px;line-height:1.7;margin:0}
