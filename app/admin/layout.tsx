@@ -56,7 +56,36 @@ export default async function AdminLayout({children}:{children:React.ReactNode})
         .venro-admin-content main{min-height:calc(100vh - 64px)}
       }
       /* Admin-wide responsive surfaces and neutral VÉNRO colour system. */
-      .venro-admin{--admin-accent:#c5ccca;--admin-line:rgba(226,232,228,.15);--admin-glass:rgba(25,30,28,.68);overflow-x:clip}
+      .venro-admin{--admin-accent:#c5ccca;--admin-line:rgba(226,232,228,.15);--admin-glass:rgba(25,30,28,.68);--admin-page:#090b09;--admin-text:#f0f0eb;--admin-muted:#929590;overflow-x:clip}
+      .admin-dashboard{min-height:100vh;background:var(--admin-page);color:var(--admin-text);padding:32px clamp(16px,4vw,64px)}
+      .admin-dashboard-intro{padding:55px 0 30px}.admin-eyebrow{font-size:10px;letter-spacing:.22em;color:var(--admin-accent)}
+      .admin-dashboard-intro h1{font-family:var(--font-display);font-size:clamp(48px,7vw,88px);font-weight:400;margin:12px 0}
+      .admin-dashboard-intro>p,.admin-dashboard-foot{color:var(--admin-muted);max-width:600px;line-height:1.8;font-size:13px}
+      .admin-dashboard-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:32px}
+      .admin-dashboard-metrics article,.admin-readiness,.admin-module-grid>a{border:1px solid var(--admin-line);background:var(--admin-glass);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+      .admin-dashboard-metrics article{padding:18px;min-width:0}.admin-dashboard-metrics small,.admin-readiness-grid small{display:block;color:var(--admin-muted);font-size:9px;letter-spacing:.16em}
+      .admin-dashboard-metrics strong{display:block;font-family:var(--font-display);font-size:36px;font-weight:400;margin-top:8px}
+      .admin-readiness{padding:22px;margin-bottom:34px}.admin-readiness h2{font-family:var(--font-display);font-size:32px;font-weight:400;margin:10px 0 18px}
+      .admin-readiness-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+      .admin-readiness-grid>div{border-top:1px solid var(--admin-line);padding-top:12px}.admin-readiness-grid strong{display:block;font-size:11px;margin-top:7px}.admin-readiness-grid .is-ready{color:var(--admin-accent)}.admin-readiness-grid .is-pending{color:#c58a54}
+      .admin-readiness>p{font-size:11px;color:var(--admin-muted);line-height:1.7;margin:18px 0 0}
+      .admin-module-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+      .admin-module-grid>a{min-height:142px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:var(--admin-text);transition:transform .2s,border-color .2s}
+      .admin-module-grid>a:hover{transform:translateY(-2px);border-color:var(--admin-accent)}
+      .admin-module-grid>a>div{display:flex;justify-content:space-between;color:var(--admin-accent);font-size:10px;letter-spacing:.16em}
+      .admin-module-grid h2{font-family:var(--font-display);font-weight:400;font-size:27px;margin:18px 0 5px}
+      .admin-module-grid p{font-size:11px;color:var(--admin-muted);margin:0;line-height:1.6}
+      .admin-dashboard-foot{margin-top:34px;font-size:10px;letter-spacing:.08em}
+      .admin-list-toolbar{display:flex;align-items:end;gap:12px;flex-wrap:wrap;padding:16px;margin:18px 0;border:1px solid var(--admin-line);background:var(--admin-glass)}
+      .admin-list-toolbar label{display:grid;gap:7px;min-width:min(100%,220px);color:var(--admin-muted);font-size:9px;letter-spacing:.14em}
+      .admin-list-toolbar input,.admin-list-toolbar select{min-height:42px;min-width:0;padding:9px 12px;border:1px solid var(--admin-line);border-radius:0;background:rgba(255,255,255,.04);color:var(--admin-text);font:inherit;font-size:13px;letter-spacing:normal}
+      .admin-list-toolbar>span{margin-left:auto;color:var(--admin-muted);font-size:9px;letter-spacing:.12em}
+      .admin-orders button,.admin-inventory button{min-height:38px;padding:8px 12px;border:1px solid var(--admin-line);background:var(--admin-accent);color:#111!important;font-size:9px;font-weight:700;letter-spacing:.1em}
+      .admin-orders button:disabled,.admin-inventory button:disabled{opacity:.4;cursor:not-allowed}
+      .admin-orders td select{min-height:36px;padding:7px;border:1px solid var(--admin-line);background:var(--admin-glass);color:var(--admin-text)}
+      .admin-orders td small{display:block;margin-top:5px;color:var(--admin-muted);font-size:10px}
+      @media(max-width:680px){.admin-dashboard{padding:24px 16px}.admin-dashboard-intro{padding:34px 0 22px}.admin-dashboard-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-list-toolbar{align-items:stretch}.admin-list-toolbar label{width:100%;min-width:0}.admin-list-toolbar>span{margin:0}}
+      @media(max-width:390px){.admin-dashboard-metrics{grid-template-columns:1fr}}
       .venro-admin :is(a,button,[role="button"]):hover,.venro-admin :is(a,button,[role="button"]):focus-visible{color:#f3f5f3!important}
       .venro-admin :is(a,button,[role="button"]):focus-visible{outline-color:rgba(220,228,223,.65)}
       .venro-admin [style*="c7ff36"],.venro-admin [style*="lime"],.venro-admin [style*="84cc16"]{color:#d7ddda!important;border-color:rgba(220,228,223,.45)!important;background-color:rgba(220,228,223,.08)!important}
@@ -92,7 +121,7 @@ export default async function AdminLayout({children}:{children:React.ReactNode})
         .venro-admin-menu-trigger{width:42px;min-width:42px;height:42px;padding:0}
       }
       /* Admin light theme: retain the same floating glass geometry with a complete readable light palette. */
-      :root[data-theme="light"] .venro-admin{background:#f2f4f1!important;color:#171c19!important;--admin-line:rgba(25,35,28,.14);--admin-glass:rgba(255,255,255,.76)}
+      :root[data-theme="light"] .venro-admin{background:#f2f4f1!important;color:#171c19!important;--admin-line:rgba(25,35,28,.14);--admin-glass:rgba(255,255,255,.76);--admin-page:#f2f4f1;--admin-text:#171c19;--admin-muted:#59645d;--admin-accent:#39433d}
       :root[data-theme="light"] .venro-admin-top{background:rgba(250,252,249,.78);border-color:rgba(30,42,34,.15);box-shadow:0 14px 38px rgba(30,42,34,.10),inset 0 1px 0 rgba(255,255,255,.95);color:#171c19}
       :root[data-theme="light"] .venro-admin-topmeta{color:#59645d}
       :root[data-theme="light"] .venro-admin-nav{background:rgba(248,250,247,.82);border-color:rgba(30,42,34,.13)}
@@ -107,7 +136,7 @@ export default async function AdminLayout({children}:{children:React.ReactNode})
       :root[data-theme="light"] .venro-admin-drawer a{color:#252d27;border-color:rgba(30,42,34,.12)}
       :root[data-theme="light"] .venro-admin-drawer a span{color:#69736c}
       :root[data-theme="light"] .venro-admin-drawer a:hover,:root[data-theme="light"] .venro-admin-drawer a:focus-visible{color:#111713;background:rgba(255,255,255,.7)}
-      :root[data-theme="light"] .venro-admin-content{color:#171c19}
+      :root[data-theme="light"] .venro-admin-content{color:#171c19}\n      :root[data-theme="light"] .venro-admin-content main[style*="#090b09"]{background:#f2f4f1!important;color:#171c19!important}\n      :root[data-theme="light"] .venro-admin-content main[style*="#090b09"] [style*="#c7ff36"]{color:#39433d!important}\n      :root[data-theme="light"] .admin-module-grid>a{background:rgba(255,255,255,.76)}\n      :root[data-theme="light"] .admin-list-toolbar{background:rgba(255,255,255,.76)}\n      :root[data-theme="light"] .admin-list-toolbar input,:root[data-theme="light"] .admin-list-toolbar select{background:#fff;color:#171c19}
       :root[data-theme="light"] .venro-admin-content :is(.admin-card,.admin-panel,.admin-metrics article,.admin-review-list article,.admin-settings-list article){background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(248,250,247,.72));border-color:rgba(30,42,34,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 14px 36px rgba(30,42,34,.07);color:#202722}
       :root[data-theme="light"] .venro-admin-content :is(p,small,label,.muted,.admin-muted){color:#59645d}
       :root[data-theme="light"] .venro-admin-content :is(input,select,textarea){background:#fff;color:#171c19;border-color:rgba(30,42,34,.2);color-scheme:light}
