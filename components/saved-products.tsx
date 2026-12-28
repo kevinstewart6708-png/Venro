@@ -1,8 +1,6 @@
 "use client";
 import ProductImage from "@/components/product-image";
-import MobileNavigation from "@/components/mobile-navigation";
 import Link from "next/link";
-import CartIndicator from "@/components/cart-indicator";
 import {useEffect,useState} from "react";
 
 export type SavedProduct={slug:string;name:string;category:string|null;image_url:string|null;price_minor:string|null;currency:string};
@@ -78,7 +76,6 @@ export default function SavedProducts(){
     void updateAccountSaved(slug,false).catch(()=>{});
   }
   return <main className="shell saved-page">
-    <header className="nav saved-nav mobile-nav-public"><Link href="/" className="wordmark">VÉNRO</Link><nav><Link href="/shop">Shop</Link><Link href="/account">Account</Link><CartIndicator/></nav><MobileNavigation/></header>
     <section className="saved-intro"><div className="eyebrow">Your saved list</div><h1 className="serif">Saved pieces.</h1><p className="muted">Keep a shortlist for next time. Sign in to sync it across devices.</p></section>
     {items.length===0?<div className="empty-catalogue"><div className="eyebrow">Your list is empty</div><h2 className="serif">Save a piece<br/>for later.</h2><p>Use the save control on a product to keep it here. Saved pieces sync to your account when you sign in.</p><Link href="/shop" className="cta">Explore the collection</Link></div>:<><div className="saved-count">{items.length.toString().padStart(2,"0")} saved pieces</div><div className="saved-grid">{items.map(item=><article className="saved-card" key={item.slug}><Link href={"/product/"+item.slug} className="saved-image">{item.image_url?<ProductImage src={item.image_url} alt={item.name} fill deliveryWidth={640} sizes="(max-width:760px) 46vw, 24vw" style={{objectFit:"cover"}}/>:<span>V / VÉNRO</span>}</Link><div className="saved-meta"><span>{item.category??"VÉNRO"}</span><button type="button" onClick={()=>remove(item.slug)}>Remove ×</button></div><Link href={"/product/"+item.slug}><h2>{item.name} ↗</h2></Link><p>{item.price_minor?new Intl.NumberFormat("en-NG",{style:"currency",currency:item.currency||"NGN",maximumFractionDigits:0}).format(Number(item.price_minor)/100):"Price pending review"}</p></article>)}</div></>}
   </main>;
