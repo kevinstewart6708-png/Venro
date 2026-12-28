@@ -8,7 +8,7 @@ A premium fashion-commerce storefront built with Next.js, React Three Fiber, Neo
 - Interactive 3D runway hero showcasing floating product objects (sneaker, jersey and football), lighting and pointer-responsive movement.
 - Editorial loading experience, smooth route-entry transitions, reduced-motion support and mobile-optimised sticky product actions.
 - Private recently viewed history and a saved-pieces shortlist stored on the shopper's device.
-- Full-screen product image zoom, visible size/colour availability and live shopping-bag count.
+- Full-screen product image zoom, visible size/colour availability, live shopping-bag count and an animated full-screen mobile navigation with live bag quantity.
 - Product-specific material, fit, size, care and provenance panels, shown only when confirmed details have been entered.
 - Responsive storefront, curated featured-product section, catalogue search/filter/sort, product detail and variant-specific pricing.
 - Guest shopping bag backed by PostgreSQL, stock checks, delivery-zone pricing, discount validation and Paystack checkout.
@@ -18,8 +18,8 @@ A premium fashion-commerce storefront built with Next.js, React Three Fiber, Neo
 ## Operations
 
 - Protected admin sign-in with scrypt password hashes and signed HTTP-only session cookies.
-- Product creation and editing, per-product identity checks, individual price research workflow, size/colour variant studio, inventory, Cloudinary media upload and primary-image selection. The admin catalogue displays each comparator link and supports editing the Naira price and research notes.
-- Order management with guarded partial/full Paystack refunds and refund webhooks, customer directory, coupon creation/activation, campaign drafts, payment ledger, review moderation, delivery zones, analytics, team access and store profile settings.
+- Product creation and editing, per-product identity checks, individual price research workflow, size/colour variant studio, inventory, Cloudinary media upload and primary-image selection. The admin catalogue has live search, category and review filters, sortable prices, comparator links and editable Naira prices. Changing an approved price or its evidence automatically returns it to research and disables that variant until it is reviewed again.
+- Order management with guarded partial/full Paystack refunds and refund webhooks, customer directory, coupon creation/activation, campaign drafts, payment ledger, delivery-zone controls, analytics, team access and store profile settings. The review area remains dependent on the review-collection schema/provider being enabled.
 - Revenue reporting is based on successful payment records, not unverified order states.
 - Product publication is blocked unless the exact product identity and its own researched price are verified.
 
