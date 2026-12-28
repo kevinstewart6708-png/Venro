@@ -6,7 +6,7 @@ export async function settlePaystackReference(reference:string,cartToken?:string
  const payload=await response.json();
  if(!response.ok||!payload.status||payload.data?.status!=="success")throw new Error("Payment has not been verified as successful.");
  const tx=payload.data;
- const payments=await query<{id:string;order_id:string;amount_minor:string;currency:string;status:string;order_number:string}>(`SELECT op.id,op.order_id,op.amount_minor::text,op.currency::text,op.status,o.order_number FROM order_payments op JOIN store_orders o ON o.id=op.order_id WHERE op.provider='paystack' AND op.provider_reference=$1 LIMIT 1`,[reference]);
+ const payments=await query<{id:string;order_id:string;amount_minor:string;currency:string;status:string;order_number:string;cart_session_token:string|null}>(`SELECT op.id,op.order_id,op.amount_minor::text,op.currency::text,op.status,o.order_number,o.cart_session_token FROM order_payments op JOIN store_orders o ON o.id=op.order_id WHERE op.provider='paystack' AND op.provider_reference=$1 LIMIT 1`,[reference]);
  if(!payments.length)throw new Error("Payment reference was not found.");
  const payment=payments[0];
  if(Number(tx.amount)!==Number(payment.amount_minor)||tx.currency!==payment.currency)throw new Error("The verified payment amount does not match the order.");
@@ -33,7 +33,8 @@ export async function settlePaystackReference(reference:string,cartToken?:string
     }else pointsEarned=0;
    }
   }
-  if(cartToken)await client.query("DELETE FROM cart_items ci USING shopping_carts sc WHERE ci.cart_id=sc.id AND sc.session_token=$1",[cartToken]);
+  const sessionToken=cartToken||payment.cart_session_token;if(sessionToken)await client.query("DELETE FROM cart_items ci USING shopping_carts sc WHERE ci.cart_id=sc.id AND sc.session_token=$1",[sessionToken]);
+  const cartToken=cart.rows[0]?.cart_session_token;if(cartToken)await client.query("DELETE FROM cart_items ci USING shopping_carts sc WHERE ci.cart_id=sc.id AND sc.session_token=$1",[cartToken]);
   return {alreadyProcessed:false,stockReview,pointsEarned};
  });
  return {orderNumber:payment.order_number,...result};
@@ -49,6 +50,7 @@ export async function settleManualTransfer(orderId:string){
   if(locked.rows[0].status==="successful")return {alreadyProcessed:true,stockReview:false,pointsEarned:0};
   if(locked.rows[0].status!=="pending")throw new Error("This transfer is no longer awaiting verification.");
   const lines=await client.query<{variant_id:string|null;quantity:number;product_name:string}>(`SELECT variant_id,quantity,product_name FROM store_order_items WHERE order_id=$1`,[orderId]);
+  const cart=await client.query<{cart_session_token:string|null}>("SELECT cart_session_token FROM store_orders WHERE id=$1",[orderId]);
   let stockReview=false;
   for(const line of lines.rows){if(!line.variant_id)continue;const available=await client.query("SELECT stock_quantity FROM product_variants WHERE id=$1 FOR UPDATE",[line.variant_id]);if(!available.rows.length||available.rows[0].stock_quantity<line.quantity){stockReview=true;break;}}
   if(!stockReview){for(const line of lines.rows){if(line.variant_id)await client.query("UPDATE product_variants SET stock_quantity=stock_quantity-$1 WHERE id=$2",[line.quantity,line.variant_id]);}}
