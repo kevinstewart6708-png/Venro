@@ -1718,3 +1718,25 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .venro-receipt-actions span{color:#68736b;font-size:9px}
 @media(max-width:720px){.venro-support-workspace{grid-template-columns:1fr}.venro-support-sidebar{border-right:0;border-bottom:1px solid rgba(220,230,223,.12)}.venro-support-list{max-height:230px}.venro-support-chat-area{min-height:580px}.venro-support-admin-thread{min-height:350px}.venro-support-inbox-top{align-items:start;flex-direction:column}.venro-support-inbox-stats{display:flex;align-items:baseline;text-align:left}.venro-support-inbox-stats small{margin-right:12px}.venro-receipt-page{margin:12px;padding:25px 18px}.venro-receipt-line{grid-template-columns:minmax(0,1fr) 28px 72px 75px;gap:6px;font-size:9px}.venro-receipt-brand{align-items:start;flex-direction:column}.venro-receipt-brand p{text-align:left}.venro-receipt-address{grid-template-columns:1fr}}
 @media(max-width:480px){.venro-support-launch{right:14px;bottom:14px;min-height:48px;padding:0 14px}.venro-support-panel{right:8px;bottom:70px;width:calc(100vw - 16px);height:calc(100dvh - 84px);border-radius:16px}.venro-support-chat-area>header{align-items:flex-start;flex-direction:column}.venro-support-chat-area>header select{max-width:none;width:100%}.venro-receipt-meta{grid-template-columns:1fr 1fr}.venro-receipt-line{grid-template-columns:minmax(0,1fr) 24px 64px 70px}.venro-receipt-line-head{font-size:7px}}
+
+.venro-support-quick-replies{display:flex;flex-wrap:wrap;gap:6px}
+.venro-support-quick-replies button{padding:7px 9px;border:1px solid rgba(220,230,223,.16);background:rgba(255,255,255,.04);color:#bfcac1;font-size:8px;letter-spacing:.08em}
+:root[data-theme="light"] .venro-support-launch{background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(255,255,255,.55)),#e8ece8;color:#18201a;border-color:rgba(20,35,25,.18)}
+:root[data-theme="light"] .venro-support-panel{background:#f4f6f2;color:#172019;border-color:rgba(20,35,25,.18)}
+:root[data-theme="light"] .venro-support-head{background:#e7ece7;color:#172019;border-color:rgba(20,35,25,.12)}
+:root[data-theme="light"] .venro-support-head small,:root[data-theme="light"] .venro-support-welcome p,:root[data-theme="light"] .venro-support-muted{color:#59645d}
+:root[data-theme="light"] .venro-support-thread,:root[data-theme="light"] .venro-support-admin-thread{background:#edf1ec}
+:root[data-theme="light"] .venro-support-welcome,:root[data-theme="light"] .venro-support-start select{background:#f8faf7;color:#172019;border-color:rgba(20,35,25,.14)}
+:root[data-theme="light"] .venro-chat-message.is-theirs>div{background:#fff;color:#172019;border-color:rgba(20,35,25,.1)}
+:root[data-theme="light"] .venro-chat-message.is-mine>div{background:#dce8dc;color:#172019}
+:root[data-theme="light"] .venro-chat-message>small{color:#68736b}
+:root[data-theme="light"] .venro-support-compose,:root[data-theme="light"] .venro-support-admin-compose,:root[data-theme="light"] .venro-support-sidebar{background:#f5f7f3}
+:root[data-theme="light"] .venro-support-compose textarea,:root[data-theme="light"] .venro-support-admin-compose textarea,:root[data-theme="light"] .venro-support-filters input,:root[data-theme="light"] .venro-support-filters select,:root[data-theme="light"] .venro-support-chat-area>header select{background:#fff;color:#172019;border-color:rgba(20,35,25,.18)}
+:root[data-theme="light"] .venro-support-chat-area>header,:root[data-theme="light"] .venro-support-list>button{color:#172019;border-color:rgba(20,35,25,.1)}
+:root[data-theme="light"] .venro-support-list-copy small,:root[data-theme="light"] .venro-support-chat-area>header small{color:#68736b}
+:root[data-theme="light"] .venro-support-list>button.is-selected{background:#e5ebe5}
+:root[data-theme="light"] .venro-support-inbox-top p,:root[data-theme="light"] .venro-support-inbox-stats small{color:#59645d}
+:root[data-theme="light"] .venro-support-workspace{background:#f7f9f6;border-color:rgba(20,35,25,.15)}
+:root[data-theme="light"] .venro-support-chat-area>header select{background:#fff;color:#172019}
+:root[data-theme="light"] .venro-support-admin-compose>div button{color:#4f5b52;border-color:rgba(20,35,25,.2)}
+:root[data-theme="light"] .venro-support-admin-compose>div button.active{background:#e1e8e1;color:#172019}
