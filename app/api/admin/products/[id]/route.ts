@@ -1,5 +1,89 @@
 import {NextRequest,NextResponse} from "next/server";
 import {isAdmin} from "@/lib/auth";
 import {withTransaction} from "@/lib/db";
+
 export const runtime="nodejs";
-export async function PATCH(request:NextRequest,{params}:{params:Promise<{id:string}>}){if(!await isAdmin())return NextResponse.json({error:"Unauthorized."},{status:401});const {id}=await params;if(!/^[0-9a-f-]{36}$/i.test(id))return NextResponse.json({error:"Invalid product id."},{status:400});const body=await request.json().catch(()=>({}));const status=body.status;const name=typeof body.name==="string"?body.name.trim():undefined;const description=typeof body.description==="string"?body.description.trim():undefined;const materialDetails=typeof body.materialDetails==="string"?body.materialDetails.trim():undefined;const fitNotes=typeof body.fitNotes==="string"?body.fitNotes.trim():undefined;const sizeGuide=typeof body.sizeGuide==="string"?body.sizeGuide.trim():undefined;const careInstructions=typeof body.careInstructions==="string"?body.careInstructions.trim():undefined;const originDetails=typeof body.originDetails==="string"?body.originDetails.trim():undefined;const identityVerified=typeof body.identityVerified==="boolean"?body.identityVerified:undefined;const variantId=typeof body.variantId==="string"?body.variantId:undefined;const priceMinor=body.priceMinor===undefined?undefined:Number(body.priceMinor);const stockQuantity=body.stockQuantity===undefined?undefined:Number(body.stockQuantity);const reviewStatus=body.priceReviewStatus;const sourceUrl=typeof body.priceSourceUrl==="string"?body.priceSourceUrl.trim():undefined;const notes=typeof body.priceNotes==="string"?body.priceNotes.trim():undefined;if(status!==undefined&&!["draft","active","archived"].includes(status))return NextResponse.json({error:"Invalid publication status."},{status:400});if(priceMinor!==undefined&&(!Number.isSafeInteger(priceMinor)||priceMinor<0))return NextResponse.json({error:"Price must be a non-negative integer in kobo."},{status:400});if(stockQuantity!==undefined&&(!Number.isInteger(stockQuantity)||stockQuantity<0))return NextResponse.json({error:"Stock must be a non-negative whole number."},{status:400});if(reviewStatus!==undefined&&!["unverified","researching","verified","rejected"].includes(reviewStatus))return NextResponse.json({error:"Invalid price review status."},{status:400});if(reviewStatus==="verified"){try{const url=new URL(sourceUrl??"");if(url.protocol!=="https:")throw new Error();}catch{return NextResponse.json({error:"A valid public source URL is required to verify a price."},{status:400});}if(priceMinor===undefined||priceMinor<=0)return NextResponse.json({error:"Set an individually researched price before verification."},{status:400});if(!notes)return NextResponse.json({error:"Add product-specific comparison notes before verifying its price."},{status:400});}try{await withTransaction(async client=>{const current=await client.query("SELECT identity_verified,status FROM products WHERE id=$1 FOR UPDATE",[id]);if(!current.rows.length)throw new Error("Product not found.");const nextIdentity=identityVerified??current.rows[0].identity_verified;const targetVariant=variantId?await client.query("SELECT id,price_review_status FROM product_variants WHERE id=$1 AND product_id=$2 FOR UPDATE",[variantId,id]):await client.query("SELECT id,price_review_status FROM product_variants WHERE product_id=$1 ORDER BY created_at LIMIT 1 FOR UPDATE",[id]);if(!targetVariant.rows.length)throw new Error("Product variant not found.");const target=targetVariant.rows[0];const nextReview=reviewStatus??target.price_review_status;if(reviewStatus==="verified"&&(!nextIdentity||priceMinor===undefined||priceMinor<=0||!sourceUrl))throw new Error("Verify the product identity, individual price and source URL together.");await client.query(`UPDATE product_variants SET price_minor=COALESCE($1,price_minor),stock_quantity=COALESCE($2,stock_quantity),price_review_status=COALESCE($3,price_review_status),price_source_url=COALESCE($4,price_source_url),price_notes=COALESCE($5,price_notes),price_checked_at=CASE WHEN $3='verified' THEN now() ELSE price_checked_at END,is_active=CASE WHEN $3='verified' THEN true WHEN $3='rejected' THEN false ELSE is_active END WHERE id=$6`,[priceMinor??null,stockQuantity??null,reviewStatus??null,sourceUrl??null,notes??null,target.id]);const nextStatus=status??current.rows[0].status;if(nextStatus==="active"&&(!nextIdentity||nextReview!=="verified"))throw new Error("A product cannot be published until its identity and individual price are verified.");await client.query("UPDATE products SET name=COALESCE($1,name),description=COALESCE($2,description),identity_verified=COALESCE($3,identity_verified),status=COALESCE($4,status),material_details=COALESCE($5,material_details),fit_notes=COALESCE($6,fit_notes),size_guide=COALESCE($7,size_guide),care_instructions=COALESCE($8,care_instructions),origin_details=COALESCE($9,origin_details),updated_at=now() WHERE id=$10",[name??null,description??null,identityVerified??null,status??null,materialDetails??null,fitNotes??null,sizeGuide??null,careInstructions??null,originDetails??null,id]);});return NextResponse.json({ok:true});}catch(error){return NextResponse.json({error:error instanceof Error?error.message:"Unable to update product."},{status:400});}}
+
+export async function PATCH(request:NextRequest,{params}:{params:Promise<{id:string}>}){
+ if(!await isAdmin())return NextResponse.json({error:"Unauthorized."},{status:401});
+ const {id}=await params;
+ if(!/^[0-9a-f-]{36}$/i.test(id))return NextResponse.json({error:"Invalid product id."},{status:400});
+ const body=await request.json().catch(()=>({}));
+ const status=body.status;
+ const name=typeof body.name==="string"?body.name.trim():undefined;
+ const description=typeof body.description==="string"?body.description.trim():undefined;
+ const materialDetails=typeof body.materialDetails==="string"?body.materialDetails.trim():undefined;
+ const fitNotes=typeof body.fitNotes==="string"?body.fitNotes.trim():undefined;
+ const sizeGuide=typeof body.sizeGuide==="string"?body.sizeGuide.trim():undefined;
+ const careInstructions=typeof body.careInstructions==="string"?body.careInstructions.trim():undefined;
+ const originDetails=typeof body.originDetails==="string"?body.originDetails.trim():undefined;
+ const identityVerified=typeof body.identityVerified==="boolean"?body.identityVerified:undefined;
+ const variantId=typeof body.variantId==="string"?body.variantId:undefined;
+ const priceMinor=body.priceMinor===undefined?undefined:Number(body.priceMinor);
+ const stockQuantity=body.stockQuantity===undefined?undefined:Number(body.stockQuantity);
+ const requestedReview=body.priceReviewStatus;
+ const sourceUrl=typeof body.priceSourceUrl==="string"?body.priceSourceUrl.trim():undefined;
+ const notes=typeof body.priceNotes==="string"?body.priceNotes.trim():undefined;
+
+ if(status!==undefined&&!["draft","active","archived"].includes(status))return NextResponse.json({error:"Invalid publication status."},{status:400});
+ if(priceMinor!==undefined&&(!Number.isSafeInteger(priceMinor)||priceMinor<0))return NextResponse.json({error:"Price must be a non-negative integer in kobo."},{status:400});
+ if(stockQuantity!==undefined&&(!Number.isInteger(stockQuantity)||stockQuantity<0))return NextResponse.json({error:"Stock must be a non-negative whole number."},{status:400});
+ if(requestedReview!==undefined&&!["unverified","researching","verified","rejected"].includes(requestedReview))return NextResponse.json({error:"Invalid price review status."},{status:400});
+
+ try{
+  await withTransaction(async client=>{
+   const current=await client.query("SELECT identity_verified,status FROM products WHERE id=$1 FOR UPDATE",[id]);
+   if(!current.rows.length)throw new Error("Product not found.");
+   const nextIdentity=identityVerified??current.rows[0].identity_verified;
+   const variant=variantId
+    ?await client.query("SELECT id,price_minor,price_source_url,price_notes,price_review_status FROM product_variants WHERE id=$1 AND product_id=$2 FOR UPDATE",[variantId,id])
+    :await client.query("SELECT id,price_minor,price_source_url,price_notes,price_review_status FROM product_variants WHERE product_id=$1 ORDER BY created_at LIMIT 1 FOR UPDATE",[id]);
+   if(!variant.rows.length)throw new Error("Product variant not found.");
+   const target=variant.rows[0];
+   const changedPrice=priceMinor!==undefined&&priceMinor!==Number(target.price_minor);
+   const changedSource=sourceUrl!==undefined&&sourceUrl!==(target.price_source_url??"");
+   const changedNotes=notes!==undefined&&notes!==(target.price_notes??"");
+   const evidenceChanged=changedPrice||changedSource||changedNotes;
+   // Evidence changes invalidate a previous approval, even if an old client still submits "verified".
+   const nextReview=target.price_review_status==="verified"&&evidenceChanged?"researching":(requestedReview??target.price_review_status);
+   const nextPrice=priceMinor??Number(target.price_minor);
+   const nextSource=sourceUrl===undefined?(target.price_source_url??""):sourceUrl;
+   const nextNotes=notes===undefined?(target.price_notes??""):notes;
+
+   if(nextReview==="verified"){
+    let validSource=false;
+    try{const u=new URL(nextSource);validSource=u.protocol==="https:";}catch{}
+    if(!nextIdentity||nextPrice<=0||!validSource||!nextNotes)throw new Error("Verify the exact product identity, enter its individual selling price, add an HTTPS comparator and product-specific review notes before approving this price.");
+   }
+
+   await client.query(
+    `UPDATE product_variants
+       SET price_minor=COALESCE($1,price_minor),
+           stock_quantity=COALESCE($2,stock_quantity),
+           price_review_status=$3,
+           price_source_url=CASE WHEN $4 THEN NULLIF($5,'') ELSE price_source_url END,
+           price_notes=CASE WHEN $6 THEN NULLIF($7,'') ELSE price_notes END,
+           price_checked_at=CASE WHEN $3='verified' THEN now() WHEN $8 THEN NULL ELSE price_checked_at END,
+           is_active=CASE WHEN $3='verified' THEN true WHEN $3 IN ('unverified','researching','rejected') THEN false ELSE is_active END
+     WHERE id=$9`,
+    [priceMinor??null,stockQuantity??null,nextReview,sourceUrl!==undefined,sourceUrl??null,notes!==undefined,notes??null,evidenceChanged,target.id]
+   );
+
+   const nextStatus=status??current.rows[0].status;
+   if(nextStatus==="active"&&(!nextIdentity||nextReview!=="verified"))throw new Error("A product cannot be published until its identity and individual price are verified.");
+   await client.query(
+    `UPDATE products SET
+       name=COALESCE($1,name),description=COALESCE($2,description),
+       identity_verified=COALESCE($3,identity_verified),status=COALESCE($4,status),
+       material_details=COALESCE($5,material_details),fit_notes=COALESCE($6,fit_notes),
+       size_guide=COALESCE($7,size_guide),care_instructions=COALESCE($8,care_instructions),
+       origin_details=COALESCE($9,origin_details),updated_at=now()
+     WHERE id=$10`,
+    [name??null,description??null,identityVerified??null,status??null,materialDetails??null,fitNotes??null,sizeGuide??null,careInstructions??null,originDetails??null,id]
+   );
+  });
+  return NextResponse.json({ok:true});
+ }catch(error){
+  return NextResponse.json({error:error instanceof Error?error.message:"Unable to update product."},{status:400});
+ }
+}
