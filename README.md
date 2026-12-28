@@ -14,7 +14,7 @@ A premium fashion-commerce storefront built with Next.js, React Three Fiber, Neo
 ## Operations
 
 - Protected admin sign-in with scrypt password hashes and signed HTTP-only session cookies.
-- Product creation and editing, per-product identity checks, individual price research workflow, size/colour variant studio, inventory, Cloudinary media upload and primary-image selection.
+- Product creation and editing, per-product identity checks, individual price research workflow, size/colour variant studio, inventory, Cloudinary media upload and primary-image selection. The admin catalogue displays each comparator link and supports editing the Naira price and research notes.
 - Order management with guarded partial/full Paystack refunds and refund webhooks, customer directory, coupon creation/activation, campaign drafts, payment ledger, review moderation, delivery zones, analytics, team access and store profile settings.
 - Revenue reporting is based on successful payment records, not unverified order states.
 - Product publication is blocked unless the exact product identity and its own researched price are verified.
@@ -51,10 +51,10 @@ Open `/admin-login`. Admin pages and mutation APIs independently verify the sign
 
 ## Product identity and pricing
 
-- The imported catalogue contains 105 draft products and 105 images.
+- The development catalogue contains 129 draft product records and 132 size/colour variants, built from the 105 original images plus 24 individual product crops separated from assortment photos.
 - All 105 development product images have been transferred to Cloudinary; the development database now points to their Cloudinary delivery URLs.
-- All imported products remain unpublished. No product price is marked verified.
-- Each product must be visually identified and priced individually against comparable market listings. Do not apply one category-wide price to multiple products.
+- 127 variants across 124 products have individual Nigerian market comparators, source URLs and item-specific notes. Five composite source-image records remain unpriced or held; one crowded ball image needs clean single-product photos. All products remain unpublished and every candidate price is awaiting admin approval.
+- Each product has its own suggested Naira price and comparator record; some comparators are close category/team references rather than exact same-model matches. Do not treat suggested retail as supplier cost, a sourcing quote or proof of branded authenticity. Confirm the exact item, supplier, quality grade, landed cost and final retail price in Admin before publication.
 - A price can be marked verified only with an exact identity match, individual price, public source URL and research notes.
 - Prices are stored in minor units (kobo); the admin editor accepts Naira.
 - Storefront, cart and checkout queries all enforce both identity verification and price verification, even if a database record is manually changed.
