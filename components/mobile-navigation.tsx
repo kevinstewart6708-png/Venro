@@ -22,7 +22,7 @@ export default function MobileNavigation({signedIn=false}:{signedIn?:boolean}){
  },[open]);
  return <div className="mobile-navigation">
   <button type="button" className={"mobile-menu-trigger"+(open?" is-open":"")} aria-label={open?"Close navigation":"Open navigation"} aria-expanded={open} aria-controls="venro-mobile-menu" onClick={()=>setOpen(value=>!value)}>
-   <span/><span/><span/>
+   <span className="mobile-admin-burger" aria-hidden="true"><i/><i/></span><span className="mobile-admin-trigger-label">{open?"CLOSE":"MENU"}</span>
   </button>
   {open&&<div className="mobile-menu-layer" id="venro-mobile-menu">
    <button className="mobile-menu-backdrop" type="button" aria-label="Close navigation" onClick={()=>setOpen(false)}/>
