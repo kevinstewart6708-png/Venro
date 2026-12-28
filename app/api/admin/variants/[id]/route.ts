@@ -47,6 +47,13 @@ export async function PATCH(request:NextRequest,{params}:{params:Promise<{id:str
      throw new Error("Verify the parent product identity and provide this variant's individual price, HTTPS comparator and review notes before approval.");
     }
    }
+   if(evidenceChanged||nextReview!==row.price_review_status){
+    const reason=nextPrice!==Number(row.price_minor)?"Suggested price changed":nextSource!==(row.price_source_url??"")?"Comparator URL changed":nextNotes!==(row.price_notes??"")?"Price research notes changed":nextSize!==row.size?"Variant size changed":nextColor!==row.color?"Variant colour changed":"Price review status changed";
+    await client.query(
+     "INSERT INTO store_price_audit(variant_id,previous_price_minor,new_price_minor,previous_source_url,new_source_url,previous_review_status,new_review_status,changed_by,reason) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9)",
+     [id,Number(row.price_minor),nextPrice,row.price_source_url??null,nextSource||null,row.price_review_status,nextReview,process.env.ADMIN_EMAIL??"store admin",reason]
+    );
+   }
    await client.query(
     `UPDATE product_variants SET
        sku=COALESCE($1,sku),size=COALESCE($2,size),color=COALESCE($3,color),
