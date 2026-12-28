@@ -69,8 +69,15 @@ export async function PATCH(request:NextRequest,{params}:{params:Promise<{id:str
     [priceMinor??null,stockQuantity??null,nextReview,sourceUrl!==undefined,sourceUrl??null,notes!==undefined,notes??null,evidenceChanged,target.id]
    );
 
-   const nextStatus=status??current.rows[0].status;
-   if(nextStatus==="active"&&(!nextIdentity||nextReview!=="verified"))throw new Error("A product cannot be published until its identity and individual price are verified.");
+   const approvedSiblings=await client.query<{count:string}>(
+    "SELECT count(*)::text AS count FROM product_variants WHERE product_id=$1 AND id<>$2 AND is_active=true AND price_review_status='verified'",
+    [id,target.id]
+   );
+   const approvedAfter=Number(approvedSiblings.rows[0]?.count??0)+(nextReview==="verified"?1:0);
+   const losesLastApproval=target.price_review_status==="verified"&&evidenceChanged&&current.rows[0].status==="active"&&approvedAfter===0;
+   // If the edited variant was the product's last approved price, automatically return the product to draft.
+   const nextStatus=losesLastApproval?"draft":(status??current.rows[0].status);
+   if(nextStatus==="active"&&(!nextIdentity||approvedAfter===0))throw new Error("A product cannot be published until its identity and at least one individual variant price are verified.");
    await client.query(
     `UPDATE products SET
        name=COALESCE($1,name),description=COALESCE($2,description),
@@ -79,7 +86,7 @@ export async function PATCH(request:NextRequest,{params}:{params:Promise<{id:str
        size_guide=COALESCE($7,size_guide),care_instructions=COALESCE($8,care_instructions),
        origin_details=COALESCE($9,origin_details),updated_at=now()
      WHERE id=$10`,
-    [name??null,description??null,identityVerified??null,status??null,materialDetails??null,fitNotes??null,sizeGuide??null,careInstructions??null,originDetails??null,id]
+    [name??null,description??null,identityVerified??null,nextStatus===current.rows[0].status?(status??null):nextStatus,materialDetails??null,fitNotes??null,sizeGuide??null,careInstructions??null,originDetails??null,id]
    );
   });
   return NextResponse.json({ok:true});
