@@ -41,7 +41,7 @@ export default function RunwayLookbook({products}:{products:Piece[]}){
  };
  const position=(i:number)=>{let d=(i-active+looks.length)%looks.length;if(d>looks.length/2)d-=looks.length;return d===0?"active":d===-1?"left":d===1?"right":d===-2?"far-left":d===2?"far-right":"hidden";};
  return <section className="runway-lookbook" aria-labelledby="runway-title">
-  <header className="runway-heading"><div><span className="runway-kicker">VÉNRO / Styled in motion</span><h2 id="runway-title">Try the look.</h2><p>Six edits. Pieces worth a closer look.</p></div><div className="runway-count"><strong>{String(active+1).padStart(2,"0")}</strong><span>/ {String(looks.length).padStart(2,"0")}</span></div></header>
+  <header className="runway-heading"><div><span className="runway-kicker">VÉNRO / Styled in motion</span><h2 id="runway-title">Try the look.</h2><p>{looks.length} edits. Pieces worth a closer look.</p></div><div className="runway-count"><strong>{String(active+1).padStart(2,"0")}</strong><span>/ {String(looks.length).padStart(2,"0")}</span></div></header>
   <div className="runway-grid">
    <div className="runway-left">
     <div className="runway-stage" tabIndex={0} role="region" aria-label="Runway looks. Use arrow keys to change the look." onKeyDown={e=>{if(e.key==="ArrowLeft"){e.preventDefault();go(-1)}if(e.key==="ArrowRight"){e.preventDefault();go(1)}}} onTouchStart={e=>setTouch(e.changedTouches[0].clientX)} onTouchEnd={e=>{if(touch!==null){const dx=e.changedTouches[0].clientX-touch;if(Math.abs(dx)>42)go(dx<0?1:-1);setTouch(null)}}}>
