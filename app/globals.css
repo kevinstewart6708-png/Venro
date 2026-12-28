@@ -2610,3 +2610,6 @@ html.venro-standalone{scroll-padding-top:76px;scroll-padding-bottom:calc(82px + 
  .checkout-layout .checkout-form{order:1}
  .checkout-summary .checkout-submit-button{position:sticky;bottom:12px;z-index:4;box-shadow:0 8px 30px #0008}
 }
+
+.purchase-feedback{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--paper);font-size:11px;line-height:1.6}
+.purchase-feedback a{color:var(--volt);font-weight:700;text-decoration:underline;text-underline-offset:3px}
