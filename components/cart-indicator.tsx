@@ -11,5 +11,5 @@ export default function CartIndicator(){
   window.addEventListener("storage",load);
   return()=>{active=false;window.removeEventListener("venro:cart-updated",load);window.removeEventListener("storage",load);};
  },[]);
- return <Link className="cart-indicator" href="/cart">BAG{count>0&&<span>{count.toString().padStart(2,"0")}</span>} ↗</Link>;
+ return <Link className="cart-indicator" href="/cart">Bag{count>0&&<span>{count.toString().padStart(2,"0")}</span>} ↗</Link>;
 }
