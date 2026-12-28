@@ -17,31 +17,50 @@ const fabrics = palette.map((color) => new THREE.MeshPhysicalMaterial({
 const steel = new THREE.MeshStandardMaterial({ color: "#aeb5b8", metalness: 0.88, roughness: 0.24 });
 const wood = new THREE.MeshStandardMaterial({ color: "#5d5144", roughness: 0.5 });
 
-function makeShirt() {
+function makeShirt(kind: number) {
   const s = new THREE.Shape();
-  s.moveTo(-0.31, 1.02);
-  s.lineTo(-0.67, 0.78);
-  s.lineTo(-0.52, 0.38);
-  s.lineTo(-0.39, 0.48);
-  s.lineTo(-0.39, -1.08);
-  s.quadraticCurveTo(0, -1.14, 0.39, -1.08);
-  s.lineTo(0.39, 0.48);
-  s.lineTo(0.52, 0.38);
-  s.lineTo(0.67, 0.78);
-  s.lineTo(0.31, 1.02);
-  s.lineTo(0.18, 1.12);
-  s.lineTo(-0.18, 1.12);
+  if (kind === 0) {
+    s.moveTo(-0.3, 1.02); s.lineTo(-0.58, 0.9); s.lineTo(-0.82, -0.02);
+    s.lineTo(-0.66, -0.12); s.lineTo(-0.43, 0.47); s.lineTo(-0.39, 0.42);
+    s.lineTo(-0.4, -1.08); s.quadraticCurveTo(0, -1.14, 0.4, -1.08);
+    s.lineTo(0.39, 0.42); s.lineTo(0.43, 0.47); s.lineTo(0.66, -0.12);
+    s.lineTo(0.82, -0.02); s.lineTo(0.58, 0.9); s.lineTo(0.3, 1.02);
+    s.lineTo(0.18, 1.12); s.lineTo(-0.18, 1.12);
+  } else if (kind === 2) {
+    s.moveTo(-0.34, 1.02); s.lineTo(-0.72, 0.76); s.lineTo(-0.57, 0.32);
+    s.lineTo(-0.43, 0.46); s.lineTo(-0.45, -1.12);
+    s.quadraticCurveTo(0, -1.2, 0.45, -1.12); s.lineTo(0.43, 0.46);
+    s.lineTo(0.57, 0.32); s.lineTo(0.72, 0.76); s.lineTo(0.34, 1.02);
+    s.lineTo(0.2, 1.12); s.lineTo(-0.2, 1.12);
+  } else {
+    s.moveTo(-0.31, 1.02); s.lineTo(-0.67, 0.78); s.lineTo(-0.52, 0.38);
+    s.lineTo(-0.39, 0.48); s.lineTo(-0.39, -1.08);
+    s.quadraticCurveTo(0, -1.14, 0.39, -1.08); s.lineTo(0.39, 0.48);
+    s.lineTo(0.52, 0.38); s.lineTo(0.67, 0.78); s.lineTo(0.31, 1.02);
+    s.lineTo(0.18, 1.12); s.lineTo(-0.18, 1.12);
+  }
   s.closePath();
   const geometry = new THREE.ExtrudeGeometry(s, {
     depth: 0.075, bevelEnabled: true, bevelSegments: 5,
     steps: 1, bevelSize: 0.028, bevelThickness: 0.025, curveSegments: 12,
   });
+  const position = geometry.attributes.position;
+  for (let i = 0; i < position.count; i++) {
+    const x = position.getX(i);
+    const y = position.getY(i);
+    const z = position.getZ(i);
+    if (z > 0.035) {
+      const hem = THREE.MathUtils.clamp((0.35 - y) / 1.35, 0, 1);
+      const folds = Math.sin(x * 29 + y * 2.4) * 0.008 + Math.sin(x * 15 - y * 5.2) * 0.0045;
+      const drape = -0.008 * Math.cos(x * 8 + y * 2) * hem;
+      position.setZ(i, z + folds * (0.3 + hem) + drape);
+    }
+  }
+  position.needsUpdate = true;
   geometry.translate(0, -0.12, 0);
   geometry.computeVertexNormals();
   return geometry;
 }
-
-const shirtGeometry = makeShirt();
 
 function Hanger() {
   const hook = useMemo(() => {
@@ -65,6 +84,24 @@ function Hanger() {
 
 function Garment({ index, progress }: { index: number; progress: MutableRefObject<number> }) {
   const group = useRef<THREE.Group>(null);
+  const shirtGeometry = useMemo(() => makeShirt(index), [index]);
+  const hoodGeometry = useMemo(() => {
+    if (index !== 2) return null;
+    const hood = new THREE.Shape();
+    hood.moveTo(-0.22, 0.93); hood.quadraticCurveTo(-0.27, 1.35, 0, 1.38);
+    hood.quadraticCurveTo(0.27, 1.35, 0.22, 0.93); hood.quadraticCurveTo(0, 0.83, -0.22, 0.93);
+    const g = new THREE.ExtrudeGeometry(hood, { depth: 0.06, bevelEnabled: true, bevelSegments: 4, bevelSize: 0.018, bevelThickness: 0.015 });
+    g.translate(0, 0, -0.055);
+    return g;
+  }, [index]);
+  const pocketGeometry = useMemo(() => {
+    if (index !== 2) return null;
+    const pocket = new THREE.Shape();
+    pocket.moveTo(-0.23,-0.42); pocket.lineTo(0.23,-0.42); pocket.lineTo(0.18,-0.72); pocket.lineTo(-0.18,-0.72); pocket.closePath();
+    const g = new THREE.ExtrudeGeometry(pocket, { depth: 0.018, bevelEnabled: true, bevelSegments: 3, bevelSize: 0.012, bevelThickness: 0.008 });
+    g.translate(0, 0, 0.092);
+    return g;
+  }, [index]);
   const material = fabrics[index % fabrics.length];
   const folds = useMemo(() => {
     const lines: THREE.BufferGeometry[] = [];
@@ -99,6 +136,8 @@ function Garment({ index, progress }: { index: number; progress: MutableRefObjec
   return <group ref={group} position={[(index - 1) * 1.12, 0, -0.35]}>
     <Hanger/>
     <mesh geometry={shirtGeometry} material={material} castShadow receiveShadow/>
+    {hoodGeometry && <mesh geometry={hoodGeometry} material={material} castShadow receiveShadow/>}
+    {pocketGeometry && <mesh geometry={pocketGeometry} material={material} castShadow receiveShadow/>}
     <mesh position={[0, 0.82, 0.088]} rotation={[Math.PI / 2, 0, 0]}>
       <torusGeometry args={[0.17, 0.025, 8, 40, Math.PI]}/>
       <meshStandardMaterial color={palette[index % palette.length]} roughness={0.85}/>
@@ -139,7 +178,7 @@ function RailScene({ progress, reducedMotion }: SceneProps) {
       </mesh>
       {[-1.68, 1.68].map(x => <mesh key={x} position={[x, 1.47, -0.12]}>
         <cylinderGeometry args={[0.07,0.07,0.08,24]}/>
-        <primitive object={steel}/>
+        <primitive object={steel} attach="material"/>
       </mesh>)}
       {[0,1,2].map(i => <Garment key={i} index={i} progress={progress}/>)}
     </group>
