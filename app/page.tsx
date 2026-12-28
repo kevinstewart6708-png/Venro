@@ -74,16 +74,6 @@ export default async function Home(){
       </div>
     </section>
     {selected.length>0&&<HorizontalProductRunway products={selected}/>}
-    <section className="shell brand-world">
-      <div className="brand-world-copy">
-        <div className="eyebrow">The VÉNRO object study</div>
-        <h2>One wardrobe.<br/>Many disciplines.</h2>
-        <p>Streetwear, football and performance, brought together in one considered collection.</p>
-        <Link className="section-link" href="/shop">Explore the collection</Link>
-      </div>
-      <BrandWorldScene/>
-      <div className="brand-world-caption" aria-hidden="true">VÉNRO / FORM IN MOTION</div>
-    </section>
     {categories.length>0&&<section className="shell section category-section" id="collections">
       <div className="sectionhead">
         <div><div className="eyebrow">Shop the range</div><h2>Choose your category</h2></div>
