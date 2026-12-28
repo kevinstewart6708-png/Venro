@@ -4,7 +4,7 @@ import {useState} from "react";
 import Link from "next/link";
 
 const links=[
-  ["Overview","/admin"],["Products","/admin/products"],["Orders","/admin/orders"],
+  ["Overview","/admin"],["Products","/admin/products"],["Orders","/admin/orders"],["Support","/admin/support"],
   ["Inventory","/admin/inventory"],["Media","/admin/media"],["Customers","/admin/customers"],
   ["Discounts","/admin/discounts"],["Campaigns","/admin/campaigns"],["Analytics","/admin/analytics"],
   ["Payments","/admin/payments"],["Shipping","/admin/shipping"],["Reviews","/admin/reviews"],
