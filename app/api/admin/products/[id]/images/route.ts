@@ -35,7 +35,7 @@ export async function POST(request:NextRequest,{params}:{params:Promise<{id:stri
  try{
   configure();
   const data="data:"+file.type+";base64,"+buffer.toString("base64");
-  uploaded=await cloudinary.uploader.upload(data,{resource_type:"image",folder:"venro/products",public_id:product[0].slug+"-"+Date.now().toString(36),overwrite:false,unique_filename:false,filename_override:file.name,context:{product_slug:product[0].slug,product_name:product[0].name}});
+  uploaded=await cloudinary.uploader.upload(data,{resource_type:"image",folder:"venro/products",public_id:product[0].slug+"-"+Date.now().toString(36),overwrite:false,unique_filename:false,filename_override:file.name});
  }catch(error){
   return NextResponse.json({error:error instanceof Error?error.message:"Image upload failed."},{status:503});
  }
