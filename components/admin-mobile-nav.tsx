@@ -1,7 +1,7 @@
 "use client";
 
 import {useState} from "react";
-import Link from "next/link";
+import Link from "next/link";\nimport ThemeToggle from "@/components/theme-toggle";
 
 const links=[
   ["Overview","/admin"],["Products","/admin/products"],["Orders","/admin/orders"],["Support","/admin/support"],
@@ -23,7 +23,7 @@ export default function AdminMobileNav(){
       <button type="button" className="venro-admin-menu-backdrop" aria-label="Close navigation" onClick={()=>setOpen(false)}/>
       <nav id="venro-admin-drawer" className="venro-admin-drawer" aria-label="Admin sections">
         <div className="venro-admin-drawer-head"><span>CONTROL ROOM</span><button type="button" onClick={()=>setOpen(false)} aria-label="Close menu">×</button></div>
-        {links.map(([label,href])=><Link href={href} key={href} onClick={()=>setOpen(false)}>{label}<span aria-hidden="true">↗</span></Link>)}
+        {links.map(([label,href])=><Link href={href} key={href} onClick={()=>setOpen(false)}>{label}<span aria-hidden="true">↗</span></Link>)}\n        <div className="venro-admin-drawer-theme"><ThemeToggle/></div>
       </nav>
     </div>}
   </>;
