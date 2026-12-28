@@ -20,9 +20,9 @@ export default function About(){
   <section className="about-belief">
    <div className="about-belief-heading"><p className="about-eyebrow">WHAT GUIDES US</p><h2 className="serif">A point of view.<br/><i>Never a uniform.</i></h2></div>
    <div className="about-belief-grid">
-    <article><span>01</span><h3>Individuality</h3><p>Your style should feel like you. We celebrate personal expression over prescribed looks.</p></article>
-    <article><span>02</span><h3>Sporting spirit</h3><p>The energy, discipline and togetherness of sport continue to shape the way we see style.</p></article>
-    <article><span>03</span><h3>Considered choice</h3><p>Every piece should have a reason to be there. Discover with intention and wear it your way.</p></article>
+    <article><h3>Individuality</h3><p>Your style should feel like you. We celebrate personal expression over prescribed looks.</p></article>
+    <article><h3>Sporting spirit</h3><p>The energy, discipline and togetherness of sport continue to shape the way we see style.</p></article>
+    <article><h3>Considered choice</h3><p>Every piece should have a reason to be there. Discover with intention and wear it your way.</p></article>
    </div>
   </section>
   <section className="about-close">
