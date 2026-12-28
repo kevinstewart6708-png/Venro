@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import CartIndicator from "@/components/cart-indicator";
 import {useEffect,useState} from "react";
 
 export type SavedProduct={slug:string;name:string;category:string|null;image_url:string|null;price_minor:string;currency:string};
@@ -22,7 +23,7 @@ export default function SavedProducts(){
   useEffect(()=>{const sync=()=>setItems(readSaved());sync();window.addEventListener(EVENT,sync);window.addEventListener("storage",sync);return()=>{window.removeEventListener(EVENT,sync);window.removeEventListener("storage",sync);};},[]);
   function remove(slug:string){const next=readSaved().filter(x=>x.slug!==slug);writeSaved(next);setItems(next);}
   return <main className="shell saved-page">
-    <header className="nav saved-nav"><Link href="/" className="wordmark">VÉNRO</Link><nav><Link href="/shop">SHOP</Link><Link href="/account">ACCOUNT</Link><Link href="/cart">BAG ↗</Link></nav></header>
+    <header className="nav saved-nav"><Link href="/" className="wordmark">VÉNRO</Link><nav><Link href="/shop">SHOP</Link><Link href="/account">ACCOUNT</Link><CartIndicator/></nav></header>
     <section className="saved-intro"><div className="eyebrow">YOUR PRIVATE EDIT / 002</div><h1 className="serif">Saved <i>pieces.</i></h1><p className="muted">A considered shortlist, kept on this device for the next time you return.</p></section>
     {items.length===0?<div className="empty-catalogue"><div className="eyebrow">YOUR EDIT IS OPEN</div><h2 className="serif">Keep what<br/><i>moves you.</i></h2><p>Save a piece from its product page or the collection. Your shortlist stays available on this device.</p><Link href="/shop" className="cta">EXPLORE THE COLLECTION ↗</Link></div>:<><div className="saved-count">{items.length.toString().padStart(2,"0")} SAVED PIECES</div><div className="saved-grid">{items.map(item=><article className="saved-card" key={item.slug}><Link href={"/product/"+item.slug} className="saved-image">{item.image_url?<Image src={item.image_url} alt={item.name} fill sizes="(max-width:760px) 46vw, 24vw" style={{objectFit:"cover"}}/>:<span>V / VÉNRO</span>}</Link><div className="saved-meta"><span>{item.category??"VÉNRO"}</span><button type="button" onClick={()=>remove(item.slug)}>REMOVE ×</button></div><Link href={"/product/"+item.slug}><h2>{item.name} ↗</h2></Link><p>{new Intl.NumberFormat("en-NG",{style:"currency",currency:item.currency||"NGN",maximumFractionDigits:0}).format(Number(item.price_minor)/100)}</p></article>)}</div></>}
   </main>;
