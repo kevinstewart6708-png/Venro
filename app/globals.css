@@ -126,3 +126,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .gallery-zoom-close{position:absolute;z-index:2;right:24px;top:22px;background:#111512;border:1px solid #566050;color:#f0f0eb;padding:12px 16px;font-size:9px;letter-spacing:.16em;cursor:pointer}
 .gallery-zoom-caption{color:#a2aa9e;font-size:9px;letter-spacing:.18em;padding-top:14px}
 @media(prefers-reduced-motion:reduce){.detail-image-zoom img{transition:none}.detail-image-zoom:hover img{transform:none}.gallery-zoom{animation:none}}
+
+.admin-variants{max-width:1000px;margin:64px 0;border-top:1px solid var(--line);padding-top:34px}
+.admin-variant-list{display:grid;gap:12px;margin-top:26px}
+.admin-variant-card,.admin-variant-create{border:1px solid #303630;background:#101410;padding:20px;display:grid;gap:16px}
+.admin-variant-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.admin-variant-heading>div{display:grid;gap:6px}.admin-variant-heading strong{font-size:12px;letter-spacing:.1em}.admin-variant-heading span{font-size:9px;color:#a7b09f;letter-spacing:.14em}
+.admin-variant-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.admin-variant-fields label,.admin-variant-wide{display:grid;gap:7px;color:#aeb4aa;font-size:9px;letter-spacing:.13em;text-transform:uppercase}
+.admin-variant-fields input,.admin-variant-fields select,.admin-variant-wide input,.admin-variant-wide textarea{width:100%;min-width:0;padding:12px;background:#080a08;border:1px solid #394139;color:#f0f0eb;font:inherit;font-size:12px;letter-spacing:normal}
+.admin-variant-wide textarea{min-height:76px;resize:vertical}
+.admin-variant-create h3{font-size:30px;font-weight:400;margin:0}
+.admin-variant-create .cta{justify-content:center;border:0;cursor:pointer}
+.admin-variant-create .cta:disabled{opacity:.5}
+@media(max-width:650px){.admin-variant-fields{grid-template-columns:1fr 1fr}.admin-variant-card,.admin-variant-create{padding:14px}}
