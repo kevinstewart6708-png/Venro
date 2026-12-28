@@ -57,7 +57,6 @@ export default function AccountAuth({initialMode}:{initialMode?:AuthMode}={}){
       <span className="account-auth-kicker">THE VÉNRO EXPERIENCE</span>
       <h1 className="account-auth-editorial-title">A more personal<br/><i>way to belong.</i></h1>
       <p>Keep your orders close, save the pieces you love and return to your own corner of VÉNRO.</p>
-      <div className="account-auth-editorial-foot"><span>01 / PRIVATE CLIENT ACCESS</span><span>VÉNRO · EST. FOR THE INDIVIDUAL</span></div>
     </div>
 
     <div className="account-auth-panel">
