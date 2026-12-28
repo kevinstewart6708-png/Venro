@@ -8,6 +8,12 @@ import { Home, Search, Bookmark, ShoppingBag, UserRound } from "lucide-react";
 export default function MobileAppBar() {
   const pathname = usePathname();
   const [count, setCount] = useState(0);
+  const [isInstalledPwa, setIsInstalledPwa] = useState(false);
+
+  useEffect(() => {
+    const standalone = window.matchMedia("(display-mode: standalone)").matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
+    setIsInstalledPwa(standalone);
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -30,7 +36,7 @@ export default function MobileAppBar() {
     };
   }, []);
 
-  if (pathname.startsWith("/admin") || pathname.startsWith("/checkout")) return null;
+  if (!isInstalledPwa || pathname.startsWith("/admin") || pathname.startsWith("/checkout")) return null;
   const items = [
     { href: "/", label: "Home", Icon: Home, active: pathname === "/" },
     { href: "/shop", label: "Discover", Icon: Search, active: pathname.startsWith("/shop") || pathname.startsWith("/products") },
