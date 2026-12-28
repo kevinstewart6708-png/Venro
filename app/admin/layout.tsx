@@ -26,7 +26,7 @@ export default async function AdminLayout({children}:{children:React.ReactNode})
       .venro-admin-topmeta{display:flex;align-items:center;gap:18px;color:#aeb4b0;font-size:9px;letter-spacing:.16em}
       .venro-admin-nav{position:sticky;top:100px;z-index:70;display:flex;gap:4px;overflow-x:auto;white-space:nowrap;padding:9px clamp(12px,3vw,42px);border-bottom:1px solid rgba(220,226,222,.12);background:rgba(15,18,17,.78);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);scrollbar-width:thin}
       .venro-admin-nav a{padding:10px 12px;color:#aeb3aa;text-decoration:none;font-size:10px;letter-spacing:.08em;border:1px solid transparent;transition:color .2s,border-color .2s}
-      .venro-admin-nav-theme{display:flex;align-items:center;margin-left:auto;padding-left:12px;flex:0 0 auto}.venro-admin-nav-theme .theme-toggle{white-space:nowrap}\n      .venro-admin-nav a:hover,.venro-admin-nav a:focus-visible{color:#f0f0eb;border-color:rgba(220,226,222,.28);outline:none}
+      .venro-admin-nav-theme{display:flex;align-items:center;margin-left:auto;padding-left:12px;flex:0 0 auto}.venro-admin-nav-theme .theme-toggle{white-space:nowrap}.venro-admin-drawer-theme{display:flex;align-items:center;padding:18px 12px 8px;border-top:1px solid rgba(230,235,232,.12)}.venro-admin-drawer-theme .theme-toggle{min-height:42px}\n      .venro-admin-nav a:hover,.venro-admin-nav a:focus-visible{color:#f0f0eb;border-color:rgba(220,226,222,.28);outline:none}
       .venro-admin-mobile{display:none;position:relative}
       .venro-admin-menu-trigger{list-style:none;display:flex;align-items:center;gap:10px;min-height:42px;padding:0 13px;border:1px solid rgba(230,235,232,.2);border-radius:14px;color:#f0f0eb;background:linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.035) 55%,rgba(0,0,0,.12));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 22px rgba(0,0,0,.16);-webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);cursor:pointer;font-size:9px;letter-spacing:.14em}
       .venro-admin-menu-trigger::-webkit-details-marker{display:none}
@@ -137,7 +137,7 @@ export default async function AdminLayout({children}:{children:React.ReactNode})
       :root[data-theme="light"] .venro-admin-burger i{background:#171c19}
       :root[data-theme="light"] .venro-admin-menu-backdrop{background:rgba(27,35,29,.18)}
       :root[data-theme="light"] .venro-admin-drawer{background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(245,248,244,.84) 38%,rgba(232,238,232,.9) 70%);border-color:rgba(30,42,34,.16);box-shadow:-24px 0 70px rgba(30,42,34,.14),inset 1px 0 0 #fff}
-      :root[data-theme="light"] .venro-admin-drawer-head{color:#59645d}
+      :root[data-theme="light"] .venro-admin-drawer-theme{border-color:rgba(30,42,34,.14)}\n      :root[data-theme="light"] .venro-admin-drawer-head{color:#59645d}
       :root[data-theme="light"] .venro-admin-drawer-head button{color:#171c19;background:rgba(255,255,255,.72);border-color:rgba(30,42,34,.15)}
       :root[data-theme="light"] .venro-admin-drawer a{color:#252d27;border-color:rgba(30,42,34,.12)}
       :root[data-theme="light"] .venro-admin-drawer a span{color:#69736c}
