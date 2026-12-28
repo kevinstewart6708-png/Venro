@@ -814,3 +814,9 @@ button,.cta,.producttile,.category,.recently-viewed-card{transition:transform .1
 .venro-install-actions button:not(.venro-install-close){padding:12px 15px;background:#f1f3f4;color:#101214}
 .venro-install-actions .venro-install-close{padding:6px;background:transparent;color:#b8c0c5;font-size:22px;font-weight:400}
 @media(max-width:520px){.venro-install{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));padding:14px}.venro-install-copy strong{font-size:13px}.venro-install-copy>span:last-child{max-width:225px}.venro-install-actions{gap:7px}.venro-install-actions button:not(.venro-install-close){padding:11px 12px}}
+
+
+.mobile-menu-auth-action{display:flex;align-items:center;gap:18px;min-height:64px;border-bottom:1px solid #ffffff20}
+.mobile-menu-auth-action>span{width:24px;flex:0 0 24px;color:#92999e;font:10px/1 Arial,Helvetica,sans-serif}
+.mobile-menu-signout{appearance:none;border:0;background:transparent;padding:0;color:inherit;text-align:left;font:600 15px/1.2 Arial,Helvetica,sans-serif;letter-spacing:.01em;cursor:pointer}
+.navright .cta{appearance:none;border:0;background:transparent;padding:0;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer}
