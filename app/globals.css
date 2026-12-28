@@ -1243,3 +1243,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   .member-dashboard .member-grid{grid-template-columns:1fr}
   .member-dashboard .member-profile,.member-dashboard .member-order-summary,.member-dashboard .member-orders{padding:22px 0}
 }
+
+
+.catalogue-active-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:4px 0 18px}
+.catalogue-active-filters button{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:7px 0;color:var(--muted);font-size:12px;cursor:pointer}
+.catalogue-active-filters button:hover{color:var(--paper);border-color:var(--paper)}
+.catalogue-resultbar>button{background:transparent;border:0;padding:6px 0;color:var(--paper);font:inherit;font-size:12px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media(max-width:760px){.catalogue-active-filters{gap:8px 14px}.catalogue-resultbar{align-items:flex-start}}
