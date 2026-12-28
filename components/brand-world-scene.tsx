@@ -11,11 +11,11 @@ function GarmentFallback(){
   <div className="garment-fallback-floor"/>
  </div>;
 }
-class SceneErrorBoundary extends Component<{children:ReactNode},{failed:boolean}> {
+class SceneErrorBoundary extends Component<{children:ReactNode;onError:()=>void},{failed:boolean}> {
  state={failed:false};
  static getDerivedStateFromError(){return {failed:true};}
- componentDidCatch(error:Error,info:ErrorInfo){console.error("VÉNRO garment scene unavailable",error,info);}
- render(){return this.state.failed?<GarmentFallback/>:this.props.children;}
+ componentDidCatch(error:Error,info:ErrorInfo){console.error("VÉNRO garment scene unavailable",error,info);this.props.onError();}
+ render(){return this.state.failed?null:this.props.children;}
 }
 export default function BrandWorldScene(){
  const host=useRef<HTMLDivElement>(null);
@@ -23,6 +23,7 @@ export default function BrandWorldScene(){
  const [active,setActive]=useState(false);
  const [reducedMotion,setReducedMotion]=useState(false);
  const [ready,setReady]=useState(false);
+ const [failed,setFailed]=useState(false);
  useEffect(()=>{
   const section=host.current?.closest(".brand-world");
   if(!section)return;
@@ -44,7 +45,7 @@ export default function BrandWorldScene(){
   };
  },[]);
  return <div ref={host} className={"brand-world-canvas"+(ready?" scene-ready":"")} aria-label="VÉNRO three-dimensional garment study">
-  {!ready&&<GarmentFallback/>}
-  <SceneErrorBoundary><GarmentScrollCanvas active={active} progress={progress} reducedMotion={reducedMotion} onReady={()=>setReady(true)}/></SceneErrorBoundary>
+  {(!ready||failed)&&<GarmentFallback/>}
+  <SceneErrorBoundary onError={()=>setFailed(true)}><GarmentScrollCanvas active={active} progress={progress} reducedMotion={reducedMotion} onReady={()=>setReady(true)}/></SceneErrorBoundary>
  </div>;
 }
