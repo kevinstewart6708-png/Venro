@@ -13,7 +13,7 @@ function cloudinaryDeliveryUrl(source:string,width:number){
  const asset=path.match(/(?:^|\/)(v\d+\/.+)$/);
  if(!asset||asset.index===undefined)return source;
  const transforms=path.slice(0,asset.index).split("/").filter(Boolean).filter(part=>part!=="f_auto"&&part!=="q_auto");
- const delivery=\`f_auto,q_auto,c_limit,w_\${Math.max(320,Math.round(width))}\`;
+ const delivery="f_auto,q_auto,c_limit,w_"+Math.max(320,Math.round(width));
  return source.slice(0,index+marker.length)+[...transforms,delivery,asset[1]].filter(Boolean).join("/");
 }
 
