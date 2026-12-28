@@ -8,7 +8,6 @@ import {useEffect,useState} from "react";
 export type SavedProduct={slug:string;name:string;category:string|null;image_url:string|null;price_minor:string|null;currency:string};
 const KEY="venro:saved-pieces:v1";
 const EVENT="venro:saved-pieces";
-let accountStatus:boolean|null=null;
 let accountSyncPromise:Promise<boolean>|null=null;
 function readSaved():SavedProduct[]{
   try{const data=JSON.parse(localStorage.getItem(KEY)??"[]");return Array.isArray(data)?data.filter((x):x is SavedProduct=>Boolean(x&&typeof x.slug==="string"&&typeof x.name==="string")).slice(0,100):[];}catch{return[];}
@@ -17,11 +16,10 @@ function writeSaved(items:SavedProduct[]){
   try{localStorage.setItem(KEY,JSON.stringify(items));window.dispatchEvent(new Event(EVENT));}catch{/* Saving must never interrupt browsing. */}
 }
 async function syncAccountSaved():Promise<boolean>{
-  if(accountStatus!==null)return accountStatus;
   if(accountSyncPromise)return accountSyncPromise;
   accountSyncPromise=(async()=>{
     const response=await fetch("/api/account/saved",{cache:"no-store"});
-    if(response.status===401){accountStatus=false;return false;}
+    if(response.status===401)return false;
     if(!response.ok)throw new Error("Saved products could not be synced.");
     const data=await response.json();
     const remote=Array.isArray(data.items)?data.items as SavedProduct[]:[];
@@ -35,9 +33,8 @@ async function syncAccountSaved():Promise<boolean>{
     if(!latest.ok)throw new Error("Saved products could not be refreshed.");
     const refreshed=await latest.json();
     writeSaved(Array.isArray(refreshed.items)?refreshed.items:remote);
-    accountStatus=true;
     return true;
-  })().catch(()=>{accountStatus=null;return false;}).finally(()=>{accountSyncPromise=null;});
+  })().catch(()=>false).finally(()=>{accountSyncPromise=null;});
   return accountSyncPromise;
 }
 async function updateAccountSaved(slug:string,add:boolean){
