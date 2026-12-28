@@ -2,10 +2,10 @@
 
 import { Canvas, useFrame } from "@react-three/fiber";
 import { ContactShadows, Environment, Lightformer } from "@react-three/drei";
-import { useEffect, useMemo, useRef, Component, type ErrorInfo, type ReactNode } from "react";
+import { useMemo, useRef, type MutableRefObject } from "react";
 import * as THREE from "three";
 
-type SceneProps = { progress: React.MutableRefObject<number>; reducedMotion: boolean };
+type SceneProps = { progress: MutableRefObject<number>; reducedMotion: boolean };
 
 const palette = ["#25282a", "#777b78", "#d4d0c8"];
 const fabrics = palette.map((color) => new THREE.MeshPhysicalMaterial({
@@ -63,7 +63,7 @@ function Hanger() {
   return <group><mesh geometry={hook} material={steel}/><mesh geometry={shoulders} material={wood}/></group>;
 }
 
-function Garment({ index, progress }: { index: number; progress: number }) {
+function Garment({ index, progress }: { index: number; progress: MutableRefObject<number> }) {
   const group = useRef<THREE.Group>(null);
   const material = fabrics[index % fabrics.length];
   const folds = useMemo(() => {
@@ -82,7 +82,7 @@ function Garment({ index, progress }: { index: number; progress: number }) {
   }, []);
   useFrame((_, delta) => {
     if (!group.current) return;
-    const p = progress;
+    const p = progress.current;
     const focus = THREE.MathUtils.smoothstep(p, 0.2, 0.58) * (1 - THREE.MathUtils.smoothstep(p, 0.78, 0.96));
     const baseX = (index - 1) * 1.12;
     const targetX = THREE.MathUtils.lerp(baseX, index === 1 ? 0 : baseX * 1.75, focus);
@@ -131,7 +131,7 @@ function RailScene({ progress, reducedMotion }: SceneProps) {
   return <>
     <ambientLight intensity={0.62}/>
     <spotLight position={[0, 5, 5]} intensity={95} angle={0.48} penumbra={0.9} castShadow shadow-mapSize={[1024,1024]}/>
-    <areaLightFallback/>
+    <pointLight position={[-3,1,3]} intensity={16} color="#c7d0d5"/>
     <group ref={rail}>
       <mesh position={[0, 1.47, -0.12]} rotation={[0, 0, Math.PI / 2]} castShadow>
         <cylinderGeometry args={[0.035, 0.035, 3.5, 32]}/>
@@ -141,7 +141,7 @@ function RailScene({ progress, reducedMotion }: SceneProps) {
         <cylinderGeometry args={[0.07,0.07,0.08,24]}/>
         <primitive object={steel}/>
       </mesh>)}
-      {[0,1,2].map(i => <Garment key={i} index={i} progress={reducedMotion ? 0.48 : progress.current}/>)}
+      {[0,1,2].map(i => <Garment key={i} index={i} progress={progress}/>)}
     </group>
     <mesh position={[0,-1.55,-0.8]} rotation={[-Math.PI/2,0,0]} receiveShadow>
       <planeGeometry args={[200,200]}/>
@@ -156,11 +156,8 @@ function RailScene({ progress, reducedMotion }: SceneProps) {
   </>;
 }
 
-function areaLightFallback() {
-  return <pointLight position={[-3,1,3]} intensity={16} color="#c7d0d5"/>;
-}
 
-export default function GarmentScrollCanvas({ active, progress, reducedMotion }: { active: boolean; progress: React.MutableRefObject<number>; reducedMotion: boolean }) {
+export default function GarmentScrollCanvas({ active, progress, reducedMotion }: { active: boolean; progress: MutableRefObject<number>; reducedMotion: boolean }) {
   return <Canvas
     frameloop={active && !reducedMotion ? "always" : "demand"}
     dpr={[1, 1.35]}
