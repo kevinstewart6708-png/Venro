@@ -1,5 +1,5 @@
 "use client";
-import Image from "next/image";
+import ProductImage from "@/components/product-image";
 import Link from "next/link";
 import {useCallback,useEffect,useRef,useState} from "react";
 
