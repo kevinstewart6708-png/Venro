@@ -4,5 +4,6 @@ export default async function SignInRoute({searchParams}:{searchParams:Promise<{
   const {next}=await searchParams;
   const query=new URLSearchParams();
   if(next)query.set("next",next);
-  redirect(query.size?"/account?"+query.toString():"/account");
+  const encoded=query.toString();
+  redirect(encoded?"/account?"+encoded:"/account");
 }
