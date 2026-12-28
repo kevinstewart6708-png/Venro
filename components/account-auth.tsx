@@ -8,10 +8,10 @@ import {authClient} from "@/lib/auth/client";
 
 type AuthMode = "sign-in" | "sign-up";
 
-export default function AccountAuth(){
+export default function AccountAuth({initialMode}:{initialMode?:AuthMode}={}){
   const searchParams=useSearchParams();
   const router=useRouter();
-  const [mode,setMode]=useState<AuthMode>(()=>searchParams.get("register")==="1"?"sign-up":"sign-in");
+  const [mode,setMode]=useState<AuthMode>(()=>initialMode??(searchParams.get("register")==="1"?"sign-up":"sign-in"));
   const [name,setName]=useState("");
   const [email,setEmail]=useState("");
   const [password,setPassword]=useState("");
