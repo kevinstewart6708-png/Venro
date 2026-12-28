@@ -313,3 +313,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .horizontal-runway-hint{position:absolute;z-index:3;bottom:20px;left:24px;right:24px;display:flex;justify-content:space-between;gap:12px;color:#818a7f;font-size:8px;letter-spacing:.18em;pointer-events:none}
 @media(max-width:760px){.horizontal-runway{padding:72px 0 56px}.horizontal-runway-head{align-items:start;flex-direction:column}.horizontal-runway-controls{align-self:flex-end}.horizontal-runway-stage{min-height:570px}.horizontal-runway-canvas{inset:0 0 160px}.horizontal-runway-track{bottom:64px;gap:12px;padding:0 18px 14px}.horizontal-runway-track article{flex-basis:82vw;min-height:220px;padding:18px}.horizontal-runway-hint{left:18px;right:18px;font-size:7px}.horizontal-runway-hint span:last-child{display:none}}
 @media(prefers-reduced-motion:reduce){.horizontal-runway-track article,.horizontal-runway-controls button{transition:none}}
+
+.horizontal-runway-card-image{position:absolute;right:24px;top:58px;width:34%;height:112px;opacity:.82;overflow:hidden;border:1px solid #66705f}
+.horizontal-runway-track article:has(.horizontal-runway-card-image) .horizontal-runway-card-copy{max-width:60%}
+@media(max-width:760px){.horizontal-runway-card-image{right:16px;top:54px;width:34%;height:100px}.horizontal-runway-track article:has(.horizontal-runway-card-image) .horizontal-runway-card-copy{max-width:62%}}
