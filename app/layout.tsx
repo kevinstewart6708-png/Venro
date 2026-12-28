@@ -16,5 +16,5 @@ export const metadata:Metadata={
 };
 export const viewport:Viewport={themeColor:"#080909",width:"device-width",initialScale:1};
 export default function RootLayout({children}:Readonly<{children:React.ReactNode}>){
- return <html lang="en-NG"><body><PwaRegister/><div className="page-transition">{children}</div></body></html>;
+ return <html lang="en-NG" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{__html:`try{const t=localStorage.getItem("venro-theme");document.documentElement.dataset.theme=t==="light"?"light":"dark";document.documentElement.style.colorScheme=t==="light"?"light":"dark"}catch{document.documentElement.dataset.theme="dark";document.documentElement.style.colorScheme="dark"}`}}/></head><body><PwaRegister/><div className="page-transition">{children}</div></body></html>;
 }
