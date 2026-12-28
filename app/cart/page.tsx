@@ -1,5 +1,5 @@
-import SiteHeader from "@/components/site-header";
 "use client";
+import SiteHeader from "@/components/site-header";
 import Link from "next/link";
 import Image from "next/image";
 import {useEffect,useState} from "react";
