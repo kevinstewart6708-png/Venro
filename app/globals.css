@@ -162,3 +162,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .variant-chip.selected{border-color:var(--volt);box-shadow:inset 0 0 0 1px var(--volt)}
 .variant-chip.sold-out{opacity:.4;text-decoration:line-through;cursor:not-allowed}
 .variant-chip em{font-size:7px;letter-spacing:.08em;font-style:normal;color:#929590}
+
+.product-information{padding:40px 0 66px;border-top:1px solid var(--line)}
+.product-information-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}
+.product-information-grid article{padding:18px;border:1px solid var(--line);background:#101410}
+.product-information-grid article span{color:var(--volt);font-size:8px;letter-spacing:.16em}
+.product-information-grid article p{font-size:11px;line-height:1.8;color:#c0c6bb;margin:12px 0 0;white-space:pre-wrap}
