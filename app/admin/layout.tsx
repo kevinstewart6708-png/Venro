@@ -170,9 +170,10 @@ export default async function AdminLayout({children}:{children:React.ReactNode})
       <div className="venro-admin-topmeta"><span>PRIVATE CONTROL ROOM</span><AdminLogout/></div>
       <div className="venro-admin-mobile"><AdminMobileNav/></div>
     </header>
-    <nav className="venro-admin-nav" aria-label="Admin sections">
-      {links.map(([label,href])=><Link href={href} key={href}>{label}</Link>)}\n      <div className="venro-admin-nav-theme"><ThemeToggle/></div>
-    </nav>
+    <aside className="venro-admin-nav" aria-label="Admin sections">
+      {linkGroups.map(group=><section className="venro-admin-nav-group" key={group.label}><p>{group.label}</p>{group.items.map(([label,href])=><Link href={href} key={href}>{label}</Link>)}</section>)}
+      <div className="venro-admin-nav-theme"><ThemeToggle/></div>
+    </aside>
     <div className="venro-admin-content">{children}</div>
   </div>;
 }
