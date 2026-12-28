@@ -18,7 +18,7 @@ export async function POST(request:NextRequest){
  cloudinary.config({cloud_name:cloudName,api_key:apiKey,api_secret:apiSecret,secure:true});
  try{
   const uploaded=await cloudinary.uploader.upload("data:"+file.type+";base64,"+bytes.toString("base64"),{resource_type:"image",folder:"venro/payment-proofs",public_id:orderNumber.toLowerCase(),overwrite:true,transformation:[{width:1800,height:1800,crop:"limit",quality:"auto",fetch_format:"auto"}]});
-  await query("UPDATE order_payments SET proof_url=$1 WHERE id=$2 AND status='pending'",[uploaded.secure_url,matches[0].payment_id]);
+  await query("UPDATE order_payments SET proof_url=$1,proof_public_id=$2,proof_uploaded_at=now(),proof_delete_after=NULL,proof_deleted_at=NULL WHERE id=$3 AND status='pending'",[uploaded.secure_url,uploaded.public_id,matches[0].payment_id]);
   return NextResponse.json({ok:true,message:"Payment proof received. Your order remains pending while VÉNRO verifies the transfer."});
  }catch(e){return NextResponse.json({error:e instanceof Error?e.message:"Unable to save payment proof."},{status:503});}
 }
