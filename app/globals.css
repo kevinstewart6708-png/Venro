@@ -2475,3 +2475,22 @@ html.venro-standalone{scroll-padding-top:76px;scroll-padding-bottom:calc(82px + 
   .purchase-sticky button{min-height:46px;padding:0 19px}
   .cta{min-height:48px;padding:14px 22px}
 }
+
+/* Product sharing controls */
+.product-detail-actions,.catalogue-card-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.product-detail-actions{margin:18px 0 6px}
+.product-detail-actions .save-piece-button{margin:0}
+.product-share-wrap{display:inline-flex;align-items:center}
+.product-share-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:0 16px;border:1px solid var(--glass-border);border-radius:999px;background:var(--surface-soft);color:var(--paper);font:600 11px/1 var(--font-sans);cursor:pointer;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.product-share-button:hover{border-color:var(--paper);background:var(--surface-raised);transform:translateY(-1px)}
+.product-share-button svg{flex:0 0 auto}
+.catalogue-card-actions{margin-top:8px;gap:7px}
+.catalogue-card-actions .catalogue-save{margin:0}
+.catalogue-card-actions .product-share-button{min-height:34px;padding:0 12px;font-size:9px}
+.catalogue-card-actions .product-share-button svg{width:14px;height:14px}
+@media(max-width:760px){
+ .product-detail-actions{gap:8px;margin:14px 0 4px}
+ .product-share-button{min-height:40px;padding:0 14px}
+ .catalogue-card-actions{gap:6px}
+ .catalogue-card-actions .product-share-button{min-height:32px;padding:0 10px}
+}
