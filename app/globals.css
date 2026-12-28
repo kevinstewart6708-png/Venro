@@ -1285,3 +1285,65 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .product-slideshow-footer{flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){.product-slide-visual img{transition:none}}
+
+
+/* VÉNRO liquid glass: use it on functional surfaces, not the product-content layer. */
+:root{--glass-glint:rgba(255,255,255,.20);--glass-fill:rgba(22,27,25,.64);--glass-fill-strong:rgba(22,27,25,.78)}
+:root[data-theme="light"]{--glass-glint:rgba(255,255,255,.82);--glass-fill:rgba(249,251,248,.62);--glass-fill-strong:rgba(249,251,248,.82)}
+.mobile-nav-public{
+  position:sticky!important;top:max(10px,env(safe-area-inset-top));z-index:1000!important;isolation:isolate;
+  border:1px solid transparent!important;border-radius:20px!important;background:transparent!important;
+  box-shadow:0 12px 32px rgba(0,0,0,.16);margin-top:10px!important;margin-bottom:10px!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important
+}
+.mobile-nav-public::before{
+  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;border:1px solid var(--glass-border);border-radius:inherit;
+  background:linear-gradient(180deg,var(--glass-glint) 0%,rgba(255,255,255,.045) 16%,transparent 48%),linear-gradient(115deg,var(--glass-fill-strong),var(--glass-fill) 52%,var(--glass-fill-strong));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.035),0 10px 28px rgba(0,0,0,.12);
+  -webkit-backdrop-filter:blur(28px) saturate(185%);backdrop-filter:blur(28px) saturate(185%)
+}
+.mobile-nav-public>*{position:relative;z-index:1}
+.mobile-menu-trigger,.theme-toggle{
+  border:1px solid var(--glass-border)!important;
+  background:linear-gradient(155deg,rgba(255,255,255,.15),rgba(255,255,255,.035) 54%,rgba(0,0,0,.08))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 4px 12px rgba(0,0,0,.08);
+  -webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border-radius:14px
+}
+.mobile-menu-trigger span{background:var(--paper)!important}
+.mobile-menu-layer{z-index:100000!important}
+.mobile-menu-backdrop{background:rgba(7,9,8,.32)!important;-webkit-backdrop-filter:blur(14px) saturate(125%)!important;backdrop-filter:blur(14px) saturate(125%)!important}
+.mobile-menu-panel{
+  width:min(88vw,520px)!important;min-width:0;color:var(--paper)!important;
+  background:linear-gradient(150deg,rgba(255,255,255,.20),rgba(255,255,255,.055) 32%,transparent 68%),linear-gradient(150deg,rgba(27,33,30,.78),rgba(14,18,16,.88))!important;
+  border-left:1px solid var(--glass-border);box-shadow:-22px 0 60px rgba(0,0,0,.2),inset 1px 0 0 rgba(255,255,255,.16);
+  -webkit-backdrop-filter:blur(34px) saturate(190%)!important;backdrop-filter:blur(34px) saturate(190%)!important
+}
+.mobile-menu-panel a,.mobile-menu-panel button{color:inherit}
+:root[data-theme="light"] .mobile-menu-panel{color:#171a18!important;background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(255,255,255,.56) 38%,rgba(232,237,232,.72))!important;box-shadow:-18px 0 55px rgba(32,43,35,.12),inset 1px 0 0 rgba(255,255,255,.88)}
+:root[data-theme="light"] .mobile-menu-backdrop{background:rgba(27,35,29,.16)!important}
+:root[data-theme="light"] .mobile-menu-links a{color:#171a18!important;border-color:rgba(30,40,32,.14)}
+:root[data-theme="light"] .mobile-menu-top{border-color:rgba(30,40,32,.14)}
+:root[data-theme="light"] .mobile-menu-wordmark{color:#171a18!important}
+.purchase-sticky{
+  background:linear-gradient(145deg,rgba(255,255,255,.14),transparent 46%),rgba(13,17,15,.72)!important;
+  border-top:1px solid var(--glass-border)!important;box-shadow:0 -12px 35px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.16);
+  -webkit-backdrop-filter:blur(28px) saturate(185%)!important;backdrop-filter:blur(28px) saturate(185%)!important
+}
+:root[data-theme="light"] .purchase-sticky{background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(247,250,246,.72))!important;color:#171a18;border-color:rgba(28,39,30,.16)!important}
+.catalogue-save .save-piece-button{background:var(--glass-fill-strong);border:1px solid var(--glass-border);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 18px rgba(0,0,0,.12)}
+.restock-alert-form{display:grid;gap:10px;margin:18px 0 8px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.restock-alert-form>p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+.restock-alert-form label{font-size:12px;font-weight:600}
+.restock-alert-form input{width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--line);border-radius:0;background:transparent;color:var(--paper);font:inherit;font-size:16px}
+.restock-alert-form .cta{width:100%;justify-content:center;margin:0}
+.restock-alert-message{font-size:12px;line-height:1.55;color:var(--muted);margin:0}
+@media(prefers-reduced-transparency:reduce){
+  .mobile-nav-public::before,.mobile-menu-trigger,.theme-toggle,.mobile-menu-panel,.purchase-sticky,.catalogue-save .save-piece-button{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .mobile-nav-public::before{background:var(--surface);box-shadow:none}
+  .mobile-menu-panel{background:var(--surface-raised)!important}.purchase-sticky{background:var(--surface-raised)!important}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .mobile-nav-public::before,.mobile-menu-panel,.purchase-sticky{background:var(--surface-raised)!important}
+}
+@media(max-width:760px){.mobile-nav-public{padding-left:10px;padding-right:10px}.mobile-menu-panel{width:min(88vw,440px)!important}}
+@media(prefers-reduced-motion:reduce){.mobile-menu-trigger,.theme-toggle{transition:none}}

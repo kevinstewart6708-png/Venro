@@ -1,6 +1,7 @@
 import {NextRequest,NextResponse} from "next/server";
 import {isAdmin} from "@/lib/auth";
 import {withTransaction} from "@/lib/db";
+import {sendBackInStockAlerts} from "@/lib/restock-notifications";
 
 export const runtime="nodejs";
 
@@ -24,10 +25,11 @@ export async function PATCH(request:NextRequest,{params}:{params:Promise<{id:str
  if(requestedReview!==undefined&&!["unverified","researching","verified","rejected"].includes(requestedReview))return NextResponse.json({error:"Invalid price review status."},{status:400});
  if(source){try{const u=new URL(source);if(u.protocol!=="https:")throw new Error();}catch{return NextResponse.json({error:"The comparator URL must use HTTPS."},{status:400});}}
 
+ let restock:{variantId:string;productName:string;productSlug:string;variantLabel:string}|null=null;
  try{
   await withTransaction(async client=>{
    const current=await client.query(
-    "SELECT v.id,p.identity_verified,v.sku,v.size,v.color,v.price_minor,v.price_source_url,v.price_notes,v.price_review_status FROM product_variants v JOIN products p ON p.id=v.product_id WHERE v.id=$1 FOR UPDATE OF v,p",
+    "SELECT v.id,p.identity_verified,p.status AS product_status,p.name AS product_name,p.slug AS product_slug,v.sku,v.size,v.color,v.price_minor,v.price_source_url,v.price_notes,v.price_review_status,v.stock_quantity,v.is_active FROM product_variants v JOIN products p ON p.id=v.product_id WHERE v.id=$1 FOR UPDATE OF v,p",
     [id]
    );
    if(!current.rows.length)throw new Error("Variant not found.");
@@ -54,6 +56,10 @@ export async function PATCH(request:NextRequest,{params}:{params:Promise<{id:str
      [id,Number(row.price_minor),nextPrice,row.price_source_url??null,nextSource||null,row.price_review_status,nextReview,process.env.ADMIN_EMAIL??"store admin",reason]
     );
    }
+   const nextStock=stock===undefined?Number(row.stock_quantity):stock;
+   if(Number(row.stock_quantity)<=0&&nextStock>0&&row.product_status==="active"&&row.identity_verified&&nextReview==="verified"){
+    restock={variantId:id,productName:row.product_name,productSlug:row.product_slug,variantLabel:[nextSize,nextColor].filter(Boolean).join(" / ")||"Standard"};
+   }
    await client.query(
     `UPDATE product_variants SET
        sku=COALESCE($1,sku),size=COALESCE($2,size),color=COALESCE($3,color),
@@ -67,7 +73,9 @@ export async function PATCH(request:NextRequest,{params}:{params:Promise<{id:str
     [sku??null,size===undefined?null:size,color===undefined?null:color,price===undefined?null:Math.round(price*100),stock??null,source!==undefined,source??null,notes!==undefined,notes??null,nextReview,evidenceChanged,id]
    );
   });
-  return NextResponse.json({ok:true});
+  let restockResult:{configured:boolean;sent:number;failed:number}|null=null;
+  if(restock){try{restockResult=await sendBackInStockAlerts(restock);}catch(error){console.error("VÉNRO restock email dispatch failed",error);}}
+  return NextResponse.json({ok:true,restockEmailsSent:restockResult?.sent??0,restockEmailConfigured:restockResult?.configured??Boolean(process.env.RESEND_API_KEY&&process.env.RESTOCK_FROM_EMAIL)});
  }catch(error){
   return NextResponse.json({error:error instanceof Error?error.message:"Unable to update variant."},{status:400});
  }
