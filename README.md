@@ -69,6 +69,7 @@ SQL files are in `migrations/`:
 - `003_checkout_discounts.sql` — order coupon-code tracking.
 - `004_product_media.sql` — product image ordering index.
 - `005_paystack_refunds.sql` — auditable partial/full refund ledger.
+- `006_customer_email_identity.sql` — unique case-insensitive customer email identity.
 
 The development branch has the relevant migrations applied. Re-check each migration against the target branch before applying; do not run them against production without an explicit production cutover plan.
 
