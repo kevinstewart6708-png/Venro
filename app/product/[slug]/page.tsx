@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type {Metadata} from "next";
 import MobileNavigation from "@/components/mobile-navigation";
 import CartIndicator from "@/components/cart-indicator";
 import {notFound} from "next/navigation";
@@ -14,6 +15,13 @@ type Media={id:string;secure_url:string;alt_text:string|null;is_primary:boolean}
 type Review={id:string;rating:number;title:string|null;body:string;created_at:string};
 type Related={id:string;name:string;slug:string;category:string|null;image_url:string;price_minor:string;currency:string};
 export const dynamic="force-dynamic";
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{
+ const {slug}=await params;
+ const rows=await query<{name:string;description:string|null;image_url:string|null}>(`SELECT p.name,p.description,(SELECT secure_url FROM product_images WHERE product_id=p.id ORDER BY is_primary DESC,sort_order LIMIT 1) image_url FROM products p JOIN product_variants v ON v.product_id=p.id AND v.is_active AND v.price_review_status='verified' WHERE p.slug=$1 AND p.status='active' AND p.identity_verified=true LIMIT 1`,[slug]);
+ const product=rows[0];if(!product)return {title:"Piece not found"};
+ const description=(product.description??"Discover this VÉNRO piece. Designed for movement and defined by culture.").slice(0,160);
+ return {title:product.name,description,openGraph:{title:product.name,description,images:product.image_url?[{url:product.image_url}]:[]},twitter:{card:"summary_large_image",title:product.name,description,images:product.image_url?[product.image_url]:[]}};
+}
 export default async function ProductPage({params}:{params:Promise<{slug:string}>}){
  const {slug}=await params;if(!databaseConfigured())notFound();
  let product:Product[]=[];
