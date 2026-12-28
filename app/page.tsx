@@ -49,6 +49,16 @@ export default async function Home(){
   const selected=featured.slice(1,8);
   return <main>
     <SiteHeader/>
+    <section className="shell brand-world">
+      <div className="brand-world-copy">
+        <div className="eyebrow">The VÉNRO object study</div>
+        <h2>One wardrobe.<br/>Many disciplines.</h2>
+        <p>Streetwear, football and performance, brought together in one considered collection.</p>
+        <Link className="section-link" href="/shop">Explore the collection</Link>
+      </div>
+      <BrandWorldScene/>
+      <div className="brand-world-caption" aria-hidden="true">VÉNRO / FORM IN MOTION</div>
+    </section>
     <section className="shell hero hero-editorial">
       <div className="hero-copy">
         <div className="eyebrow">VÉNRO / NEW COLLECTION</div>
