@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import RunwayScene from "@/components/runway-scene";
+import RecentlyViewed from "@/components/recently-viewed";
 import {query} from "@/lib/db";
 type Featured={id:string;name:string;slug:string;category:string|null;image_url:string;price_minor:string;currency:string};
 const categories=[["01","STREET / EVERYDAY","Streetwear"],["02","THE BEAUTIFUL GAME","Football culture"],["03","MOVE WITH INTENT","Performance"]];
