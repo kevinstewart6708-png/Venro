@@ -960,3 +960,11 @@ button,.cta,.producttile,.category,.recently-viewed-card{transition:transform .1
 .manual-payment-warning{padding:14px;border-left:2px solid var(--volt);background:color-mix(in srgb,var(--paper) 5%,transparent);margin:22px 0!important}
 .manual-payment-result .cta{margin-top:12px}
 @media(max-width:600px){.manual-payment-details>div{grid-template-columns:1fr auto}.manual-payment-details>div>span{grid-column:1/-1}.manual-payment-details>div strong{text-align:left}.manual-payment-total{align-items:flex-start;flex-direction:column}}
+
+.admin-manual-review{border:1px solid var(--line);padding:18px;margin:20px 0;background:#111512}
+.admin-manual-review p{font-size:12px;line-height:1.7;color:#c3c8bf}
+.admin-manual-review>div{display:flex;gap:10px;flex-wrap:wrap}
+.admin-manual-review button{border:1px solid #667064;background:transparent;color:#f0f0eb;padding:12px 14px;font-size:8px;letter-spacing:.12em;cursor:pointer}
+.admin-manual-review button:first-child{background:#dfe4dc;color:#111512;border-color:#dfe4dc}
+.admin-manual-review button:disabled{opacity:.5;cursor:wait}
+.admin-manual-review small{display:block;color:#b9c1c7;font-size:10px;margin-top:12px}
