@@ -801,3 +801,16 @@ button,.cta,.producttile,.category,.recently-viewed-card{transition:transform .1
 @media(prefers-reduced-motion:reduce){.scroll-runway-progress i{transition:none}}
 /* Keep already-optimized Cloudinary URLs intact; do not append transforms after f_auto/q_auto. */
 .product-slide-image,.hero-product-link img,.featured-image img{max-width:100%}
+
+
+/* Compact install invitation; shown only when the browser supports installation. */
+.venro-install{position:fixed;z-index:12000;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:18px;max-width:520px;margin-left:auto;padding:16px 18px;background:#111416;border:1px solid #68717855;box-shadow:0 16px 48px #0009;color:#f4f5f5}
+.venro-install-copy{display:grid;gap:5px;min-width:0}
+.venro-install-kicker{font:700 9px/1.2 Arial,Helvetica,sans-serif;letter-spacing:.14em;color:#aeb7bd}
+.venro-install-copy strong{font:600 14px/1.3 Arial,Helvetica,sans-serif}
+.venro-install-copy>span:last-child{font:400 11px/1.45 Arial,Helvetica,sans-serif;color:#b8c0c5}
+.venro-install-actions{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.venro-install-actions button{border:0;cursor:pointer;font:700 10px/1 Arial,Helvetica,sans-serif;letter-spacing:.08em}
+.venro-install-actions button:not(.venro-install-close){padding:12px 15px;background:#f1f3f4;color:#101214}
+.venro-install-actions .venro-install-close{padding:6px;background:transparent;color:#b8c0c5;font-size:22px;font-weight:400}
+@media(max-width:520px){.venro-install{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));padding:14px}.venro-install-copy strong{font-size:13px}.venro-install-copy>span:last-child{max-width:225px}.venro-install-actions{gap:7px}.venro-install-actions button:not(.venro-install-close){padding:11px 12px}}
