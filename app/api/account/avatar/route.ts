@@ -1,4 +1,5 @@
 import {NextRequest,NextResponse} from "next/server";
+import {createHash} from "node:crypto";
 import {v2 as cloudinary} from "cloudinary";
 import {auth} from "@/lib/auth/server";
 import {query} from "@/lib/db";
@@ -16,7 +17,7 @@ export async function POST(request:NextRequest){
  if(!cloudName||!apiKey||!apiSecret)return NextResponse.json({error:"Profile image storage is not configured yet."},{status:503});
  cloudinary.config({cloud_name:cloudName,api_key:apiKey,api_secret:apiSecret,secure:true});
  try{
-  const publicId="member-"+Buffer.from(user.email.toLowerCase()).toString("base64url").slice(0,48);
+  const publicId="member-"+createHash("sha256").update(user.email.toLowerCase()).digest("hex").slice(0,32);
   const uploaded=await cloudinary.uploader.upload("data:"+file.type+";base64,"+buffer.toString("base64"),{resource_type:"image",folder:"venro/profiles",public_id:publicId,overwrite:true,transformation:[{width:640,height:640,crop:"fill",gravity:"face",quality:"auto",fetch_format:"auto"}]});
   await query(`INSERT INTO customer_profiles(email,auth_user_id,first_name,last_name,avatar_url) VALUES($1,$2,$3,'',$4) ON CONFLICT (lower(email)) DO UPDATE SET auth_user_id=COALESCE(EXCLUDED.auth_user_id,customer_profiles.auth_user_id),avatar_url=EXCLUDED.avatar_url,updated_at=now()`,[user.email,user.id??null,(user.name??"VÉNRO member").trim().split(/\s+/)[0],uploaded.secure_url]);
   return NextResponse.json({ok:true,avatarUrl:uploaded.secure_url});
