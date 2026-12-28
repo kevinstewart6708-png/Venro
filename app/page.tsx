@@ -2,20 +2,22 @@ import SiteHeader from "@/components/site-header";
 import Link from "next/link";
 import Image from "next/image";
 import ProductImage from "@/components/product-image";
-import BrandWorldScene from "@/components/brand-world-scene";
 import HorizontalProductRunway from "@/components/horizontal-product-runway";
+import RunwayLookbook from "@/components/runway-lookbook";
 import RecentlyViewed from "@/components/recently-viewed";
 import {query} from "@/lib/db";
 
 type Featured={id:string;name:string;slug:string;category:string|null;image_url:string|null;price_minor:string|null;currency:string;price_verified:boolean};
 type Campaign={id:string;title:string;slug:string;eyebrow:string|null;body:string|null};
 type CategoryVisual={id:string;name:string;slug:string;product_count:number;image_url:string};
+type RunwayPiece={id:string;name:string;slug:string;category:string|null;image_url:string;variants:{id:string;size:string|null;color:string|null;stock_quantity:number;price_minor:string;currency:string}[]};
 export const dynamic="force-dynamic";
 
 export default async function Home(){
   let featured:Featured[]=[];
   let campaigns:Campaign[]=[];
   let categories:CategoryVisual[]=[];
+  let runwayProducts:RunwayPiece[]=[];
   try{
     featured=await query<Featured>(`SELECT p.id,p.name,p.slug,c.name category,im.secure_url image_url,v.price_minor::text,v.currency::text,COALESCE(v.price_review_status='verified',false) AS price_verified
       FROM products p
@@ -45,20 +47,20 @@ export default async function Home(){
       ORDER BY product_count DESC,c.sort_order ASC
       LIMIT 4`);
   }catch(error){console.error("VÉNRO homepage category query failed",error);}
+  try{
+    runwayProducts=await query<RunwayPiece>(`SELECT p.id,p.name,p.slug,c.name AS category,im.secure_url AS image_url,
+      json_agg(json_build_object('id',pv.id::text,'size',pv.size,'color',pv.color,'stock_quantity',pv.stock_quantity,'price_minor',pv.price_minor::text,'currency',pv.currency::text) ORDER BY pv.size NULLS LAST,pv.color NULLS LAST) AS variants
+      FROM products p LEFT JOIN store_categories c ON c.id=p.category_id
+      JOIN LATERAL(SELECT secure_url FROM product_images WHERE product_id=p.id ORDER BY is_primary DESC,sort_order LIMIT 1) im ON true
+      JOIN product_variants pv ON pv.product_id=p.id AND pv.is_active=true AND pv.stock_quantity>0 AND pv.price_review_status='verified'
+      WHERE p.status='active' AND p.identity_verified=true AND p.name NOT ILIKE 'SOURCE PHOTO%' AND im.secure_url IS NOT NULL AND btrim(im.secure_url)<>''
+      GROUP BY p.id,p.name,p.slug,c.name,im.secure_url ORDER BY p.featured DESC,p.created_at DESC LIMIT 18`);
+  }catch(error){console.error("VÉNRO runway catalogue query failed",error);}
   const hero=featured[0];
   const selected=featured.slice(1,8);
   return <main>
     <SiteHeader/>
-    <section className="shell brand-world">
-      <div className="brand-world-copy">
-        <div className="eyebrow">The VÉNRO object study</div>
-        <h2>One wardrobe.<br/>Many disciplines.</h2>
-        <p>Streetwear, football and performance, brought together in one considered collection.</p>
-        <Link className="section-link" href="/shop">Explore the collection</Link>
-      </div>
-      <BrandWorldScene/>
-      <div className="brand-world-caption" aria-hidden="true">VÉNRO / FORM IN MOTION</div>
-    </section>
+    <RunwayLookbook products={runwayProducts}/>
     <section className="shell hero hero-editorial">
       <div className="hero-copy">
         <div className="eyebrow">VÉNRO / NEW COLLECTION</div>
