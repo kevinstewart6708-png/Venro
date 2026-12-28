@@ -631,3 +631,5 @@ body{font-family:var(--font-sans);font-size:14px;line-height:1.55;letter-spacing
  .hero-editorial .hero-copy h1{font-size:54px}
  .catalogue-pagination>button{letter-spacing:.04em}
 }
+
+@media(max-width:760px){.mobile-nav-public>.brand-lockup{display:inline-flex!important;visibility:visible!important;opacity:1!important}}
