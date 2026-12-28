@@ -39,7 +39,8 @@ export default function AccountAuth(){
       if(result.error) throw new Error(result.error.message||"We couldn't complete that request. Please check your details and try again.");
       setSuccess(true);
       setMessage(mode==="sign-up"?"Your VÉNRO account is ready. Welcome in.":"Welcome back. Your account is ready.");
-      router.push("/account");
+      const destination=searchParams.get("next");
+      router.push(destination?.startsWith("/")&&!destination.startsWith("//")?destination:"/account");
       router.refresh();
     }catch(error){
       setMessage(error instanceof Error?error.message:"Something went wrong. Please try again.");
