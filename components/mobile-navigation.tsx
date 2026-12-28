@@ -35,7 +35,7 @@ export default function MobileNavigation({signedIn=false}:{signedIn?:boolean}){
      <Link href="/#collections" onClick={()=>setOpen(false)}><strong>Collections</strong><em>↗</em></Link>
      <Link href="/shop?category=football" onClick={()=>setOpen(false)}><strong>Football</strong><em>↗</em></Link>
      <Link href="/saved" onClick={()=>setOpen(false)}><strong>Saved pieces</strong><em>↗</em></Link>
-     {signedIn?<><Link href="/account" onClick={()=>setOpen(false)}><strong>Your account</strong><em>↗</em></Link><div className="mobile-menu-auth-action"><AccountSignOut className="mobile-menu-signout"/></div></>:<><Link href="/auth/sign-in" onClick={()=>setOpen(false)}><span>06</span><strong>Sign in</strong><em>↗</em></Link><Link href="/auth/sign-up" onClick={()=>setOpen(false)}><span>07</span><strong>Create account</strong><em>↗</em></Link></>}
+     {signedIn?<><Link href="/account" onClick={()=>setOpen(false)}><strong>Your account</strong><em>↗</em></Link><div className="mobile-menu-auth-action"><AccountSignOut className="mobile-menu-signout"/></div></>:<><Link href="/auth/sign-in" onClick={()=>setOpen(false)}><strong>Sign in</strong><em>↗</em></Link><Link href="/auth/sign-up" onClick={()=>setOpen(false)}><strong>Create account</strong><em>↗</em></Link></>}
      <Link href="/cart" onClick={()=>setOpen(false)}><strong>Your bag</strong><b className="mobile-bag-count">{cartCount.toString()}</b><em>↗</em></Link>
     </div>
     <ThemeToggle/><div className="mobile-menu-foot"><Link href="/contact" onClick={()=>setOpen(false)}>NEED HELP? CONTACT US ↗</Link><span>BEYOND THE ORDINARY</span></div>
