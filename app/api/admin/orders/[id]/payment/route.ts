@@ -1,6 +1,7 @@
 import {NextRequest,NextResponse} from "next/server";
 import {isAdmin} from "@/lib/auth";
-import {withTransaction} from "@/lib/db";
+import {withTransaction,query} from "@/lib/db";
+import {sendCustomerPush} from "@/lib/push";
 import {settleManualTransfer} from "@/lib/payments";
 export const runtime="nodejs";
 export async function PATCH(request:NextRequest,{params}:{params:Promise<{id:string}>}){
@@ -10,6 +11,8 @@ export async function PATCH(request:NextRequest,{params}:{params:Promise<{id:str
  try{
   if(body.status==="successful"){
    const result=await settleManualTransfer(id);
+   const customer=await query<{email:string;order_number:string}>("SELECT email,order_number FROM store_orders WHERE id=$1",[id]);
+   if(customer[0]&&!result.alreadyProcessed)void sendCustomerPush(customer[0].email,{title:"Payment confirmed",body:"Your payment for order "+customer[0].order_number+" has been verified.",url:"/account/orders/"+id,tag:"venro-payment-"+id});
    return NextResponse.json({ok:true,status:"successful",...result});
   }
   await withTransaction(async client=>{
