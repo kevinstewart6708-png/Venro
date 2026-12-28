@@ -32,3 +32,19 @@ These rules apply to all future storefront, account, checkout and admin work in 
 - Apple Liquid Glass guidance: https://developer.apple.com/design/human-interface-guidelines/materials
 
 Read the applicable skill before major redesigns and use the Vercel command rules for accessibility, responsive design, performance and interaction review.
+
+## 3D experience
+- Read `.agents/skills/3d-fashion-experience/SKILL.md` before adding 3D scenes.
+- Keep the React 19 / Fiber 9 / Drei 10 versions aligned; these packages are already installed.
+- Use a single purposeful WebGL scene for brand storytelling, dynamically loaded and stopped outside the viewport.
+- Use the DOM for navigation, product details, prices, product selection and checkout. WebGL is decorative/progressive enhancement, never a required control layer.
+- Do not create fake 3D versions of products. Use approved SKU models only; the current VÉNRO brand monogram is an abstract brand object.
+- No acid-green runway grids, floating primitive product stand-ins, constant spinning, or global smooth-scroll override.
+- Respect reduced motion and retain a static fallback when WebGL is unavailable.
+
+## 3D and motion references
+- React Three Fiber (MIT): https://github.com/pmndrs/react-three-fiber
+- Drei helpers (MIT): https://github.com/pmndrs/drei
+- 14islands WebGL/DOM scroll rig (MIT, reference only): https://github.com/14islands/r3f-scroll-rig
+- Motion animation library (MIT, reference only): https://github.com/motiondivision/motion
+- Lenis scrolling library (MIT, reference only): https://github.com/darkroomengineering/lenis
