@@ -2,7 +2,9 @@
 import Link from "next/link";
 import {useEffect,useState} from "react";
 export default function MobileNavigation(){
- const [open,setOpen]=useState(false);\n const [cartCount,setCartCount]=useState(0);\n useEffect(()=>{let active=true;const load=async()=>{try{const response=await fetch("/api/cart",{cache:"no-store"});const data=await response.json();if(active&&response.ok)setCartCount(Array.isArray(data.items)?data.items.reduce((sum:number,item:{quantity?:number})=>sum+Number(item.quantity??0),0):0);}catch{if(active)setCartCount(0);}};void load();window.addEventListener("venro:cart-updated",load);window.addEventListener("storage",load);return()=>{active=false;window.removeEventListener("venro:cart-updated",load);window.removeEventListener("storage",load);};},[]);
+ const [open,setOpen]=useState(false);
+ const [cartCount,setCartCount]=useState(0);
+ useEffect(()=>{let active=true;const load=async()=>{try{const response=await fetch("/api/cart",{cache:"no-store"});const data=await response.json();if(active&&response.ok)setCartCount(Array.isArray(data.items)?data.items.reduce((sum:number,item:{quantity?:number})=>sum+Number(item.quantity??0),0):0);}catch{if(active)setCartCount(0);}};void load();window.addEventListener("venro:cart-updated",load);window.addEventListener("storage",load);return()=>{active=false;window.removeEventListener("venro:cart-updated",load);window.removeEventListener("storage",load);};},[]);
  useEffect(()=>{if(!open)return;const close=(event:KeyboardEvent)=>{if(event.key==="Escape")setOpen(false);};document.body.style.overflow="hidden";window.addEventListener("keydown",close);return()=>{document.body.style.overflow="";window.removeEventListener("keydown",close);};},[open]);
  return <div className="mobile-navigation">
   <button type="button" className={"mobile-menu-trigger"+(open?" is-open":"")} aria-label={open?"Close navigation":"Open navigation"} aria-expanded={open} aria-controls="venro-mobile-menu" onClick={()=>setOpen(value=>!value)}>
