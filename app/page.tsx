@@ -2,6 +2,7 @@ import SiteHeader from "@/components/site-header";
 import Link from "next/link";
 import Image from "next/image";
 import ProductImage from "@/components/product-image";
+import HorizontalProductRunway from "@/components/horizontal-product-runway";
 import RecentlyViewed from "@/components/recently-viewed";
 import {query} from "@/lib/db";
 
@@ -30,7 +31,7 @@ export default async function Home(){
     campaigns=await query<Campaign>(`SELECT id,title,slug,eyebrow,body FROM store_campaigns WHERE status='published' AND (starts_at IS NULL OR starts_at<=now()) AND (ends_at IS NULL OR ends_at>now()) ORDER BY created_at DESC LIMIT 3`);
   }catch(error){console.error("VÉNRO homepage campaign query failed",error);}
   const hero=featured[0];
-  const selected=featured.slice(1,5);
+  const selected=featured.slice(1,8);
   const money=(p:Featured)=>p.price_minor?new Intl.NumberFormat("en-NG",{style:"currency",currency:p.currency,maximumFractionDigits:0}).format(Number(p.price_minor)/100):"Price on request";
   return <main>
     <SiteHeader/>
@@ -48,17 +49,7 @@ export default async function Home(){
         </Link>:<div className="hero-product-empty"><Image src="/brand/venro-chrome.svg" alt="VÉNRO" width={250} height={55}/><span>Shop the collection</span></div>}
       </div>
     </section>
-    {selected.length>0&&<section className="shell section featured-section" id="new-arrivals">
-      <div className="sectionhead">
-        <div><div className="eyebrow">SHOP VÉNRO</div><h2>New arrivals</h2></div>
-        <Link href="/shop" className="section-link">View all products</Link>
-      </div>
-      <div className="featured-grid">{selected.map(p=><Link href={"/product/"+p.slug} className="featured-card" key={p.id}>
-        <div className="featured-image"><ProductImage src={p.image_url} alt={p.name} fill deliveryWidth={760} sizes="(max-width:760px) 90vw, 25vw" style={{objectFit:"contain"}}/></div>
-        <div className="featured-meta"><span>{p.category??"VÉNRO"}</span><span>{money(p)}</span></div>
-        <h3>{p.name}</h3>
-      </Link>)}</div>
-    </section>}
+    {selected.length>0&&<HorizontalProductRunway products={selected}/>}
     <section className="shell section category-section" id="collections">
       <div className="sectionhead">
         <div><div className="eyebrow">EXPLORE THE RANGE</div><h2>Shop by category</h2></div>
