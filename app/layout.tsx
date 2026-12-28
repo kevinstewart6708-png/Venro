@@ -1,4 +1,7 @@
 import type {Metadata,Viewport} from "next";
+import {Archivo} from "next/font/google";
+
+const archivo=Archivo({subsets:["latin"],variable:"--font-archivo",display:"swap"});
 import PwaRegister from "@/components/pwa-register";
 import "./globals.css";
 
@@ -16,5 +19,5 @@ export const metadata:Metadata={
 };
 export const viewport:Viewport={themeColor:"#080909",width:"device-width",initialScale:1};
 export default function RootLayout({children}:Readonly<{children:React.ReactNode}>){
- return <html lang="en-NG" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{__html:`try{const t=localStorage.getItem("venro-theme");document.documentElement.dataset.theme=t==="light"?"light":"dark";document.documentElement.style.colorScheme=t==="light"?"light":"dark"}catch{document.documentElement.dataset.theme="dark";document.documentElement.style.colorScheme="dark"}`}}/><script dangerouslySetInnerHTML={{__html:`try{const n=performance.getEntriesByType("navigation")[0];if(n&&n.type==="reload"){document.documentElement.classList.add("venro-refreshing");window.addEventListener("load",()=>window.setTimeout(()=>document.documentElement.classList.remove("venro-refreshing"),650),{once:true})}}catch{}`}}/></head><body><PwaRegister/><div className="page-transition">{children}</div></body></html>;
+ return <html lang="en-NG" suppressHydrationWarning className={archivo.variable}><head><script dangerouslySetInnerHTML={{__html:`try{const t=localStorage.getItem("venro-theme");document.documentElement.dataset.theme=t==="light"?"light":"dark";document.documentElement.style.colorScheme=t==="light"?"light":"dark"}catch{document.documentElement.dataset.theme="dark";document.documentElement.style.colorScheme="dark"}`}}/><script dangerouslySetInnerHTML={{__html:`try{const n=performance.getEntriesByType("navigation")[0];if(n&&n.type==="reload"){document.documentElement.classList.add("venro-refreshing");window.addEventListener("load",()=>window.setTimeout(()=>document.documentElement.classList.remove("venro-refreshing"),650),{once:true})}}catch{}`}}/></head><body><PwaRegister/><div className="page-transition">{children}</div></body></html>;
 }
