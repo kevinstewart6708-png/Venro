@@ -103,3 +103,18 @@
  .runway-bundle{padding:18px}
 }
 @media(prefers-reduced-motion:reduce){.runway-model,.runway-pin,.runway-controls>button,.runway-item,.runway-bundle>button{transition:none}}
+
+/* Keep the lookbook purchase controls in the same rounded language as the storefront. */
+.runway-info select{
+ border-radius:999px;
+ padding:8px 28px 8px 12px;
+}
+.runway-thumb{border-radius:12px}
+.runway-bundle>button{
+ border-radius:999px;
+ padding:0 22px;
+}
+@media(max-width:760px){
+ .runway-info select{min-height:36px}
+ .runway-bundle>button{min-height:50px;padding:0 20px}
+}
