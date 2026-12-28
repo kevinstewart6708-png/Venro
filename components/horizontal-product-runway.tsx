@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {useCallback,useEffect,useRef,useState} from "react";
 
-type Product={id:string;name:string;slug:string;category:string|null;image_url:string;price_minor:string;currency:string};
+type Product={id:string;name:string;slug:string;category:string|null;image_url:string;price_minor:string|null;currency:string;price_verified:boolean};
 type Slide={id:string;name:string;eyebrow:string;copy:string;image:string;href:string};
 const editorial=[
  {name:"Street / Everyday",eyebrow:"01 — THE DAILY UNIFORM",copy:"A sharper point of view on everyday movement."},
@@ -27,7 +27,7 @@ function ProductCutout({src,alt,priority}:{src:string;alt:string;priority:boolea
 }
 
 export default function HorizontalProductRunway({products=[]}:{products?:Product[]}){
- const slides:Slide[]=products.length?products.map((p,i)=>({id:p.id,name:p.name,eyebrow:String(i+1).padStart(2,"0")+" — "+(p.category??"VÉNRO COLLECTION").toUpperCase(),copy:new Intl.NumberFormat("en-NG",{style:"currency",currency:p.currency,maximumFractionDigits:0}).format(Number(p.price_minor)/100),image:p.image_url,href:"/product/"+p.slug})):editorial.map((p,i)=>({...p,id:String(i),image:"",href:"/shop"}));
+ const slides:Slide[]=products.length?products.map((p,i)=>({id:p.id,name:p.name,eyebrow:String(i+1).padStart(2,"0")+" — "+(p.category??"VÉNRO COLLECTION").toUpperCase(),copy:p.price_verified&&p.price_minor?new Intl.NumberFormat("en-NG",{style:"currency",currency:p.currency??"NGN",maximumFractionDigits:0}).format(Number(p.price_minor)/100):"PRICE PENDING REVIEW",image:p.image_url,href:"/product/"+p.slug})):editorial.map((p,i)=>({...p,id:String(i),image:"",href:"/shop"}));
  const section=useRef<HTMLElement>(null);const track=useRef<HTMLDivElement>(null);const [active,setActive]=useState(0);const [paused,setPaused]=useState(false);
  const go=useCallback((index:number)=>{const el=track.current;if(!el||!slides.length)return;const next=(index+slides.length)%slides.length;const card=el.children[next] as HTMLElement|undefined;if(card)el.scrollTo({left:card.offsetLeft-el.offsetLeft,behavior:"smooth"});setActive(next);},[slides.length]);
  const sync=useCallback(()=>{const el=track.current;if(!el)return;const cards=Array.from(el.children) as HTMLElement[];if(!cards.length)return;let nearest=0,dist=Infinity;cards.forEach((card,i)=>{const d=Math.abs(card.offsetLeft-el.offsetLeft-el.scrollLeft);if(d<dist){dist=d;nearest=i;}});setActive(nearest);},[]);
