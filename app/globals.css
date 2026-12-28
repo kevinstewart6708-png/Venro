@@ -527,3 +527,5 @@ button:disabled, .cta:disabled {
 .hero-editorial .hero-index{z-index:3}
 .wordmark{background:linear-gradient(110deg,#f8fbff 0%,#79848a 22%,#fff 42%,#7a858b 63%,#e8edf0 82%,#626d74 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 @media(max-width:760px){.brand-lockup{width:164px;height:38px}.hero-editorial{min-height:760px}.hero-editorial .hero-copy{padding-top:58px;max-width:94%}.hero-product-stage{inset:40% 0 0 0;opacity:.98}.hero-product-link{inset:5% 3%}.hero-product-caption{padding:14px}.hero-product-caption strong{font-size:15px}.hero-editorial .hero-index{bottom:12px}}
+
+.provisional-price-note{display:block;margin-top:7px;color:#aeb4aa;font-size:9px;letter-spacing:.13em;line-height:1.6}
