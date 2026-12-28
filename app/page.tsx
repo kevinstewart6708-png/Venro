@@ -74,10 +74,10 @@ export default async function Home(){
     <RunwayLookbook products={runwayProducts}/>
     <section className="shell hero hero-editorial">
       <div className="hero-copy">
-        <div className="eyebrow">VÉNRO / NEW COLLECTION</div>
+        <div className="eyebrow">VÉNRO — THE CURRENT COLLECTION</div>
         <h1>New season.<br/>New uniform.</h1>
-        <p>Streetwear, football culture and performance essentials.</p>
-        <Link className="cta" href="/shop">Shop the collection</Link>
+        <p>Sport-inspired pieces, everyday streetwear and the details that make a look your own.</p>
+        <div className="hero-actions"><Link className="cta" href="/shop">Explore the collection <span aria-hidden="true">↗</span></Link><Link className="hero-secondary-link" href="/shop?sort=newest">Discover new arrivals</Link></div>
       </div>
       <div className="hero-product-stage">
         {hero?<Link href={"/product/"+hero.slug} className="hero-product-link">
@@ -86,11 +86,15 @@ export default async function Home(){
         </Link>:<div className="hero-product-empty"><Image src="/brand/venro-chrome.svg" alt="VÉNRO" width={250} height={55}/><span>Shop the collection</span></div>}
       </div>
     </section>
-    {selected.length>0&&<HorizontalProductRunway products={selected}/>}
+    <section className="shell home-assurance" aria-label="Shopping information">
+      <Link href="/shipping-returns"><span>01</span><strong>Delivery & returns</strong><small>Know what to expect</small></Link>
+      <Link href="/contact"><span>02</span><strong>Personal client care</strong><small>We're here to help</small></Link>
+      <Link href="/shop"><span>03</span><strong>Direct checkout</strong><small>Choose from available payment options</small></Link>
+    </section>
     {categories.length>0&&<section className="shell section category-section" id="collections">
       <div className="sectionhead">
-        <div><div className="eyebrow">Shop the range</div><h2>Choose your category</h2></div>
-        <p>Start with the collection you came for.</p>
+        <div><div className="eyebrow">Explore VÉNRO</div><h2>Find your direction.</h2></div>
+        <p>Browse the pieces by the way you move.</p>
       </div>
       <div className="category-visual-grid">{categories.map(item=><Link className="category-visual" href={"/shop?category="+encodeURIComponent(item.name)} key={item.id}>
         <div className="category-visual-image"><ProductImage src={item.image_url} alt={item.name+" collection"} fill deliveryWidth={1000} sizes="(max-width:760px) 48vw, 24vw" style={{objectFit:"cover"}}/></div>
@@ -98,23 +102,22 @@ export default async function Home(){
         <div className="category-visual-copy"><small>{item.product_count} pieces</small><h3>{item.name}</h3><span>Explore collection</span></div>
       </Link>)}</div>
     </section>}
+    {selected.length>0&&<HorizontalProductRunway products={selected}/>}
     {campaigns.length>0&&<section className="shell editorial-campaigns">
-      <div className="editorial-campaign-head"><div className="eyebrow">VÉNRO journal</div><span>Stories & campaigns</span></div>
+      <div className="editorial-campaign-head"><div><div className="eyebrow">Inside VÉNRO</div><h2>Stories in motion.</h2></div><span>Campaigns & perspectives</span></div>
       <div className="editorial-campaign-grid">{campaigns.map(c=><article key={c.id}>
         <div className="eyebrow">{c.eyebrow??"VÉNRO journal"}</div><h2>{c.title}</h2>{c.body&&<p>{c.body}</p>}<Link href={"/campaigns/"+c.slug}>Read the story</Link>
       </article>)}</div>
     </section>}
-    <section className="shell section manifesto" id="about">
-      <div className="eyebrow">About VÉNRO</div>
-      <h2>Made for sport.<br/>Worn every day.</h2>
-      <p className="muted">VÉNRO brings together streetwear, football culture and performance clothing. Explore the collection and find your next everyday piece.</p>
-      <Link href="/about" className="section-link">More about VÉNRO</Link>
+    <section className="shell home-brand-story" id="about">
+      <div className="home-brand-story-heading"><div className="eyebrow">The VÉNRO point of view</div><h2>Sport is the starting point.<br/><em>Style makes it yours.</em></h2></div>
+      <div className="home-brand-story-copy"><p>Rooted in the energy of sport and shaped by everyday expression, VÉNRO brings together streetwear, football culture and performance essentials.</p><Link href="/about" className="section-link">Discover the VÉNRO story <span aria-hidden="true">↗</span></Link></div>
     </section>
     <RecentlyViewed/>
     <footer className="shell footer">
       <Image src="/brand/venro-chrome.svg" alt="VÉNRO" width={170} height={38}/>
       <span>BEYOND THE ORDINARY © 2026</span>
-      <span className="footer-links"><Link href="/about">About</Link><Link href="/contact">Contact</Link><Link href="/shipping-returns">Delivery & returns</Link></span>
+      <span className="footer-links"><Link href="/shop">Shop</Link><Link href="/about">About VÉNRO</Link><Link href="/contact">Client care</Link><Link href="/shipping-returns">Delivery & returns</Link></span>
     </footer>
   </main>;
 }
