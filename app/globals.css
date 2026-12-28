@@ -1218,3 +1218,28 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   .featured-image img,.productvisual img{transition:none}
   .producttile:hover .productvisual img,.featured-card:hover .featured-image img{transform:none}
 }
+
+
+/* Account surfaces use open sections and separators instead of nested boxes. */
+.member-dashboard .panel{border:0;background:transparent}
+.member-dashboard .member-profile,.member-dashboard .member-order-summary,.member-dashboard .member-orders{
+  border-top:1px solid var(--line);padding:28px 0;background:transparent;box-shadow:none
+}
+.member-dashboard .member-grid{gap:clamp(28px,5vw,64px);margin-top:28px}
+.member-dashboard .member-profile{border-bottom:1px solid var(--line)}
+.member-dashboard .member-order-summary{min-height:0;justify-content:flex-start}
+.member-dashboard .membership-card{
+  border:0!important;border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important;
+  border-radius:0!important;background:transparent!important;color:var(--paper)!important;
+  padding:30px 0!important;margin:30px 0!important;box-shadow:none!important
+}
+.member-dashboard .membership-card .muted{color:var(--muted)!important}
+.member-dashboard .membership-tier{border:0;background:transparent;color:var(--paper);padding:0}
+.member-dashboard .member-bottom-links{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.member-dashboard .member-bottom-links a{border-color:var(--line);padding:20px 12px}
+.member-dashboard .member-bottom-links a:last-child{border-right:0}
+.navlinks,.navright{text-transform:none}
+@media(max-width:760px){
+  .member-dashboard .member-grid{grid-template-columns:1fr}
+  .member-dashboard .member-profile,.member-dashboard .member-order-summary,.member-dashboard .member-orders{padding:22px 0}
+}
