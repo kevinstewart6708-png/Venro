@@ -2347,3 +2347,29 @@ html.venro-standalone{scroll-padding-top:76px;scroll-padding-bottom:calc(82px + 
  .account-auth-heading h2{font-size:40px}
 }
 @media(prefers-reduced-motion:reduce){.account-auth-spinner{animation:none}.account-auth-submit{transition:none}}
+
+/* VÉNRO receipt refinement */
+.venro-receipt-page{border:1px solid #dce1da;border-radius:2px}
+.venro-receipt-brand-caption{display:block;margin-top:10px;color:#778078;font-size:8px;letter-spacing:.2em;text-transform:uppercase}
+.venro-receipt-status{display:flex;align-items:center;gap:13px;margin:22px 0 4px;padding:15px 16px;background:#e9eee8;border:1px solid #d4ddd3}
+.venro-receipt-status>div{display:grid;gap:5px;flex:1;min-width:0}
+.venro-receipt-status>div strong{font-size:9px;letter-spacing:.12em}
+.venro-receipt-status>div small{color:#657067;font-size:9px;line-height:1.6}
+.venro-receipt-status-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#b17a42}
+.venro-receipt-status-dot.is-paid{background:#397b50;box-shadow:0 0 0 4px #397b5018}
+.venro-receipt-status-tag{font-size:7px;letter-spacing:.13em;color:#6d776f;white-space:nowrap}
+.venro-receipt-section{break-inside:avoid}
+.venro-receipt-meta{grid-template-columns:repeat(4,minmax(0,1fr))}
+.venro-receipt-meta strong{overflow-wrap:anywhere}
+.venro-receipt-payment{background:#f0f2ed}
+.venro-receipt-payment-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:10px;border-bottom:1px solid #d6dbd4}
+.venro-receipt-payment-heading>div{display:grid;gap:5px}
+.venro-receipt-payment-heading>div strong{font-family:Georgia,serif;font-size:19px;font-weight:400}
+.venro-receipt-payment-pill{padding:6px 8px;border:1px solid #c9d0c8;color:#6b746c;font-size:7px;letter-spacing:.12em}
+.venro-receipt-payment-pill.is-paid{border-color:#a9c5ae;color:#326644;background:#e5eee5}
+.venro-receipt-payment-note{margin:2px 0 0;color:#68736b;font-size:9px;line-height:1.7}
+.venro-receipt-refund{padding-top:8px;border-top:1px dashed #b9c0b9}
+.venro-receipt-foot-note{display:block;margin-top:12px;color:#7b847c;font-size:8px;line-height:1.6}
+.venro-receipt-foot a{text-decoration:underline;text-underline-offset:2px}
+@media(max-width:720px){.venro-receipt-meta{grid-template-columns:1fr 1fr}.venro-receipt-status{align-items:flex-start;flex-wrap:wrap}.venro-receipt-status-tag{margin-left:21px}}
+@media(max-width:480px){.venro-receipt-meta{grid-template-columns:1fr 1fr}.venro-receipt-line{grid-template-columns:minmax(0,1fr) 24px 64px 70px}.venro-receipt-line-head{font-size:7px}.venro-receipt-status>div{flex-basis:calc(100% - 40px)}}
