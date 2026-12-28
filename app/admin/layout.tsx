@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import {isAdmin} from "@/lib/auth";
 import {redirect} from "next/navigation";
 import AdminLogout from "@/components/admin-logout";
@@ -18,8 +19,9 @@ export default async function AdminLayout({children}:{children:React.ReactNode})
   return <div className="venro-admin">
     <style>{`
       .venro-admin{min-height:100vh;background:#090b09;color:#f0f0eb}
-      .venro-admin-top{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px clamp(16px,3vw,42px);border-bottom:1px solid rgba(220,226,222,.13);background:rgba(9,11,10,.76);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%)}
-      .venro-admin-brand{font-size:17px;font-weight:800;letter-spacing:.22em;color:#f0f0eb;text-decoration:none}
+      .venro-admin-top{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:18px;width:min(1440px,calc(100% - 64px));min-height:82px;margin:0 auto;padding:10px 0;border-bottom:1px solid rgba(220,226,232,.18);background:rgba(9,11,10,.82);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%)}
+      .venro-admin-brand{display:inline-flex;align-items:center;width:210px;height:46px;flex:0 0 auto;text-decoration:none}
+      .venro-admin-brand img{display:block;width:100%;height:auto;object-fit:contain}
       .venro-admin-topmeta{display:flex;align-items:center;gap:18px;color:#aeb4b0;font-size:9px;letter-spacing:.16em}
       .venro-admin-nav{position:sticky;top:54px;z-index:70;display:flex;gap:4px;overflow-x:auto;white-space:nowrap;padding:9px clamp(12px,3vw,42px);border-bottom:1px solid rgba(220,226,222,.12);background:rgba(15,18,17,.78);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);scrollbar-width:thin}
       .venro-admin-nav a{padding:10px 12px;color:#aeb3aa;text-decoration:none;font-size:10px;letter-spacing:.08em;border:1px solid transparent;transition:color .2s,border-color .2s}
@@ -44,7 +46,8 @@ export default async function AdminLayout({children}:{children:React.ReactNode})
       .venro-admin-content{min-width:0}
       .venro-admin-content main{min-height:calc(100vh - 108px)}
       @media(max-width:680px){
-        .venro-admin-top{padding:11px 14px;gap:10px}
+        .venro-admin-top{width:calc(100% - 32px);min-height:70px;padding:9px 0;gap:10px}
+        .venro-admin-brand{width:164px;height:38px}
         .venro-admin-topmeta{gap:10px;font-size:8px}
         .venro-admin-topmeta>span{display:none}
         .venro-admin-mobile{display:flex;align-items:center}
@@ -83,7 +86,7 @@ export default async function AdminLayout({children}:{children:React.ReactNode})
       }
       @media(max-width:390px){
         .venro-admin-content :is(.admin-metrics,.admin-grid,.admin-dashboard-grid,.admin-stats-grid){grid-template-columns:minmax(0,1fr)}
-        .venro-admin-top{padding-left:10px;padding-right:10px}
+        .venro-admin-top{width:calc(100% - 20px);padding-left:0;padding-right:0}
         .venro-admin-menu-trigger{min-width:78px;padding:0 10px}
       }
       @media(prefers-reduced-transparency:reduce){
@@ -94,7 +97,7 @@ export default async function AdminLayout({children}:{children:React.ReactNode})
       @media(prefers-reduced-motion:reduce){.venro-admin-menu-trigger,.venro-admin-burger i,.venro-admin-nav a{transition:none}}
     `}</style>
     <header className="venro-admin-top">
-      <Link href="/admin" className="venro-admin-brand">VÉNRO</Link>
+      <Link href="/admin" className="venro-admin-brand" aria-label="VÉNRO admin home"><Image src="/brand/venro-chrome.svg" alt="VÉNRO" width={210} height={46} priority/></Link>
       <div className="venro-admin-topmeta"><span>PRIVATE CONTROL ROOM</span><AdminLogout/></div>
       <div className="venro-admin-mobile"><AdminMobileNav/></div>
     </header>
