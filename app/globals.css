@@ -2632,3 +2632,32 @@ html.venro-standalone{scroll-padding-top:76px;scroll-padding-bottom:calc(82px + 
 }
 .member-feature-order-content>.member-action.cta:hover{transform:translateY(-1px)}
 @media(max-width:760px){.member-feature-order-content>.member-action.cta{min-height:48px;padding:0 22px}}
+
+
+/* Account appearance choices use the same rounded CTA language as the homepage. */
+.appearance-switch{gap:8px;padding:0;border:0;flex-wrap:wrap}
+.appearance-switch>span{padding:0 8px 0 0}
+.appearance-switch button{
+ min-height:42px;
+ padding:0 19px;
+ border:1px solid var(--glass-border);
+ border-radius:999px;
+ background:var(--surface-soft);
+ color:var(--paper);
+ font-size:9px;
+ font-weight:700;
+ letter-spacing:.13em;
+ transition:background .22s ease,color .22s ease,border-color .22s ease,transform .22s ease,box-shadow .22s ease;
+}
+.appearance-switch button:hover{border-color:var(--paper);transform:translateY(-1px)}
+.appearance-switch button.active{
+ border-color:var(--volt);
+ background:var(--volt);
+ color:var(--ink);
+ box-shadow:0 5px 18px color-mix(in srgb,var(--volt) 18%,transparent);
+}
+@media(max-width:760px){
+ .appearance-switch{gap:6px}
+ .appearance-switch>span{width:100%;padding:0 0 3px}
+ .appearance-switch button{min-height:40px;padding:0 17px}
+}
