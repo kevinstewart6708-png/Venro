@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import {notFound} from "next/navigation";
 import {query,databaseConfigured} from "@/lib/db";
 import ProductPurchase from "@/components/product-purchase";
