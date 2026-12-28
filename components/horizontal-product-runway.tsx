@@ -31,6 +31,6 @@ export default function HorizontalProductRunway({products=[]}:{products?:Product
    <div className="product-slide-content"><span className="eyebrow">{slide.eyebrow}</span><h3>{slide.name}</h3><p>{slide.copy}</p><Link href={slide.href} className="product-slide-link">{products.length?"DISCOVER THIS PIECE":"EXPLORE THE COLLECTION"} <span>↗</span></Link></div>
    <span className="product-slide-index">{String(i+1).padStart(2,"0")} / {String(slides.length).padStart(2,"0")}</span>
   </article>)}</div>
-  <div className="product-slideshow-footer"><span>SWIPE / SCROLL TO EXPLORE</span><div className="product-slide-dots" aria-label="Choose a slide">{slides.map((s,i)=><button key={s.id} type="button" aria-label={"Go to slide "+(i+1)} aria-current={i===active?"true":undefined} className={i===active?"active":""} onClick={()=>go(i)}/>)}</div><span>{products.length?"CURRENT PRODUCT EDIT":"VÉNRO COLLECTION PREVIEW"}</span></div>
+  <div className="product-slideshow-footer"><span>SWIPE / SCROLL TO EXPLORE</span><div className="product-slide-dots" aria-label="Choose a slide">{slides.length<=12?slides.map((s,i)=><button key={s.id} type="button" aria-label={"Go to slide "+(i+1)} aria-current={i===active?"true":undefined} className={i===active?"active":""} onClick={()=>go(i)}/>):<span className="product-slide-count-progress"><i style={{transform:"scaleX("+(slides.length?(active+1)/slides.length:0)+")"}}/></span>}}</div><span>{products.length?"CURRENT PRODUCT EDIT":"VÉNRO COLLECTION PREVIEW"}</span></div>
  </section>;
 }
