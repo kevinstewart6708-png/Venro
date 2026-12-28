@@ -1,6 +1,8 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
-import {useEffect,useState} from "react";
+import {useEffect,useRef,useState} from "react";
+import AccountSignOut from "@/components/sign-out-button";
 import MembershipCard from "@/components/membership-card";
 type Order={id:string;order_number:string;status:string;currency:string;total_minor:string;created_at:string;payment_status:string};
 export default function AccountDashboard({name,email,phone:initialPhone,avatarUrl:initialAvatar,orders}:{name:string;email:string;phone:string;avatarUrl:string|null;orders:Order[]}){
@@ -27,6 +29,17 @@ export default function AccountDashboard({name,email,phone:initialPhone,avatarUr
    <div className="member-feature-order-foot"><span>{orders.length} {orders.length===1?"ORDER":"ORDERS"} IN YOUR ACCOUNT</span><Link href="#order-history">VIEW ORDER HISTORY ↗</Link></div>
   </section>
 
+  <section className="member-profile panel" id="profile-details">
+   <div className="member-profile-top"><div><span className="eyebrow">YOUR DETAILS / 02</span><h2 className="member-panel-title">Personal details<span>.</span></h2></div><span className="member-status"><i/> ACCOUNT ACTIVE</span></div>
+   <div className="member-identity">
+    <button className="member-avatar" type="button" onClick={()=>fileRef.current?.click()} aria-label="Change profile picture">{avatar?<Image src={avatar} alt="Your profile picture" fill sizes="112px" unoptimized/>:<span>{initials}</span>}<i>EDIT</i></button>
+    <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp,image/avif" hidden onChange={e=>void upload(e.target.files?.[0])}/>
+    <div className="member-identity-copy"><h3>{displayName||"VÉNRO member"}</h3><p>{email}</p><button type="button" onClick={()=>setEditing(v=>!v)}>{editing?"CLOSE EDIT":"EDIT PROFILE ↗"}</button></div>
+   </div>
+   {editing&&<form className="member-edit-form" onSubmit={saveProfile}><label>FULL NAME<input value={displayName} onChange={e=>setDisplayName(e.target.value)} required minLength={2}/></label><label>PHONE NUMBER<input value={phone} onChange={e=>setPhone(e.target.value)} placeholder="+234…"/></label><button className="member-action" disabled={busy}>{busy?"SAVING…":"SAVE DETAILS ↗"}</button></form>}
+   {message&&<p className="member-feedback" role="status">{message}</p>}
+   <div className="member-profile-foot"><span>ACCOUNT EMAIL</span><strong>{email}</strong></div>
+  </section>
   <section className="account-membership-wrap"><MembershipCard/></section>
 
   <section className="member-orders panel" id="order-history"><div className="member-section-head"><div><span className="eyebrow">YOUR PURCHASES / 03</span><h2>Order history<span>.</span></h2></div><Link href="/shop">CONTINUE SHOPPING ↗</Link></div>
