@@ -1,12 +1,21 @@
 import SiteHeader from "@/components/site-header";
-import Link from "next/link";
 import {Suspense} from "react";
 import {auth} from "@/lib/auth/server";
 import {query} from "@/lib/db";
-import AccountSignOut from "./sign-out";
 import AccountAuth from "@/components/account-auth";
 import MembershipCard from "@/components/membership-card";
+import AccountDashboard from "@/components/account-dashboard";
 export const dynamic="force-dynamic";
 type Order={id:string;order_number:string;status:string;currency:string;total_minor:string;created_at:string;payment_status:string};
-async function AccountDetails(){const {data,error}=await auth.getSession();if(error||!data?.user?.email)return <AccountAuth/>;const orders=await query<Order>(`SELECT o.id,o.order_number,o.status,o.currency::text,o.total_minor::text,o.created_at,COALESCE((SELECT status FROM order_payments WHERE order_id=o.id ORDER BY created_at DESC LIMIT 1),'pending') payment_status FROM store_orders o WHERE lower(o.email)=lower($1) ORDER BY o.created_at DESC LIMIT 50`,[data.user.email]);return <><MembershipCard/><div className="account-welcome"><div><p className="muted">SIGNED IN AS</p><h2 className="serif" style={{fontSize:38,fontWeight:400}}>{data.user.name||"VÉNRO member"}</h2><p className="muted">{data.user.email}</p></div><AccountSignOut/></div><section className="account-orders"><div className="eyebrow">YOUR HISTORY / {orders.length.toString().padStart(2,"0")} ORDERS</div><h2 className="serif account-subtitle">The journey so far.</h2>{orders.length===0?<p className="muted">Your first VÉNRO order will appear here.</p>:<div className="account-order-list">{orders.map(o=><Link href={"/account/orders/"+o.id} key={o.id}><div><strong>{o.order_number}</strong><small>{new Date(o.created_at).toLocaleDateString("en-NG",{dateStyle:"medium"})} · PAYMENT {o.payment_status.toUpperCase()}</small></div><div className="account-order-link"><span>{o.status.toUpperCase()}</span><strong>{new Intl.NumberFormat("en-NG",{style:"currency",currency:o.currency,maximumFractionDigits:0}).format(Number(o.total_minor)/100)}</strong><span>↗</span></div></Link>)}</div>}</section></>}
-export default function Account(){return <main className="shell section"><SiteHeader contained={false}/><div className="eyebrow" style={{marginTop:70}}>YOUR VÉNRO / ACCOUNT</div><h1 className="serif" style={{fontSize:"clamp(56px,8vw,92px)",fontWeight:400}}>Your space.</h1><Suspense fallback={<p className="muted">Loading account…</p>}><AccountDetails/></Suspense></main>}
+async function AccountDetails(){
+ const {data,error}=await auth.getSession();
+ if(error||!data?.user?.email)return <AccountAuth/>;
+ const email=data.user.email;
+ const [orders,profiles]=await Promise.all([
+  query<Order>(`SELECT o.id,o.order_number,o.status,o.currency::text,o.total_minor::text,o.created_at,COALESCE((SELECT status FROM order_payments WHERE order_id=o.id ORDER BY created_at DESC LIMIT 1),'pending') payment_status FROM store_orders o WHERE lower(o.email)=lower($1) ORDER BY o.created_at DESC LIMIT 50`,[email]),
+  query<{first_name:string|null;last_name:string|null;phone:string|null;avatar_url:string|null}>(`SELECT first_name,last_name,phone,avatar_url FROM customer_profiles WHERE lower(email)=lower($1) LIMIT 1`,[email])
+ ]);
+ const profile=profiles[0];const profileName=[profile?.first_name,profile?.last_name].filter(Boolean).join(" ");
+ return <><AccountDashboard name={profileName||data.user.name||"VÉNRO member"} email={email} phone={profile?.phone??""} avatarUrl={profile?.avatar_url??null} orders={orders}/><section className="account-membership-wrap"><MembershipCard/></section></>;
+}
+export default function Account(){return <main className="shell account-page"><SiteHeader contained={false}/><Suspense fallback={<div className="account-loading">PREPARING YOUR SPACE…</div>}><AccountDetails/></Suspense></main>}
