@@ -772,3 +772,32 @@ button,.cta,.producttile,.category,.recently-viewed-card{transition:transform .1
  .mobile-nav-public>.mobile-quick-links a{font-size:10px}
  .mobile-nav-public>.mobile-navigation{margin-left:0}
 }
+
+
+/* Scroll-driven VÉNRO 3D product experience */
+.scroll-runway{position:relative;height:175vh;margin:24px 0 54px;background:radial-gradient(ellipse at 50% 48%,#242a2e 0,#101316 48%,#08090a 78%);border-top:1px solid #b9c1c71c;border-bottom:1px solid #b9c1c71c}
+.scroll-runway-sticky{position:sticky;top:0;height:100svh;min-height:580px;overflow:hidden}
+.scroll-runway-canvas{position:absolute;inset:7% 0 5%;z-index:1}
+.scroll-runway-canvas .three-runway{position:absolute;inset:0}
+.scroll-runway-canvas canvas{display:block;width:100%;height:100%}
+.scroll-runway-heading{position:absolute;z-index:4;top:clamp(28px,6vh,66px);left:clamp(22px,7vw,100px);pointer-events:none}
+.scroll-runway-heading>span,.scroll-runway-footer{font:600 9px/1.4 Arial,Helvetica,sans-serif;letter-spacing:.16em;color:#b9c1c7}
+.scroll-runway-heading strong{display:block;margin-top:12px;font:600 clamp(30px,5vw,58px)/1 Arial,Helvetica,sans-serif;letter-spacing:-.045em;color:#f2f3f3}
+.scroll-runway-heading p{margin:12px 0 0;color:#aeb5ba;font:400 12px/1.5 Arial,Helvetica,sans-serif}
+.scroll-runway-footer{position:absolute;z-index:4;bottom:clamp(24px,5vh,54px);left:clamp(22px,7vw,100px);right:clamp(22px,7vw,100px);display:flex;align-items:center;gap:20px}
+.scroll-runway-progress{height:2px;flex:1;background:#7d878d55;overflow:hidden}
+.scroll-runway-progress i{display:block;width:100%;height:100%;background:#c4cbd0;transform-origin:left center;transition:transform .08s linear}
+.scroll-runway-loading{position:absolute;inset:0;display:grid;place-items:center;color:#b9c1c7;font:600 10px Arial,Helvetica,sans-serif;letter-spacing:.16em}
+.scroll-runway .runway-label{display:none}
+@media(max-width:760px){
+ .scroll-runway{height:150vh;margin:10px 0 34px}
+ .scroll-runway-sticky{min-height:520px}
+ .scroll-runway-canvas{inset:14% -18% 12%}
+ .scroll-runway-heading{top:28px;left:20px;right:20px}
+ .scroll-runway-heading strong{font-size:clamp(28px,8vw,40px)}
+ .scroll-runway-heading p{font-size:11px}
+ .scroll-runway-footer{left:20px;right:20px;bottom:24px;gap:12px;font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){.scroll-runway-progress i{transition:none}}
+/* Keep already-optimized Cloudinary URLs intact; do not append transforms after f_auto/q_auto. */
+.product-slide-image,.hero-product-link img,.featured-image img{max-width:100%}
