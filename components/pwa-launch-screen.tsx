@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 
 export default function PwaLaunchScreen() {
   const [visible, setVisible] = useState(false);
+  const [phase, setPhase] = useState<"mark" | "reveal">("mark");
 
   useEffect(() => {
     const root = document.documentElement;
@@ -12,6 +13,7 @@ export default function PwaLaunchScreen() {
     setVisible(true);
     let dismissed = false;
     let finishTimer: number | undefined;
+    const revealTimer = window.setTimeout(() => setPhase("reveal"), 500);
     const finish = () => {
       if (dismissed) return;
       dismissed = true;
@@ -20,14 +22,15 @@ export default function PwaLaunchScreen() {
     };
     const scheduleFinish = () => {
       window.clearTimeout(finishTimer);
-      finishTimer = window.setTimeout(finish, 720);
+      window.clearTimeout(revealTimer);
+      finishTimer = window.setTimeout(finish, 2050);
     };
 
     if (document.readyState === "complete") {
       scheduleFinish();
     } else {
       window.addEventListener("load", scheduleFinish, { once: true });
-      finishTimer = window.setTimeout(finish, 1900);
+      finishTimer = window.setTimeout(finish, 3200);
     }
 
     return () => {
