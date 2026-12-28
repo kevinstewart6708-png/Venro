@@ -1,6 +1,8 @@
-"use client";
-import Link from "next/link";
-import {useState} from "react";
-import {useRouter} from "next/navigation";
-import {authClient} from "@/lib/auth/client";
-export default function SignIn(){const router=useRouter();const [email,setEmail]=useState("");const [password,setPassword]=useState("");const [error,setError]=useState("");const [busy,setBusy]=useState(false);async function submit(e:React.FormEvent){e.preventDefault();setBusy(true);setError("");try{await authClient.signIn.email({email,password});router.push(new URLSearchParams(window.location.search).get("next")||"/account");router.refresh();}catch(e){setError(e instanceof Error?e.message:"Unable to sign in.");}finally{setBusy(false);}}return <main className="auth-shell"><form className="auth-card" onSubmit={submit}><Link href="/" className="wordmark">VÉNRO</Link><div className="eyebrow">WELCOME BACK</div><h1 className="serif">Sign in.</h1><label>EMAIL ADDRESS<input required type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)}/></label><label>PASSWORD<input required type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)}/></label>{error&&<p role="alert">{error}</p>}<button className="cta" disabled={busy}>{busy?"SIGNING IN…":"SIGN IN ↗"}</button><p className="muted">New to VÉNRO? <Link href="/auth/sign-up">Create an account</Link></p></form></main>}
+import {redirect} from "next/navigation";
+
+export default async function SignInRoute({searchParams}:{searchParams:Promise<{next?:string}>}){
+  const {next}=await searchParams;
+  const query=new URLSearchParams();
+  if(next)query.set("next",next);
+  redirect(query.size?"/account?"+query.toString():"/account");
+}
