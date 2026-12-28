@@ -6,8 +6,17 @@ import {useEffect,useMemo,useState} from "react";
 type Props={src:string|null|undefined;alt:string;fill?:boolean;sizes?:string;priority?:boolean;className?:string;style?:CSSProperties;deliveryWidth?:number};
 
 function cloudinaryDeliveryUrl(source:string,width:number){
- if(!source.includes("res.cloudinary.com/")||!source.includes("/image/upload/"))return source;
- return source.replace("/image/upload/","/image/upload/f_auto,q_auto,w_"+width+",c_limit/");
+ const uploadMarker="/image/upload/";
+ const uploadIndex=source.indexOf(uploadMarker);
+ const versionMatch=source.match(/\\/v\\d+\\//);
+ if(uploadIndex<0||!versionMatch||versionMatch.index===undefined)return source;
+ const versionIndex=versionMatch.index;
+ const prefix=source.slice(0,versionIndex);
+ const suffix=source.slice(versionIndex+1);
+ const hasFormat=/\\/f_auto(?:,|\\/)/.test(prefix);
+ const hasQuality=/\\/q_auto(?:,|\\/)/.test(prefix);
+ const transforms=[...(hasFormat?[]:["f_auto"]),...(hasQuality?[]:["q_auto"]),"w_"+width,"c_limit"];
+ return prefix+transforms.join(",")+"/"+suffix;
 }
 
 export default function ProductImage({src,alt,fill=true,sizes="(max-width:760px) 100vw, 50vw",priority=false,className,style,deliveryWidth=900}:Props){
