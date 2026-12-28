@@ -280,3 +280,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 @keyframes venro-view-out{to{opacity:0;filter:blur(2px)}}
 @keyframes venro-view-in{from{opacity:0;transform:translateY(8px);filter:blur(2px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
 @media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:venro-view-out .18s ease both}
+::view-transition-new(root){animation:venro-view-in .42s cubic-bezier(.2,.7,.2,1) both}
+@keyframes venro-view-out{to{opacity:0;filter:blur(2px)}}
+@keyframes venro-view-in{from{opacity:0;transform:translateY(8px);filter:blur(2px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
