@@ -51,15 +51,15 @@ function Football() {
   </group>;
 }
 
-function ProductDisplay() {
+function ProductDisplay({progress=0}:{progress?:number}) {
   const group=useRef<THREE.Group>(null);
   const reduced=useRef(false);
   useEffect(()=>{const media=window.matchMedia("(prefers-reduced-motion: reduce)");reduced.current=media.matches;const update=(e:MediaQueryListEvent)=>{reduced.current=e.matches;};media.addEventListener("change",update);return()=>media.removeEventListener("change",update);},[]);
   useFrame(({clock,pointer})=>{
     if(!group.current)return;
     const t=clock.elapsedTime;
-    group.current.rotation.y=reduced.current?-.12:Math.sin(t*.22)*.18+pointer.x*.08;
-    group.current.position.y=reduced.current?-.1:Math.sin(t*.8)*.07;
+    group.current.rotation.y=(reduced.current?-.12:Math.sin(t*.22)*.18+pointer.x*.08)+progress*Math.PI*2;
+    group.current.position.y=(reduced.current?-.1:Math.sin(t*.8)*.07)+Math.sin(progress*Math.PI*2)*.08;
   });
   return <group ref={group} position={[0,-.12,0]}>
     <group position={[0,.05,.25]} rotation={[-.12,-.32,.08]} scale={1.18}><Sneaker/></group>
@@ -79,14 +79,14 @@ function Runway() {
   </group>;
 }
 
-function Scene() {
+function Scene({progress=0}:{progress?:number}) {
   return <>
     <PerspectiveCamera makeDefault position={[0,1.05,7.6]} fov={35}/>
     <ambientLight intensity={.65}/>
     <spotLight position={[3,7,4]} intensity={95} angle={.38} penumbra={.9} castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024}/>
     <spotLight position={[-3,4,-1]} intensity={55} color="#c7ff36" angle={.55} penumbra={1}/>
     <pointLight position={[2,2,-3]} color="#e8f1e8" intensity={22}/>
-    <Runway/><ProductDisplay/>
+    <Runway/><ProductDisplay progress={progress}/>
     <ContactShadows position={[0,-1.145,0]} opacity={.55} scale={8} blur={2.4}/>
     <Environment resolution={256}>
       <Lightformer form="rect" intensity={2.2} position={[0,5,-5]} scale={[9,5,1]} color="#e7eee5"/>
@@ -97,10 +97,10 @@ function Scene() {
   </>;
 }
 
-export default function RunwayScene() {
+export default function RunwayScene({progress=0}:{progress?:number}) {
   return <div className="three-runway">
     <Canvas shadows dpr={[1,1.5]} gl={{antialias:true,alpha:true,powerPreference:"high-performance"}}>
-      <Scene/>
+      <Scene progress={progress}/>
     </Canvas>
     <div className="runway-label">VÉNRO / OBJECTS IN MOTION</div>
   </div>;
