@@ -20,7 +20,7 @@ export default async function AdminLayout({children}:{children:React.ReactNode})
   return <div className="venro-admin">
     <style>{`
       .venro-admin{min-height:100vh;background:#090b09;color:#f0f0eb}
-      .venro-admin-top{position:sticky;top:12px;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:18px;width:min(1320px,calc(100% - 64px));height:76px;min-height:76px;margin:12px auto 18px;padding:0 22px;border:1px solid rgba(226,232,228,.18);border-radius:999px;background:color-mix(in srgb,#101412 78%,transparent);box-shadow:0 14px 38px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.08);-webkit-backdrop-filter:blur(22px) saturate(165%);backdrop-filter:blur(22px) saturate(165%)}
+      .venro-admin-top{position:sticky;top:12px;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:18px;width:min(1320px,calc(100% - 64px));height:76px;min-height:76px;margin:12px auto 18px;padding:0 22px;border:1px solid rgba(226,232,228,.18);border-radius:20px;background:color-mix(in srgb,#101412 78%,transparent);box-shadow:0 14px 38px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.08);-webkit-backdrop-filter:blur(22px) saturate(165%);backdrop-filter:blur(22px) saturate(165%)}
       .venro-admin-brand{display:inline-flex;align-items:center;width:210px;height:46px;flex:0 0 auto;text-decoration:none}
       .venro-admin-brand img{display:block;width:100%;height:auto;object-fit:contain}
       .venro-admin-topmeta{display:flex;align-items:center;gap:18px;color:#aeb4b0;font-size:9px;letter-spacing:.16em}
@@ -47,7 +47,7 @@ export default async function AdminLayout({children}:{children:React.ReactNode})
       .venro-admin-content{min-width:0}
       .venro-admin-content main{min-height:calc(100vh - 108px)}
       @media(max-width:680px){
-        .venro-admin-top{width:calc(100% - 36px);height:68px;min-height:68px;margin:10px auto 16px;padding:0 14px;gap:12px;border-radius:999px}
+        .venro-admin-top{width:calc(100% - 36px);height:68px;min-height:68px;margin:10px auto 16px;padding:0 14px;gap:12px;border-radius:20px}
         .venro-admin-brand{width:164px;height:38px}
         .venro-admin-topmeta{gap:10px;font-size:8px}
         .venro-admin-topmeta>span{display:none}
@@ -77,7 +77,7 @@ export default async function AdminLayout({children}:{children:React.ReactNode})
       @media(max-width:680px){
         .venro-admin-top{display:grid;grid-template-columns:1fr auto auto;align-items:center}
         .venro-admin-content main{padding-left:16px;padding-right:16px}
-        .venro-admin-top{width:calc(100% - 36px);height:68px;min-height:68px;margin:10px auto 16px;padding:0 14px;border-radius:999px}
+        .venro-admin-top{width:calc(100% - 36px);height:68px;min-height:68px;margin:10px auto 16px;padding:0 14px;border-radius:20px}
         .venro-admin-content :is(h1,h2){overflow-wrap:anywhere}
         .venro-admin-content :is(.admin-metrics,.admin-grid,.admin-dashboard-grid,.admin-stats-grid){grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
         .venro-admin-content :is(.admin-metrics article,.admin-card,.admin-panel){padding:14px;min-width:0}
@@ -88,7 +88,7 @@ export default async function AdminLayout({children}:{children:React.ReactNode})
       }
       @media(max-width:390px){
         .venro-admin-content :is(.admin-metrics,.admin-grid,.admin-dashboard-grid,.admin-stats-grid){grid-template-columns:minmax(0,1fr)}
-        .venro-admin-top{width:calc(100% - 20px);padding-left:12px;padding-right:12px;border-radius:999px}
+        .venro-admin-top{width:calc(100% - 20px);padding-left:12px;padding-right:12px;border-radius:20px}
         .venro-admin-menu-trigger{width:42px;min-width:42px;height:42px;padding:0}
       }
       /* Admin light theme: retain the same floating glass geometry with a complete readable light palette. */
