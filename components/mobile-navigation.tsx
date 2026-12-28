@@ -19,8 +19,9 @@ export default function MobileNavigation(){
      <Link href="/#collections" onClick={()=>setOpen(false)}><span>02</span>COLLECTIONS<em>↗</em></Link>
      <Link href="/#manifesto" onClick={()=>setOpen(false)}><span>03</span>MANIFESTO<em>↗</em></Link>
      <Link href="/saved" onClick={()=>setOpen(false)}><span>04</span>SAVED PIECES<em>↗</em></Link>
-     <Link href="/account" onClick={()=>setOpen(false)}><span>05</span>ACCOUNT<em>↗</em></Link>
-     <Link href="/cart" onClick={()=>setOpen(false)}><span>06</span>YOUR BAG<b className="mobile-bag-count">{cartCount.toString().padStart(2,"0")}</b><em>↗</em></Link>
+     <Link href="/account" onClick={()=>setOpen(false)}><span>05</span>SIGN IN<em>↗</em></Link>
+     <Link href="/account?register=1" onClick={()=>setOpen(false)}><span>06</span>CREATE ACCOUNT<em>↗</em></Link>
+     <Link href="/cart" onClick={()=>setOpen(false)}><span>07</span>YOUR BAG<b className="mobile-bag-count">{cartCount.toString().padStart(2,"0")}</b><em>↗</em></Link>
     </div>
     <div className="mobile-menu-foot"><span>BEYOND THE ORDINARY</span><span>VÉNRO / 001</span></div>
    </nav>
