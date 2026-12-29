@@ -19,7 +19,7 @@ export default function AdminProductTable({rows}:{rows:Row[]}){
    const matchesCategory=category==="ALL"||(row.category??"UNCATEGORIZED")===category;
    const matchesFilter=filter==="all"||
     (filter==="research"&&row.benchmarked_variant_count>0)||
-    (filter==="held"&&row.verified_variant_count<row.variant_count)||
+    (filter==="held"&&(row.variant_count===0||row.verified_variant_count<row.variant_count))||
     (filter==="approved"&&row.identity_verified&&row.variant_count>0&&row.verified_variant_count===row.variant_count)||
     (filter==="stock"&&Number(row.stock_quantity??0)>0);
    return matchesText&&matchesCategory&&matchesFilter;
@@ -31,7 +31,7 @@ export default function AdminProductTable({rows}:{rows:Row[]}){
   });
  },[rows,search,category,filter,sort]);
  const benchmarked=rows.filter(row=>row.benchmarked_variant_count>0).length;
- const held=rows.filter(row=>row.verified_variant_count<row.variant_count).length;
+ const held=rows.filter(row=>row.variant_count===0||row.verified_variant_count<row.variant_count).length;
  const approved=rows.filter(row=>row.identity_verified&&row.variant_count>0&&row.verified_variant_count===row.variant_count).length;
  const stock=rows.reduce((sum,row)=>sum+Number(row.stock_quantity??0),0);
  const tabs:{value:Filter;label:string;count:number}[]=[
