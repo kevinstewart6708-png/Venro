@@ -1,5 +1,6 @@
 import Link from "next/link";
 import {query,databaseConfigured} from "@/lib/db";
+import AdminPerformanceChart,{type PerformancePoint} from "@/components/admin-performance-chart";
 
 const moduleGroups=[
  {label:"WORKSPACE",description:"Daily store operations",items:[["Orders","Review, fulfil and refund orders","/admin/orders"],["Client support","Customer conversations and team notes","/admin/support"],["Analytics","Revenue and store performance","/admin/analytics"]]},
@@ -13,6 +14,7 @@ export const dynamic="force-dynamic";
 export default async function Admin(){
  let stats={products:"—",orders:"—",customers:"—",drafts:"—",benchmarks:"—",held:"—",stock:"—",shipping:"—",pendingReviews:"—"};
  let connected=false;
+ let performance:PerformancePoint[]=[];
  if(databaseConfigured()){
   try{
    const rows=await query<typeof stats>(`SELECT
@@ -26,6 +28,7 @@ export default async function Admin(){
     (SELECT count(*) FROM store_shipping_zones WHERE is_active)::text shipping,
     (SELECT count(*) FROM store_reviews WHERE status='pending')::text pendingReviews`);
    if(rows[0]){stats=rows[0];connected=true;}
+   performance=await query<PerformancePoint>(`WITH days AS (SELECT generate_series(current_date-interval '13 days',current_date,interval '1 day')::date AS date_day),daily_orders AS (SELECT date_trunc('day',o.created_at)::date AS date_day,count(*)::text orders,COALESCE(sum(o.total_minor-COALESCE((SELECT sum(r.amount_minor) FROM store_refunds r WHERE r.order_id=o.id AND r.status='processed'),0)) FILTER(WHERE EXISTS(SELECT 1 FROM order_payments op WHERE op.order_id=o.id AND op.status IN ('successful','refunded'))),0)::text revenue FROM store_orders o WHERE o.created_at>=current_date-interval '13 days' AND o.created_at<current_date+interval '1 day' GROUP BY 1) SELECT to_char(d.date_day,'DD Mon') day_label,COALESCE(o.orders,'0') orders,COALESCE(o.revenue,'0') revenue FROM days d LEFT JOIN daily_orders o ON o.date_day=d.date_day ORDER BY d.date_day`);
   }catch{}
  }
  const readiness=[
@@ -51,6 +54,8 @@ export default async function Admin(){
   <section className="admin-overview-kpis" aria-label="Store metrics">
    {primaryMetrics.map(([label,value],i)=><article className={i===0?"is-featured":""} key={label}><span>{label}</span><strong>{value}</strong><small>{i===0?"Catalogue":i===1?"All recorded orders":i===2?"Customer profiles":"Available stock"}</small></article>)}
   </section>
+
+  {performance.length>0&&<AdminPerformanceChart data={performance}/>}
 
   <section className="admin-overview-section admin-attention">
    <div className="admin-section-heading"><div><div className="admin-eyebrow">ACTION CENTRE</div><h2>Needs your attention</h2></div><span className="admin-section-note">Live checks</span></div>
