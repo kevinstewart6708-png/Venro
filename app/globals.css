@@ -3504,3 +3504,114 @@ html.venro-standalone{scroll-padding-top:76px;scroll-padding-bottom:calc(82px + 
   .venro-admin .admin-performance-chart{padding:12px}
   .venro-admin .admin-chart-canvas svg{min-width:560px}
 }
+
+/* Overview: individual cards only; grid wrappers are layout, never nested panels. */
+.venro-admin .admin-attention-list,
+.venro-admin .admin-health-grid,
+.venro-admin .admin-secondary-metrics,
+.venro-admin .admin-workspace-grid,
+.venro-admin .admin-individual-grid{
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  padding:0!important;
+  overflow:visible!important;
+}
+.venro-admin .admin-attention-list{display:grid;gap:10px}
+.venro-admin .admin-attention-item{
+  min-height:82px;
+  margin:0;
+  border:1px solid var(--admin-glass-edge)!important;
+  border-radius:16px;
+  background:linear-gradient(145deg,var(--admin-glass-highlight),transparent 48%),var(--admin-glass-surface)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),var(--admin-glass-shadow)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(150%);
+  backdrop-filter:blur(18px) saturate(150%);
+}
+.venro-admin .admin-health-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.venro-admin .admin-health-item{
+  min-height:88px;
+  border:1px solid var(--admin-glass-edge)!important;
+  border-radius:15px;
+  background:linear-gradient(145deg,var(--admin-glass-highlight),transparent 48%),var(--admin-glass-surface)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),var(--admin-glass-shadow)!important;
+}
+.venro-admin .admin-secondary-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.venro-admin .admin-secondary-metrics>div{
+  min-height:104px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:9px;
+  padding:17px;
+  border:1px solid var(--admin-glass-edge)!important;
+  border-radius:15px;
+  background:linear-gradient(145deg,var(--admin-glass-highlight),transparent 48%),var(--admin-glass-surface)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),var(--admin-glass-shadow)!important;
+}
+.venro-admin .admin-workspace-grid{display:grid;grid-template-columns:1fr;gap:24px}
+.venro-admin .admin-workspace-group{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  overflow:visible!important;
+}
+.venro-admin .admin-workspace-group-head{
+  padding:0 0 12px;
+  margin:0 0 12px;
+  border:0;
+  border-bottom:1px solid var(--admin-line);
+}
+.venro-admin .admin-workspace-links{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+}
+.venro-admin .admin-workspace-group>div:last-child>a.admin-workspace-link{
+  min-width:0;
+  min-height:92px;
+  padding:16px;
+  border:1px solid var(--admin-glass-edge)!important;
+  border-radius:15px;
+  background:linear-gradient(145deg,var(--admin-glass-highlight),transparent 48%),var(--admin-glass-surface)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),var(--admin-glass-shadow)!important;
+  text-decoration:none;
+  transition:transform .2s,border-color .2s,background .2s;
+}
+.venro-admin .admin-workspace-link>span{display:grid;gap:7px}
+.venro-admin .admin-workspace-link strong{font-size:12px}
+.venro-admin .admin-workspace-link small{font-size:10px;line-height:1.5;color:var(--admin-muted)}
+.venro-admin .admin-workspace-link i{flex:0 0 auto;font-style:normal}
+.venro-admin .admin-workspace-group>div:last-child>a.admin-workspace-link:hover{
+  transform:translateY(-2px);
+  border-color:rgba(220,230,224,.36)!important;
+}
+:root[data-theme="light"] .venro-admin .admin-attention-item,
+:root[data-theme="light"] .venro-admin .admin-health-item,
+:root[data-theme="light"] .venro-admin .admin-secondary-metrics>div,
+:root[data-theme="light"] .venro-admin .admin-workspace-group>div:last-child>a.admin-workspace-link{
+  background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(245,248,245,.82))!important;
+  border-color:rgba(30,42,34,.14)!important;
+  box-shadow:inset 0 1px 0 #fff,0 10px 28px rgba(30,42,34,.06)!important;
+}
+@media(max-width:1050px){
+  .venro-admin .admin-health-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .venro-admin .admin-workspace-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+  .venro-admin .admin-health-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .venro-admin .admin-secondary-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .venro-admin .admin-workspace-grid{gap:22px}
+  .venro-admin .admin-workspace-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .venro-admin .admin-workspace-group>div:last-child>a.admin-workspace-link{min-height:96px;padding:13px}
+}
+@media(max-width:380px){
+  .venro-admin .admin-workspace-links{grid-template-columns:minmax(0,1fr)}
+  .venro-admin .admin-health-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
