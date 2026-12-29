@@ -10,12 +10,12 @@ export default async function Products({searchParams}:{searchParams:Promise<{pag
  try{
   const count=await query<{total:string}>("SELECT count(*)::text total FROM products");
   total=Number(count[0]?.total??0);totalPages=Math.max(1,Math.ceil(total/pageSize));safePage=Math.min(page,totalPages);
-  rows=await query<Row>(\`SELECT p.id,p.name,p.slug,p.status,p.identity_verified,c.name category,v.sku,v.price_review_status,v.price_source_url,im.secure_url image_url,v.price_minor::text,v.stock_quantity,COALESCE(vs.variant_count,0)::int variant_count,COALESCE(vs.verified_variant_count,0)::int verified_variant_count,COALESCE(vs.benchmarked_variant_count,0)::int benchmarked_variant_count
+  rows=await query<Row>(`SELECT p.id,p.name,p.slug,p.status,p.identity_verified,c.name category,v.sku,v.price_review_status,v.price_source_url,im.secure_url image_url,v.price_minor::text,v.stock_quantity,COALESCE(vs.variant_count,0)::int variant_count,COALESCE(vs.verified_variant_count,0)::int verified_variant_count,COALESCE(vs.benchmarked_variant_count,0)::int benchmarked_variant_count
    FROM products p LEFT JOIN store_categories c ON c.id=p.category_id
    LEFT JOIN LATERAL(SELECT sku,price_minor,stock_quantity,price_review_status,price_source_url FROM product_variants WHERE product_id=p.id ORDER BY created_at LIMIT 1) v ON true
    LEFT JOIN LATERAL(SELECT count(*)::int variant_count,count(*) FILTER(WHERE price_review_status='verified' AND price_source_url IS NOT NULL)::int verified_variant_count,count(*) FILTER(WHERE price_review_status='researching' AND price_minor>0 AND price_source_url IS NOT NULL)::int benchmarked_variant_count FROM product_variants WHERE product_id=p.id) vs ON true
    LEFT JOIN LATERAL(SELECT secure_url FROM product_images WHERE product_id=p.id ORDER BY is_primary DESC,sort_order LIMIT 1) im ON true
-   ORDER BY p.created_at,p.name LIMIT $1 OFFSET $2\`,[pageSize,(safePage-1)*pageSize]);
+   ORDER BY p.created_at,p.name LIMIT $1 OFFSET $2`,[pageSize,(safePage-1)*pageSize]);
  }catch{failed=true;}
  return <main style={{minHeight:"100vh",background:"#090b09",color:"#f0f0eb",padding:"32px clamp(16px,4vw,64px)"}}>
   <header style={{display:"flex",justifyContent:"space-between",borderBottom:"1px solid #303630",paddingBottom:22}}><Link href="/admin" style={{color:"#c7ff36",fontSize:11,letterSpacing:".16em"}}>← CONTROL ROOM</Link><Link href="/" style={{letterSpacing:".2em",fontWeight:800}}>VÉNRO</Link></header>
