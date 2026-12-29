@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {useMemo,useState} from "react";
 
-type Row={id:string;name:string;slug:string;status:string;identity_verified:boolean;price_review_status:string|null;price_source_url:string|null;category:string|null;sku:string|null;image_url:string|null;price_minor:string|null;stock_quantity:number|null};
+type Row={id:string;name:string;slug:string;status:string;identity_verified:boolean;price_review_status:string|null;price_source_url:string|null;category:string|null;sku:string|null;image_url:string|null;price_minor:string|null;stock_quantity:number|null;variant_count:number;verified_variant_count:number;benchmarked_variant_count:number};
 type Filter="all"|"research"|"held"|"approved"|"stock";
 export default function AdminProductTable({rows}:{rows:Row[]}){
  const [search,setSearch]=useState("");
@@ -30,9 +30,9 @@ export default function AdminProductTable({rows}:{rows:Row[]}){
    return a.slug.localeCompare(b.slug);
   });
  },[rows,search,category,filter,sort]);
- const benchmarked=rows.filter(row=>row.price_review_status==="researching"&&Number(row.price_minor)>0&&Boolean(row.price_source_url)).length;
- const held=rows.filter(row=>!row.price_source_url||row.price_review_status==="unverified").length;
- const approved=rows.filter(row=>row.identity_verified&&row.price_review_status==="verified").length;
+ const benchmarked=rows.filter(row=>row.benchmarked_variant_count>0).length;
+ const held=rows.filter(row=>row.verified_variant_count<row.variant_count).length;
+ const approved=rows.filter(row=>row.identity_verified&&row.variant_count>0&&row.verified_variant_count===row.variant_count).length;
  const stock=rows.reduce((sum,row)=>sum+Number(row.stock_quantity??0),0);
  const tabs:{value:Filter;label:string;count:number}[]=[
   {value:"all",label:"ALL PIECES",count:rows.length},
@@ -64,7 +64,7 @@ export default function AdminProductTable({rows}:{rows:Row[]}){
     <td className="admin-product-sku">{row.sku??"—"}</td>
     <td>{row.price_minor===null?"—":new Intl.NumberFormat("en-NG",{style:"currency",currency:"NGN",maximumFractionDigits:0}).format(Number(row.price_minor)/100)}</td>
     <td>{row.price_source_url?<a className="admin-source-link" href={row.price_source_url} target="_blank" rel="noreferrer">VIEW COMPARATOR ↗</a>:<span className="admin-hold-label">{row.slug==="asset-086"?"RESHOOT NEEDED":row.name.startsWith("SOURCE PHOTO ARCHIVE")?"SOURCE ARCHIVE":"RESEARCH NEEDED"}</span>}</td>
-    <td><span className={"admin-review-state "+(row.price_review_status==="researching"?"is-researching":row.price_review_status==="verified"&&row.identity_verified?"is-approved":"is-held")}>{row.price_review_status==="researching"?"BENCHMARKED / YOUR REVIEW":row.price_review_status==="verified"&&row.identity_verified?"IDENTITY + PRICE VERIFIED":"IDENTITY / PRICE UNVERIFIED"}</span></td>
+    <td><strong>{row.variant_count}</strong><small style={{display:"block",fontSize:10,opacity:.7}}>{row.verified_variant_count}/{row.variant_count} price verified</small></td>\n    <td><span className={"admin-review-state "+(row.price_review_status==="researching"?"is-researching":row.price_review_status==="verified"&&row.identity_verified?"is-approved":"is-held")}>{row.price_review_status==="researching"?"BENCHMARKED / YOUR REVIEW":row.price_review_status==="verified"&&row.identity_verified?"IDENTITY + PRICE VERIFIED":"IDENTITY / PRICE UNVERIFIED"}</span></td>
     <td>{row.stock_quantity??0}</td>
     <td><span className="admin-status-chip">{row.status.toUpperCase()}</span></td>
    </tr>)}</tbody>
