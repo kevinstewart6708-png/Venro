@@ -4,7 +4,7 @@ import {isAdmin} from "@/lib/auth";
 import {redirect} from "next/navigation";
 import AdminLogout from "@/components/admin-logout";
 import AdminMobileNav from "@/components/admin-mobile-nav";
-import ThemeToggle from "@/components/theme-toggle";
+import AdminDesktopNav from "@/components/admin-desktop-nav";
 
 const linkGroups=[
  {label:"WORKSPACE",items:[["Overview","/admin"],["Orders","/admin/orders"],["Support","/admin/support"]]},
@@ -170,10 +170,7 @@ export default async function AdminLayout({children}:{children:React.ReactNode})
       <div className="venro-admin-topmeta"><span>PRIVATE CONTROL ROOM</span><AdminLogout/></div>
       <div className="venro-admin-mobile"><AdminMobileNav/></div>
     </header>
-    <aside className="venro-admin-nav" aria-label="Admin sections">
-      {linkGroups.map(group=><section className="venro-admin-nav-group" key={group.label}><p>{group.label}</p>{group.items.map(([label,href])=><Link href={href} key={href}>{label}</Link>)}</section>)}
-      <div className="venro-admin-nav-theme"><ThemeToggle/></div>
-    </aside>
+    <AdminDesktopNav/>
     <div className="venro-admin-content">{children}</div>
   </div>;
 }
