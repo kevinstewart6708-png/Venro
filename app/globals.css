@@ -3240,3 +3240,8 @@ html.venro-standalone{scroll-padding-top:76px;scroll-padding-bottom:calc(82px + 
 :root[data-theme="light"] .venro-admin .admin-order-timeline-dot{background:#f2f4f1}
 :root[data-theme="light"] .venro-admin .admin-list-toolbar>button{background:#39433d;color:#fff}
 @media(max-width:680px){.venro-admin .admin-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.venro-admin .admin-metrics article{padding:13px}.venro-admin .admin-metrics article strong{font-size:26px}}
+
+.venro-admin-nav .venro-admin-nav-group a.is-active,.venro-admin-drawer a.is-active{color:var(--admin-text,#f0f0eb);background:rgba(220,228,223,.075);border-color:rgba(220,228,223,.25);box-shadow:inset 2px 0 0 var(--admin-accent,#c5ccca)}
+.venro-admin-nav .venro-admin-nav-group a.is-active{font-weight:700}
+.venro-admin-drawer a.is-active{color:#fff;border-radius:12px}
+:root[data-theme="light"] .venro-admin-nav .venro-admin-nav-group a.is-active,:root[data-theme="light"] .venro-admin-drawer a.is-active{color:#202923;background:rgba(30,42,34,.055);border-color:rgba(30,42,34,.2);box-shadow:inset 2px 0 0 #39433d}
