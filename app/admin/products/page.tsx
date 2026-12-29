@@ -4,27 +4,15 @@ import AdminProductTable from "@/components/admin-product-table";
 type Row={id:string;name:string;slug:string;status:string;identity_verified:boolean;price_review_status:string|null;price_source_url:string|null;category:string|null;sku:string|null;image_url:string|null;price_minor:string|null;stock_quantity:number|null};
 export const dynamic="force-dynamic";
 export default async function Products(){
- let rows:Row[]=[];
- let failed=false;
- try{
-  rows=await query<Row>(`SELECT p.id,p.name,p.slug,p.status,p.identity_verified,c.name category,v.sku,v.price_review_status,v.price_source_url,im.secure_url image_url,v.price_minor::text,v.stock_quantity
-   FROM products p
-   LEFT JOIN store_categories c ON c.id=p.category_id
-   LEFT JOIN LATERAL(SELECT sku,price_minor,stock_quantity,price_review_status,price_source_url FROM product_variants WHERE product_id=p.id ORDER BY created_at LIMIT 1) v ON true
-   LEFT JOIN LATERAL(SELECT secure_url FROM product_images WHERE product_id=p.id ORDER BY is_primary DESC,sort_order LIMIT 1) im ON true
-   ORDER BY p.created_at,p.name`);
- }catch{failed=true;}
+ let rows:Row[]=[];let failed=false;
+ try{rows=await query<Row>(`SELECT p.id,p.name,p.slug,p.status,p.identity_verified,c.name category,v.sku,v.price_review_status,v.price_source_url,im.secure_url image_url,v.price_minor::text,v.stock_quantity
+ FROM products p LEFT JOIN store_categories c ON c.id=p.category_id
+ LEFT JOIN LATERAL(SELECT sku,price_minor,stock_quantity,price_review_status,price_source_url FROM product_variants WHERE product_id=p.id ORDER BY created_at LIMIT 1) v ON true
+ LEFT JOIN LATERAL(SELECT secure_url FROM product_images WHERE product_id=p.id ORDER BY is_primary DESC,sort_order LIMIT 1) im ON true
+ ORDER BY p.created_at,p.name`);}catch{failed=true;}
  return <main style={{minHeight:"100vh",background:"#090b09",color:"#f0f0eb",padding:"32px clamp(16px,4vw,64px)"}}>
-  <header style={{display:"flex",justifyContent:"space-between",borderBottom:"1px solid #303630",paddingBottom:22}}>
-   <Link href="/admin" style={{color:"#c7ff36",fontSize:11,letterSpacing:".16em"}}>← CONTROL ROOM</Link>
-   <Link href="/" style={{letterSpacing:".2em",fontWeight:800}}>VÉNRO</Link>
-  </header>
-  <section style={{padding:"46px 0 26px"}}>
-   <Link href="/admin/products/new" className="cta">CREATE DRAFT PRODUCT ↗</Link>
-   <div style={{color:"#c7ff36",fontSize:10,letterSpacing:".22em"}}>CATALOGUE / MODULE 01</div>
-   <h1 style={{fontFamily:"var(--font-display)",fontSize:"clamp(48px,7vw,82px)",fontWeight:400,margin:"12px 0"}}>Products.</h1>
-   <p style={{color:"#929590",maxWidth:660,lineHeight:1.8,fontSize:13}}>All 105 original photos have been reviewed individually. The development catalogue contains 129 product records, including 24 single-item products separated from assortment photos. 127 priced size/colour variants across 124 products have individual Nigerian market comparators and item-specific research notes. Five source composites remain held or unpriced. All products remain drafts until exact supplier identity, authenticity, landed cost, final selling price and stock are confirmed.</p>
-  </section>
-  {failed?<p>Catalogue query failed. Check the development DATABASE_URL.</p>:<AdminProductTable rows={rows}/>}
+ <header style={{display:"flex",justifyContent:"space-between",borderBottom:"1px solid #303630",paddingBottom:22}}><Link href="/admin" style={{color:"#c7ff36",fontSize:11,letterSpacing:".16em"}}>← CONTROL ROOM</Link><Link href="/" style={{letterSpacing:".2em",fontWeight:800}}>VÉNRO</Link></header>
+ <section style={{padding:"46px 0 26px"}}><Link href="/admin/products/new" className="cta">CREATE DRAFT PRODUCT ↗</Link><div style={{color:"#c7ff36",fontSize:10,letterSpacing:".22em"}}>CATALOGUE</div><h1 style={{fontFamily:"var(--font-display)",fontSize:"clamp(48px,7vw,82px)",fontWeight:400,margin:"12px 0"}}>Products.</h1><p style={{color:"#929590",maxWidth:660,lineHeight:1.8,fontSize:13}}>Review every product and its individual variants, pricing evidence, identity checks and stock. A market comparator is not a supplier cost or authenticity certificate. Keep products unpublished until identity and each variant’s price have been verified.</p></section>
+ {failed?<p role="alert">Catalogue query failed. Check the database connection.</p>:<AdminProductTable rows={rows}/>}
  </main>;
 }
