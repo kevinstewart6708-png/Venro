@@ -6,14 +6,6 @@ import AdminLogout from "@/components/admin-logout";
 import AdminMobileNav from "@/components/admin-mobile-nav";
 import AdminDesktopNav from "@/components/admin-desktop-nav";
 
-const linkGroups=[
- {label:"WORKSPACE",items:[["Overview","/admin"],["Orders","/admin/orders"],["Support","/admin/support"]]},
- {label:"CATALOGUE",items:[["Products","/admin/products"],["Inventory","/admin/inventory"],["Media library","/admin/media"],["Stock alerts","/admin/stock-alerts"]]},
- {label:"CLIENTS",items:[["Customers","/admin/customers"],["Reviews","/admin/reviews"],["Loyalty","/admin/loyalty"]]},
- {label:"GROWTH",items:[["Discounts","/admin/discounts"],["Campaigns","/admin/campaigns"],["Analytics","/admin/analytics"]]},
- {label:"OPERATIONS",items:[["Payments","/admin/payments"],["Shipping","/admin/shipping"],["Staff & access","/admin/staff"],["Settings","/admin/settings"]]}
-];
-
 export default async function AdminLayout({children}:{children:React.ReactNode}){
   if(!await isAdmin())redirect("/admin-login");
   return <div className="venro-admin">
