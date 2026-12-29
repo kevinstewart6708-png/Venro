@@ -1,17 +1,79 @@
 import Link from "next/link";
 import {query,databaseConfigured} from "@/lib/db";
-const modules=[["Products","Catalogue, variants, imagery and pricing","/admin/products"],["Media library","Cloudinary uploads, product galleries and image assignment","/admin/media"],["Orders","Order review, fulfilment and refunds","/admin/orders"],["Client support","WhatsApp-style customer chat and private team notes","/admin/support"],["Inventory","Stock levels, SKU tracking and alerts","/admin/inventory"],["Customers","Customer profiles and purchase history","/admin/customers"],["Discounts","Codes, promotions and offer rules","/admin/discounts"],["Campaigns","Editorial drops and storefront campaigns","/admin/campaigns"],["Analytics","Revenue, conversion and product performance","/admin/analytics"],["Reviews","Moderation and customer feedback","/admin/reviews"],["Shipping","Zones, rates and fulfilment settings","/admin/shipping"],["Payments","Payment provider and transaction status","/admin/payments"],["Staff & access","Team roles and permissions","/admin/staff"],["Loyalty","Membership tiers, earned points and member overview","/admin/loyalty"],["Stock alerts","Size-specific requests and email delivery status","/admin/stock-alerts"],["Settings","Store profile, tax and integrations","/admin/settings"]];
+
+const moduleGroups=[
+ {label:"WORKSPACE",description:"Daily store operations",items:[["Orders","Review, fulfil and refund orders","/admin/orders"],["Client support","Customer conversations and team notes","/admin/support"],["Analytics","Revenue and store performance","/admin/analytics"]]},
+ {label:"CATALOGUE",description:"Products and availability",items:[["Products","Catalogue, variants and pricing","/admin/products"],["Inventory","Stock levels and SKU tracking","/admin/inventory"],["Media library","Product imagery and galleries","/admin/media"],["Stock alerts","Size requests and availability","/admin/stock-alerts"]]},
+ {label:"CLIENTS",description:"Customer relationships",items:[["Customers","Profiles and purchase history","/admin/customers"],["Reviews","Moderation and feedback","/admin/reviews"],["Loyalty","Membership and earned points","/admin/loyalty"]]},
+ {label:"GROWTH",description:"Promotions and campaigns",items:[["Discounts","Codes and offer rules","/admin/discounts"],["Campaigns","Editorial drops and storefront campaigns","/admin/campaigns"]]},
+ {label:"OPERATIONS",description:"Store configuration",items:[["Payments","Payment provider and transactions","/admin/payments"],["Shipping","Zones, rates and fulfilment","/admin/shipping"],["Staff & access","Team roles and permissions","/admin/staff"],["Settings","Store profile and integrations","/admin/settings"]]}
+];
+
 export const dynamic="force-dynamic";
 export default async function Admin(){
- let stats={products:"—",orders:"—",customers:"—",drafts:"—",benchmarks:"—",held:"—",stock:"—",shipping:"—",pendingReviews:"—"};let connected=false;
- if(databaseConfigured()){try{const rows=await query<typeof stats>(`SELECT (SELECT count(*) FROM products)::text products,(SELECT count(*) FROM products WHERE status='draft')::text drafts,(SELECT count(*) FROM store_orders)::text orders,(SELECT count(*) FROM customer_profiles)::text customers,(SELECT count(*) FROM product_variants WHERE price_review_status='researching' AND price_minor>0 AND price_source_url IS NOT NULL)::text benchmarks,(SELECT count(*) FROM product_variants WHERE price_review_status='unverified')::text held,(SELECT count(*) FROM product_variants WHERE stock_quantity>0)::text stock,(SELECT count(*) FROM store_shipping_zones WHERE is_active)::text shipping,(SELECT count(*) FROM store_reviews WHERE status='pending')::text pendingReviews`);if(rows[0]){stats=rows[0];connected=true;}}catch{}}
- const readiness=[["DATABASE",connected?"CONNECTED":"NOT CONFIGURED"],["PAYSTACK",process.env.PAYSTACK_SECRET_KEY?"CONFIGURED":"NEEDS SECRET"],["NEON AUTH",process.env.NEON_AUTH_BASE_URL&&process.env.NEON_AUTH_COOKIE_SECRET?"CONFIGURED":"NEEDS SETUP"],["CLOUDINARY",process.env.CLOUDINARY_API_KEY&&process.env.CLOUDINARY_API_SECRET?"CONFIGURED":"NEEDS KEYS"],["PUBLIC SITE URL",process.env.NEXT_PUBLIC_SITE_URL?"CONFIGURED":"NEEDS URL"]];
- const metrics=[["PRODUCTS",stats.products],["DRAFTS",stats.drafts],["PRICE BENCHMARKS",stats.benchmarks],["SOURCE RECORDS / HOLDS",stats.held],["IN-STOCK VARIANTS",stats.stock],["ACTIVE SHIPPING ZONES",stats.shipping],["ORDERS",stats.orders],["CUSTOMERS",stats.customers],["PENDING REVIEWS",stats.pendingReviews]];
- return <main className="admin-dashboard">
- <section className="admin-dashboard-intro"><div className="admin-eyebrow">STORE OVERVIEW</div><h1>Control room.</h1><p>Manage the VÉNRO storefront, catalogue and operations. Live store metrics from the connected database.</p></section>
- <div className="admin-dashboard-metrics">{metrics.map(([label,value])=><article key={label}><small>{label}</small><strong>{value}</strong></article>)}</div>
- <section className="admin-readiness"><div className="admin-eyebrow">STORE READINESS</div><h2>Before the first order.</h2><div className="admin-readiness-grid">{readiness.map(([label,value])=><div key={label}><small>{label}</small><strong className={value==="CONNECTED"||value==="CONFIGURED"?"is-ready":"is-pending"}>{value}</strong></div>)}</div><p>A green build is not a live store. Keep checkout disabled until product identity, individual price, stock, shipping and provider configuration have all been tested end to end.</p></section>
- <div className="admin-module-grid">{modules.map(([name,desc,url])=><Link href={url} key={name}><div><span>OPEN MODULE</span><span>↗</span></div><section><h2>{name}</h2><p>{desc}</p></section></Link>)}</div>
- <p className="admin-dashboard-foot">Catalogue, pricing verification, inventory and fulfilment readiness are managed in their respective modules. Keep checkout closed until each operational requirement is verified.</p>
+ let stats={products:"—",orders:"—",customers:"—",drafts:"—",benchmarks:"—",held:"—",stock:"—",shipping:"—",pendingReviews:"—"};
+ let connected=false;
+ if(databaseConfigured()){
+  try{
+   const rows=await query<typeof stats>(`SELECT
+    (SELECT count(*) FROM products)::text products,
+    (SELECT count(*) FROM products WHERE status='draft')::text drafts,
+    (SELECT count(*) FROM store_orders)::text orders,
+    (SELECT count(*) FROM customer_profiles)::text customers,
+    (SELECT count(*) FROM product_variants WHERE price_review_status='researching' AND price_minor>0 AND price_source_url IS NOT NULL)::text benchmarks,
+    (SELECT count(*) FROM product_variants WHERE price_review_status='unverified')::text held,
+    (SELECT count(*) FROM product_variants WHERE stock_quantity>0)::text stock,
+    (SELECT count(*) FROM store_shipping_zones WHERE is_active)::text shipping,
+    (SELECT count(*) FROM store_reviews WHERE status='pending')::text pendingReviews`);
+   if(rows[0]){stats=rows[0];connected=true;}
+  }catch{}
+ }
+ const readiness=[
+  ["Database",connected?"Connected":"Not configured"],
+  ["Paystack",process.env.PAYSTACK_SECRET_KEY?"Configured":"Needs secret"],
+  ["Neon Auth",process.env.NEON_AUTH_BASE_URL&&process.env.NEON_AUTH_COOKIE_SECRET?"Configured":"Needs setup"],
+  ["Cloudinary",process.env.CLOUDINARY_API_KEY&&process.env.CLOUDINARY_API_SECRET?"Configured":"Needs keys"],
+  ["Public site URL",process.env.NEXT_PUBLIC_SITE_URL?"Configured":"Needs URL"]
+ ];
+ const attention=[
+  {label:"Pricing verification",detail:"Variants awaiting verified individual pricing",value:stats.held,href:"/admin/products",state:stats.held==="0"?"clear":"review"},
+  {label:"Draft products",detail:"Products not yet published",value:stats.drafts,href:"/admin/products",state:stats.drafts==="0"?"clear":"review"},
+  {label:"Pending reviews",detail:"Customer feedback awaiting moderation",value:stats.pendingReviews,href:"/admin/reviews",state:stats.pendingReviews==="0"?"clear":"review"}
+ ];
+ const primaryMetrics=[["Products",stats.products],["Orders",stats.orders],["Customers",stats.customers],["In-stock variants",stats.stock]];
+ const secondaryMetrics=[["Drafts",stats.drafts],["Pricing research",stats.benchmarks],["Unverified price holds",stats.held],["Active shipping zones",stats.shipping]];
+ return <main className="admin-dashboard admin-overview">
+  <section className="admin-overview-heading">
+   <div><div className="admin-eyebrow">VÉNRO / STORE OVERVIEW</div><h1>Control room<span>.</span></h1><p>Your store at a glance. Review activity, resolve outstanding work and manage the storefront.</p></div>
+   <Link className="admin-store-link" href="/" target="_blank" rel="noreferrer">View storefront <span>↗</span></Link>
+  </section>
+
+  <section className="admin-overview-kpis" aria-label="Store metrics">
+   {primaryMetrics.map(([label,value],i)=><article className={i===0?"is-featured":""} key={label}><span>{label}</span><strong>{value}</strong><small>{i===0?"Catalogue":i===1?"All recorded orders":i===2?"Customer profiles":"Available stock"}</small></article>)}
+  </section>
+
+  <section className="admin-overview-section admin-attention">
+   <div className="admin-section-heading"><div><div className="admin-eyebrow">ACTION CENTRE</div><h2>Needs your attention</h2></div><span className="admin-section-note">Live checks</span></div>
+   <div className="admin-attention-list">
+    {attention.map(item=><Link href={item.href} key={item.label} className="admin-attention-item"><span className={item.state==="clear"?"admin-state-dot is-clear":"admin-state-dot"} aria-hidden="true"/><span className="admin-attention-copy"><strong>{item.label}</strong><small>{item.detail}</small></span><strong className="admin-attention-value">{item.value}</strong><span className="admin-attention-arrow">↗</span></Link>)}
+   </div>
+  </section>
+
+  <section className="admin-overview-section admin-health">
+   <div className="admin-section-heading"><div><div className="admin-eyebrow">STORE READINESS</div><h2>Infrastructure & setup</h2></div><span className={connected?"admin-connection is-online":"admin-connection"}><i/> {connected?"Database connected":"Database unavailable"}</span></div>
+   <div className="admin-health-grid">{readiness.map(([label,value])=>{const ready=value==="Connected"||value==="Configured";return <div className="admin-health-item" key={label}><span>{label}</span><strong className={ready?"is-ready":"is-pending"}>{value}</strong></div>})}</div>
+   <p className="admin-health-note">Configuration alone does not confirm a successful live transaction. Keep checkout closed until product identity, individual pricing, stock, shipping and payment have been tested end to end.</p>
+  </section>
+
+  <section className="admin-overview-section admin-catalogue-health">
+   <div className="admin-section-heading"><div><div className="admin-eyebrow">CATALOGUE HEALTH</div><h2>Operational snapshot</h2></div><Link href="/admin/products">Review catalogue ↗</Link></div>
+   <div className="admin-secondary-metrics">{secondaryMetrics.map(([label,value])=><div key={label}><strong>{value}</strong><span>{label}</span></div>)}</div>
+  </section>
+
+  <section className="admin-overview-section admin-modules">
+   <div className="admin-section-heading"><div><div className="admin-eyebrow">MANAGE YOUR STORE</div><h2>Workspace</h2></div><span className="admin-section-note">All modules</span></div>
+   <div className="admin-workspace-grid">{moduleGroups.map(group=><article className="admin-workspace-group" key={group.label}><div className="admin-workspace-group-head"><span>{group.label}</span><small>{group.description}</small></div><div>{group.items.map(([name,description,href])=><Link href={href} key={href}><span><strong>{name}</strong><small>{description}</small></span><i>↗</i></Link>)}</div></article>)}</div>
+  </section>
+  <p className="admin-dashboard-foot">Store figures are read from the connected database. Verify every operational requirement before opening checkout.</p>
  </main>;
 }
