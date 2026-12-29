@@ -1,6 +1,7 @@
 import Link from "next/link";
 import {query} from "@/lib/db";
 import AdminProductTable from "@/components/admin-product-table";
+import AdminPagination from "@/components/admin-pagination";
 type Row={id:string;name:string;slug:string;status:string;identity_verified:boolean;price_review_status:string|null;price_source_url:string|null;category:string|null;sku:string|null;image_url:string|null;price_minor:string|null;stock_quantity:number|null;variant_count:number;verified_variant_count:number;benchmarked_variant_count:number};
 export const dynamic="force-dynamic";
 export default async function Products(){
@@ -10,10 +11,10 @@ export default async function Products(){
  LEFT JOIN LATERAL(SELECT sku,price_minor,stock_quantity,price_review_status,price_source_url FROM product_variants WHERE product_id=p.id ORDER BY created_at LIMIT 1) v ON true
  LEFT JOIN LATERAL(SELECT count(*)::int variant_count,count(*) FILTER(WHERE price_review_status='verified' AND price_source_url IS NOT NULL)::int verified_variant_count,count(*) FILTER(WHERE price_review_status='researching' AND price_minor>0 AND price_source_url IS NOT NULL)::int benchmarked_variant_count FROM product_variants WHERE product_id=p.id) vs ON true
  LEFT JOIN LATERAL(SELECT secure_url FROM product_images WHERE product_id=p.id ORDER BY is_primary DESC,sort_order LIMIT 1) im ON true
- ORDER BY p.created_at,p.name`);}catch{failed=true;}
+ ORDER BY p.created_at,p.name LIMIT $1 OFFSET $2`,[pageSize,(safePage-1)*pageSize]);}catch{failed=true;}
  return <main style={{minHeight:"100vh",background:"#090b09",color:"#f0f0eb",padding:"32px clamp(16px,4vw,64px)"}}>
  <header style={{display:"flex",justifyContent:"space-between",borderBottom:"1px solid #303630",paddingBottom:22}}><Link href="/admin" style={{color:"#c7ff36",fontSize:11,letterSpacing:".16em"}}>← CONTROL ROOM</Link><Link href="/" style={{letterSpacing:".2em",fontWeight:800}}>VÉNRO</Link></header>
  <section style={{padding:"46px 0 26px"}}><Link href="/admin/products/new" className="cta">CREATE DRAFT PRODUCT ↗</Link><div style={{color:"#c7ff36",fontSize:10,letterSpacing:".22em"}}>CATALOGUE</div><h1 style={{fontFamily:"var(--font-display)",fontSize:"clamp(48px,7vw,82px)",fontWeight:400,margin:"12px 0"}}>Products.</h1><p style={{color:"#929590",maxWidth:660,lineHeight:1.8,fontSize:13}}>Review every product and its individual variants, pricing evidence, identity checks and stock. A market comparator is not a supplier cost or authenticity certificate. Keep products unpublished until identity and each variant’s price have been verified.</p></section>
- {failed?<p role="alert">Catalogue query failed. Check the database connection.</p>:<AdminProductTable rows={rows}/>}
+ {failed?<p role="alert">Catalogue query failed. Check the database connection.</p>:<AdminProductTable rows={rows}/><AdminPagination basePath="/admin/products" page={safePage} totalPages={totalPages}/>}
  </main>;
 }
