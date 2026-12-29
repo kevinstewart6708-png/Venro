@@ -2999,3 +2999,123 @@ html.venro-standalone{scroll-padding-top:76px;scroll-padding-bottom:calc(82px + 
  .admin-login-footer{margin-top:54px;font-size:7px}
 }
 @media(prefers-reduced-motion:reduce){.admin-login-spinner{animation:none}.admin-login-form input,.admin-login-submit{transition:none}}
+
+
+/* Admin action system: consistent sizing, hierarchy, feedback and touch targets. */
+.venro-admin button:not(.venro-admin-menu-trigger){
+  min-height:40px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:0 15px;
+  border:1px solid rgba(220,229,221,.24);
+  border-radius:9px;
+  background:rgba(235,242,236,.07);
+  color:#edf2ed;
+  font:inherit;
+  font-size:10px;
+  font-weight:650;
+  letter-spacing:.075em;
+  line-height:1.2;
+  text-decoration:none;
+  cursor:pointer;
+  transition:background .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.venro-admin button:not(.venro-admin-menu-trigger):hover:not(:disabled){
+  border-color:rgba(220,229,221,.48);
+  background:rgba(235,242,236,.13);
+  color:#fff;
+}
+.venro-admin button:not(.venro-admin-menu-trigger):active:not(:disabled){transform:translateY(1px)}
+.venro-admin button:not(.venro-admin-menu-trigger):focus-visible{
+  outline:2px solid rgba(225,235,226,.8);
+  outline-offset:3px;
+}
+.venro-admin button:not(.venro-admin-menu-trigger):disabled{
+  opacity:.42;
+  cursor:not-allowed;
+  transform:none;
+  box-shadow:none;
+}
+.venro-admin button.cta,
+.venro-admin button[type="submit"],
+.venro-admin button.is-primary,
+.venro-admin button[data-variant="primary"]{
+  border-color:#dce5dd;
+  background:#dce5dd;
+  color:#111713;
+  font-weight:750;
+}
+.venro-admin button.cta:hover:not(:disabled),
+.venro-admin button[type="submit"]:hover:not(:disabled),
+.venro-admin button.is-primary:hover:not(:disabled),
+.venro-admin button[data-variant="primary"]:hover:not(:disabled){
+  border-color:#fff;
+  background:#fff;
+  color:#101612;
+  box-shadow:0 5px 18px rgba(0,0,0,.16);
+}
+.venro-admin button.is-danger,
+.venro-admin button[data-variant="danger"]{
+  border-color:rgba(221,135,120,.4);
+  background:rgba(164,70,55,.13);
+  color:#efb0a4;
+}
+.venro-admin button.is-danger:hover:not(:disabled),
+.venro-admin button[data-variant="danger"]:hover:not(:disabled){
+  border-color:rgba(221,135,120,.7);
+  background:rgba(164,70,55,.22);
+  color:#ffd0c7;
+}
+.venro-admin button.is-quiet,
+.venro-admin button[data-variant="quiet"]{
+  border-color:transparent;
+  background:transparent;
+  color:#b5beb7;
+}
+.venro-admin button.is-quiet:hover:not(:disabled),
+.venro-admin button[data-variant="quiet"]:hover:not(:disabled){
+  border-color:var(--admin-line);
+  background:rgba(235,242,236,.06);
+}
+.venro-admin :is(.admin-pagination,.admin-actions,.admin-toolbar,.admin-review-actions,.admin-list-toolbar) button{white-space:nowrap}
+.venro-admin :is(.admin-pagination,.admin-actions,.admin-toolbar,.admin-review-actions) button{min-width:40px}
+.venro-admin button svg{width:15px;height:15px;flex:none}
+.venro-admin button :is(span,small){line-height:1.2}
+:root[data-theme="light"] .venro-admin button:not(.venro-admin-menu-trigger){
+  border-color:rgba(31,43,34,.2);
+  background:rgba(255,255,255,.72);
+  color:#202923;
+}
+:root[data-theme="light"] .venro-admin button:not(.venro-admin-menu-trigger):hover:not(:disabled){
+  border-color:rgba(31,43,34,.38);
+  background:#fff;
+  color:#101713!important;
+}
+:root[data-theme="light"] .venro-admin button.cta,
+:root[data-theme="light"] .venro-admin button[type="submit"],
+:root[data-theme="light"] .venro-admin button.is-primary,
+:root[data-theme="light"] .venro-admin button[data-variant="primary"]{
+  border-color:#202923;
+  background:#202923;
+  color:#f5f7f4!important;
+}
+:root[data-theme="light"] .venro-admin button.is-danger,
+:root[data-theme="light"] .venro-admin button[data-variant="danger"]{
+  border-color:rgba(165,67,51,.28);
+  background:rgba(165,67,51,.08);
+  color:#943e31!important;
+}
+:root[data-theme="light"] .venro-admin button.is-quiet,
+:root[data-theme="light"] .venro-admin button[data-variant="quiet"]{
+  border-color:transparent;
+  background:transparent;
+  color:#59645d;
+}
+@media(max-width:680px){
+ .venro-admin button:not(.venro-admin-menu-trigger){min-height:42px;padding-left:13px;padding-right:13px}
+ .venro-admin :is(.admin-actions,.admin-toolbar,.admin-review-actions) button{flex:1 1 auto}
+}
+@media(prefers-reduced-motion:reduce){.venro-admin button:not(.venro-admin-menu-trigger){transition:none}}
