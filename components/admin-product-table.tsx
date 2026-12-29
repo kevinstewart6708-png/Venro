@@ -18,9 +18,9 @@ export default function AdminProductTable({rows}:{rows:Row[]}){
    const matchesText=!q||[row.name,row.slug,row.sku??"",row.category??""].join(" ").toLowerCase().includes(q);
    const matchesCategory=category==="ALL"||(row.category??"UNCATEGORIZED")===category;
    const matchesFilter=filter==="all"||
-    (filter==="research"&&row.price_review_status==="researching")||
-    (filter==="held"&&(!row.price_source_url||row.price_review_status==="unverified"))||
-    (filter==="approved"&&row.identity_verified&&row.price_review_status==="verified")||
+    (filter==="research"&&row.benchmarked_variant_count>0)||
+    (filter==="held"&&row.verified_variant_count<row.variant_count)||
+    (filter==="approved"&&row.identity_verified&&row.variant_count>0&&row.verified_variant_count===row.variant_count)||
     (filter==="stock"&&Number(row.stock_quantity??0)>0);
    return matchesText&&matchesCategory&&matchesFilter;
   }).sort((a,b)=>{
@@ -57,7 +57,7 @@ export default function AdminProductTable({rows}:{rows:Row[]}){
   <div className="admin-product-tabs" aria-label="Catalogue status filters">{tabs.map(tab=><button type="button" key={tab.value} className={filter===tab.value?"active":""} onClick={()=>setFilter(tab.value)} aria-pressed={filter===tab.value}>{tab.label}<b>{tab.count.toString().padStart(2,"0")}</b></button>)}</div>
   <div className="admin-product-results"><span>{filtered.length.toString().padStart(3,"0")} RESULTS</span><span>{filter==="all"?"ALL RECORDS":tabs.find(tab=>tab.value===filter)?.label}</span></div>
   <div className="admin-product-scroll"><table className="admin-product-data">
-   <thead><tr>{["ITEM","CATEGORY","SKU","SUGGESTED PRICE","SOURCE","REVIEW GATE","STOCK","STATUS"].map(label=><th key={label}>{label}</th>)}</tr></thead>
+   <thead><tr>{["ITEM","CATEGORY","SKU","SUGGESTED PRICE","SOURCE","VARIANTS","REVIEW GATE","STOCK","STATUS"].map(label=><th key={label}>{label}</th>)}</tr></thead>
    <tbody>{filtered.map(row=><tr key={row.id}>
     <td><div className="admin-product-item">{row.image_url?<Image src={row.image_url} alt="" width={50} height={60} style={{objectFit:"cover"}}/>:<span className="admin-product-placeholder">V</span>}<div><Link href={"/admin/products/"+row.id}>{row.name} ↗</Link><small>{row.slug}</small></div></div></td>
     <td>{row.category??"—"}</td>
