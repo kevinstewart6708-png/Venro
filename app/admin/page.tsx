@@ -59,25 +59,25 @@ export default async function Admin(){
 
   <section className="admin-overview-section admin-attention">
    <div className="admin-section-heading"><div><div className="admin-eyebrow">ACTION CENTRE</div><h2>Needs your attention</h2></div><span className="admin-section-note">Live checks</span></div>
-   <div className="admin-attention-list">
+   <div className="admin-attention-list admin-individual-grid">
     {attention.map(item=><Link href={item.href} key={item.label} className="admin-attention-item"><span className={item.state==="clear"?"admin-state-dot is-clear":"admin-state-dot"} aria-hidden="true"/><span className="admin-attention-copy"><strong>{item.label}</strong><small>{item.detail}</small></span><strong className="admin-attention-value">{item.value}</strong><span className="admin-attention-arrow">↗</span></Link>)}
    </div>
   </section>
 
   <section className="admin-overview-section admin-health">
    <div className="admin-section-heading"><div><div className="admin-eyebrow">STORE READINESS</div><h2>Infrastructure & setup</h2></div><span className={connected?"admin-connection is-online":"admin-connection"}><i/> {connected?"Database connected":"Database unavailable"}</span></div>
-   <div className="admin-health-grid">{readiness.map(([label,value])=>{const ready=value==="Connected"||value==="Configured";return <div className="admin-health-item" key={label}><span>{label}</span><strong className={ready?"is-ready":"is-pending"}>{value}</strong></div>})}</div>
+   <div className="admin-health-grid admin-individual-grid">{readiness.map(([label,value])=>{const ready=value==="Connected"||value==="Configured";return <div className="admin-health-item" key={label}><span>{label}</span><strong className={ready?"is-ready":"is-pending"}>{value}</strong></div>})}</div>
    <p className="admin-health-note">Configuration alone does not confirm a successful live transaction. Keep checkout closed until product identity, individual pricing, stock, shipping and payment have been tested end to end.</p>
   </section>
 
   <section className="admin-overview-section admin-catalogue-health">
    <div className="admin-section-heading"><div><div className="admin-eyebrow">CATALOGUE HEALTH</div><h2>Operational snapshot</h2></div><Link href="/admin/products">Review catalogue ↗</Link></div>
-   <div className="admin-secondary-metrics">{secondaryMetrics.map(([label,value])=><div key={label}><strong>{value}</strong><span>{label}</span></div>)}</div>
+   <div className="admin-secondary-metrics admin-individual-grid">{secondaryMetrics.map(([label,value])=><div key={label}><strong>{value}</strong><span>{label}</span></div>)}</div>
   </section>
 
   <section className="admin-overview-section admin-modules">
    <div className="admin-section-heading"><div><div className="admin-eyebrow">MANAGE YOUR STORE</div><h2>Workspace</h2></div><span className="admin-section-note">All modules</span></div>
-   <div className="admin-workspace-grid">{moduleGroups.map(group=><article className="admin-workspace-group" key={group.label}><div className="admin-workspace-group-head"><span>{group.label}</span><small>{group.description}</small></div><div>{group.items.map(([name,description,href])=><Link href={href} key={href}><span><strong>{name}</strong><small>{description}</small></span><i>↗</i></Link>)}</div></article>)}</div>
+   <div className="admin-workspace-grid">{moduleGroups.map(group=><section className="admin-workspace-group" key={group.label}><div className="admin-workspace-group-head"><span>{group.label}</span><small>{group.description}</small></div><div className="admin-workspace-links">{group.items.map(([name,description,href])=><Link className="admin-workspace-link" href={href} key={href}><span><strong>{name}</strong><small>{description}</small></span><i>↗</i></Link>)}</div></section>)}</div>
   </section>
   <p className="admin-dashboard-foot">Store figures are read from the connected database. Verify every operational requirement before opening checkout.</p>
  </main>;
