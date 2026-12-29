@@ -1,14 +1,14 @@
 import Link from "next/link";
 import {query} from "@/lib/db";
 import AdminProductTable from "@/components/admin-product-table";
-type Row={id:string;name:string;slug:string;status:string;identity_verified:boolean;price_review_status:string|null;price_source_url:string|null;category:string|null;sku:string|null;image_url:string|null;price_minor:string|null;stock_quantity:number|null};
+type Row={id:string;name:string;slug:string;status:string;identity_verified:boolean;price_review_status:string|null;price_source_url:string|null;category:string|null;sku:string|null;image_url:string|null;price_minor:string|null;stock_quantity:number|null;variant_count:number;verified_variant_count:number;benchmarked_variant_count:number};
 export const dynamic="force-dynamic";
 export default async function Products(){
  let rows:Row[]=[];let failed=false;
  try{rows=await query<Row>(`SELECT p.id,p.name,p.slug,p.status,p.identity_verified,c.name category,v.sku,v.price_review_status,v.price_source_url,im.secure_url image_url,v.price_minor::text,v.stock_quantity
  FROM products p LEFT JOIN store_categories c ON c.id=p.category_id
  LEFT JOIN LATERAL(SELECT sku,price_minor,stock_quantity,price_review_status,price_source_url FROM product_variants WHERE product_id=p.id ORDER BY created_at LIMIT 1) v ON true
- LEFT JOIN LATERAL(SELECT secure_url FROM product_images WHERE product_id=p.id ORDER BY is_primary DESC,sort_order LIMIT 1) im ON true
+ LEFT JOIN LATERAL(SELECT count(*)::int variant_count,count(*) FILTER(WHERE price_review_status='verified' AND price_source_url IS NOT NULL)::int verified_variant_count,count(*) FILTER(WHERE price_review_status='researching' AND price_minor>0 AND price_source_url IS NOT NULL)::int benchmarked_variant_count FROM product_variants WHERE product_id=p.id) vs ON true\n LEFT JOIN LATERAL(SELECT secure_url FROM product_images WHERE product_id=p.id ORDER BY is_primary DESC,sort_order LIMIT 1) im ON true
  ORDER BY p.created_at,p.name`);}catch{failed=true;}
  return <main style={{minHeight:"100vh",background:"#090b09",color:"#f0f0eb",padding:"32px clamp(16px,4vw,64px)"}}>
  <header style={{display:"flex",justifyContent:"space-between",borderBottom:"1px solid #303630",paddingBottom:22}}><Link href="/admin" style={{color:"#c7ff36",fontSize:11,letterSpacing:".16em"}}>← CONTROL ROOM</Link><Link href="/" style={{letterSpacing:".2em",fontWeight:800}}>VÉNRO</Link></header>
