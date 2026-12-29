@@ -1,6 +1,6 @@
 export type PerformancePoint={day_label:string;orders:string;revenue:string};
 export default function AdminPerformanceChart({data}:{data:PerformancePoint[]}){
- const width=900,height=290,left=48,right=24,top=24,bottom=48,plotW=width-left-right,plotH=height-top-bottom;
+ const width=900,height=290,left=48,right=76,top=24,bottom=48,plotW=width-left-right,plotH=height-top-bottom;
  const maxRevenue=Math.max(1,...data.map(d=>Number(d.revenue)/100));
  const maxOrders=Math.max(1,...data.map(d=>Number(d.orders)));
  const x=(i:number)=>left+(data.length<=1?plotW/2:i*plotW/(data.length-1));
