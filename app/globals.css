@@ -3221,3 +3221,22 @@ html.venro-standalone{scroll-padding-top:76px;scroll-padding-bottom:calc(82px + 
  .venro-admin .admin-overview-kpis article>strong{font-size:35px}
 }
 @media(prefers-reduced-motion:reduce){.venro-admin .admin-store-link,.venro-admin .admin-section-heading>a,.venro-admin .admin-attention-item,.venro-admin .admin-workspace-group>div:last-child>a{transition:none}}
+
+/* VÉNRO admin operational refinements */
+.venro-admin .admin-order-timeline{list-style:none;margin:18px 0 36px;padding:0;display:grid;gap:0}
+.venro-admin .admin-order-timeline li{position:relative;display:grid;grid-template-columns:16px minmax(0,1fr);gap:13px;padding:0 0 22px}
+.venro-admin .admin-order-timeline li:not(:last-child):before{content:"";position:absolute;left:6px;top:13px;bottom:-1px;width:1px;background:var(--admin-line)}
+.venro-admin .admin-order-timeline-dot{position:relative;z-index:1;width:13px;height:13px;border:1px solid var(--admin-accent);border-radius:50%;background:var(--admin-page)}
+.venro-admin .admin-order-timeline strong{display:block;font-size:10px;letter-spacing:.12em}
+.venro-admin .admin-order-timeline p{margin:6px 0;color:var(--admin-text);font-size:13px;line-height:1.65}
+.venro-admin .admin-order-timeline small{color:var(--admin-muted);font-size:10px;letter-spacing:.06em}
+.venro-admin .admin-list-toolbar>button{min-height:42px;padding:0 17px;border:1px solid var(--admin-line);background:var(--admin-accent);color:#101411;font-size:9px;font-weight:700;letter-spacing:.12em;cursor:pointer}
+.venro-admin .admin-list-toolbar>button:disabled{opacity:.4;cursor:not-allowed}
+.venro-admin .admin-list-toolbar>button:hover{filter:brightness(1.08)}
+.venro-admin .admin-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:24px 0 30px}
+.venro-admin .admin-metrics article{min-width:0;padding:17px;border:1px solid var(--admin-line);background:var(--admin-glass)}
+.venro-admin .admin-metrics article small{display:block;color:var(--admin-muted);font-size:9px;letter-spacing:.14em}
+.venro-admin .admin-metrics article strong{display:block;margin-top:8px;font-family:var(--font-display);font-size:30px;font-weight:400;overflow-wrap:anywhere}
+:root[data-theme="light"] .venro-admin .admin-order-timeline-dot{background:#f2f4f1}
+:root[data-theme="light"] .venro-admin .admin-list-toolbar>button{background:#39433d;color:#fff}
+@media(max-width:680px){.venro-admin .admin-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.venro-admin .admin-metrics article{padding:13px}.venro-admin .admin-metrics article strong{font-size:26px}}
