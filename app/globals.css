@@ -4066,3 +4066,13 @@ body :is(.theme-toggle,.cart-indicator span,.mobile-bag-count,.member-avatar,.me
     --radius-media:10px;
   }
 }
+
+
+/* Final shared-shell pass: install prompt, mobile drawer, concierge and admin entry. */
+body :is(.venro-install,.mobile-menu-panel,.admin-login-panel,.venro-support-panel){
+  border-radius:var(--radius-panel)!important;
+  overflow:hidden;
+}
+body .admin-login-panel{border:1px solid var(--glass-border);background:var(--surface);padding:clamp(24px,4vw,38px)}
+body .admin-login-form input,body .admin-login-submit{border-radius:var(--radius-control)!important}
+html.venro-standalone .venro-app-bar{border-radius:22px!important}
