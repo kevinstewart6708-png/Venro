@@ -3638,3 +3638,197 @@ html.venro-standalone{scroll-padding-top:76px;scroll-padding-bottom:calc(82px + 
     padding:10px 12px;
   }
 }
+
+
+/* VÉNRO design system refresh — Manrope interface, Instrument Serif editorial display, and restrained radii. */
+:root{
+  --font-sans:var(--font-manrope),"Helvetica Neue",Arial,sans-serif;
+  --font-display:var(--font-instrument-serif),"Bodoni MT",Georgia,serif;
+  --radius-control:9px;
+  --radius-card:14px;
+  --radius-panel:18px;
+  --radius-media:12px;
+}
+html,body{font-family:var(--font-sans)!important}
+body{
+  font-size:15px;
+  line-height:1.58;
+  letter-spacing:-.006em;
+  font-feature-settings:"kern" 1,"liga" 1;
+  font-optical-sizing:auto;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+body button,body input,body select,body textarea{font-family:var(--font-sans)!important}
+body h1,body h2,body h3,body h4,body h5,body h6{
+  font-family:var(--font-sans)!important;
+  font-kerning:normal;
+}
+body .hero h1,
+body .hero-editorial .hero-copy h1,
+body .section h2,
+body .horizontal-runway-head h2,
+body .detail-copy h1,
+body .about-title,
+body .saved-intro h1,
+body .product-reviews-head h2,
+body .product-reviews h2,
+body .recently-viewed-head h2,
+body .empty-catalogue h2,
+body .empty-catalogue h3,
+body .editorial-campaign-grid h2,
+body .manifesto h2,
+body .auth-card h1,
+body .account-auth h1,
+body .manual-payment-result h2,
+body .venro-admin .admin-dashboard-intro h1,
+body .venro-admin main>h1{
+  font-family:var(--font-display)!important;
+  font-weight:400!important;
+  font-kerning:normal;
+  letter-spacing:-.035em;
+}
+body .manual-payment-total strong,
+body .cart-item-image,
+body .recently-viewed-image,
+body .saved-image,
+body .product-slide-art,
+body .admin-product-placeholder{
+  font-family:var(--font-display)!important;
+}
+body .admin-metrics strong,
+body .variant-price,
+body .cart-item-price,
+body .admin-table,
+body .admin-table td,
+body .admin-table th,
+body .venro-admin .admin-performance-chart,
+body .venro-admin .admin-chart-data-table{
+  font-variant-numeric:tabular-nums;
+}
+
+/* Consistent, gently softened edges across the storefront, account, checkout and admin. */
+body .cta,
+body .admin-secondary,
+body .mobile-menu-trigger,
+body .venro-admin-menu-trigger,
+body .catalogue-pagination>button,
+body .catalogue-page-numbers button,
+body .quantity-row button,
+body .cart-quantity button,
+body .admin-manual-review button{
+  border-radius:var(--radius-control)!important;
+}
+body .catalogue-controls input,
+body .catalogue-controls select,
+body .catalogue-search-row .catalogue-search,
+body .restock-alert-form input,
+body .account-auth-form input,
+body .checkout-form input,
+body .checkout-form select,
+body .admin-edit-form input,
+body .admin-edit-form textarea,
+body .admin-edit-form select,
+body .admin-media-toolbar input,
+body .admin-media-toolbar select,
+body .auth-card input,
+body .venro-support-compose-box textarea{
+  border-radius:var(--radius-control)!important;
+}
+body .catalogue-controls input,
+body .catalogue-controls select{
+  border:1px solid var(--glass-border)!important;
+  padding-left:14px;
+  padding-right:14px;
+  background:var(--surface-soft);
+}
+body .catalogue-active-filters button{border-radius:7px}
+body .mobile-menu-panel{border-radius:18px 0 0 18px!important}
+body .venro-admin-drawer{border-radius:18px 0 0 18px}
+
+body .featured-image,
+body .productvisual,
+body .related-image,
+body .detail-image,
+body .detail-image-zoom,
+body .detail-thumbs button,
+body .recently-viewed-image,
+body .saved-image,
+body .cart-item-image,
+body .product-slide-visual,
+body .hero-product-stage,
+body .admin-media-image,
+body .admin-proof-link img{
+  border-radius:var(--radius-media)!important;
+  overflow:hidden;
+}
+body .category{border-radius:var(--radius-card)!important;overflow:hidden}
+body .auth-card,
+body .account-auth,
+body .panel,
+body .member-profile,
+body .member-order-summary,
+body .member-orders,
+body .membership-card,
+body .checkout-summary,
+body .checkout-payment-method,
+body .manual-payment-result,
+body .payment-proof-upload,
+body .admin-review-list article,
+body .admin-settings-list article,
+body .admin-metrics article,
+body .admin-media-grid article,
+body .admin-manual-review{
+  border-radius:var(--radius-panel)!important;
+}
+body .member-dashboard .membership-card{border-radius:var(--radius-panel)!important}
+body .checkout-payment-method label{border-radius:var(--radius-control)}
+body .admin-media-grid article{overflow:hidden}
+body .admin-table-wrap,
+body .table-wrap{
+  border-radius:var(--radius-card)!important;
+  overflow:hidden;
+}
+body .admin-pagination{border-radius:var(--radius-card)}
+body .venro-admin-nav a{border-radius:8px}
+body .venro-admin-menu-trigger{border-radius:var(--radius-control)}
+
+/* Admin glass surfaces share the same corner geometry as the public shop. */
+body .venro-admin-content :is(
+  .admin-overview-kpis article,
+  .admin-attention-item,
+  .admin-health-item,
+  .admin-secondary-metrics>div,
+  .admin-workspace-link,
+  .admin-performance-chart,
+  .admin-chart-data-table,
+  .admin-metrics article,
+  .admin-card,
+  .admin-panel,
+  .admin-list-toolbar,
+  .admin-pagination,
+  .admin-table-wrap,
+  .table-wrap,
+  .admin-review-list article,
+  .admin-settings-list article,
+  .admin-media-grid article,
+  .admin-edit-form,
+  .admin-manual-review
+){
+  border-radius:var(--radius-card)!important;
+}
+body .venro-admin-content :is(input,select,textarea,button:not(.admin-pagination-numbered button)){
+  font-family:var(--font-sans)!important;
+}
+body .venro-admin-content :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea){
+  border-radius:var(--radius-control)!important;
+}
+body input[type=checkbox]{border-radius:4px!important}
+body input[type=radio]{border-radius:50%!important}
+@media(max-width:680px){
+  :root{
+    --radius-card:12px;
+    --radius-panel:15px;
+    --radius-media:10px;
+  }
+}
