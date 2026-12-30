@@ -3832,3 +3832,237 @@ body input[type=radio]{border-radius:50%!important}
     --radius-media:10px;
   }
 }
+
+
+/* VÉNRO page-by-page implementation pass: enforce the type system after every legacy component rule. */
+:root{
+  --font-sans:var(--font-manrope),"Helvetica Neue",Arial,sans-serif;
+  --font-display:var(--font-instrument-serif),Georgia,serif;
+  --radius-control:9px;
+  --radius-card:14px;
+  --radius-panel:18px;
+  --radius-media:12px;
+}
+body,body *{
+  font-family:var(--font-sans)!important;
+  font-optical-sizing:auto;
+}
+body{
+  font-size:15px;
+  line-height:1.58;
+  letter-spacing:-.006em;
+  font-feature-settings:"kern" 1,"liga" 1;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+/* Display type is intentionally limited to titles and editorial moments. */
+body :is(
+  .serif,
+  .hero h1,.hero-editorial .hero-copy h1,
+  .section h2,.sectionhead h2,.horizontal-runway-head h2,
+  .product-slide-content h3,.detail-copy h1,
+  .about-title,.about-hero-copy h1,.about-lede,
+  .campaign-detail h1,
+  .saved-intro h1,.account-title,.account-subtitle,
+  .member-heading,
+  .recently-viewed-head h2,.product-reviews-head h2,
+  .contact-page h1,.policy-section h2,
+  .venro-loading h1,
+  .checkout-summary h2,.manual-payment-result h2,
+  .auth-card h1,.account-auth h1,
+  .venro-receipt-page h1,.venro-receipt-page h2,
+  .admin-dashboard-intro h1,.admin-overview-heading h1,
+  .admin-section-heading h2,.admin-chart-heading h2,
+  .venro-admin .admin-dashboard-intro h1,
+  .venro-admin .admin-overview-heading h1,
+  .venro-admin .admin-section-heading h2
+){
+  font-family:var(--font-display)!important;
+  font-weight:400;
+  font-kerning:normal;
+  letter-spacing:-.035em;
+}
+body :is(.variant-price,.product-review-score strong,.membership-points strong,.admin-metrics strong,.admin-catalogue-metrics strong){
+  font-family:var(--font-display)!important;
+  font-weight:400;
+  font-variant-numeric:tabular-nums;
+}
+body :is(.admin-table,.admin-table td,.admin-table th,.cart-item-price,.manual-payment-total strong){
+  font-variant-numeric:tabular-nums;
+}
+
+/* Shared image frames — all catalogue, editorial and account imagery. */
+body :is(
+  .hero-product-stage,.category-visual-image,.featured-image,
+  .productvisual,.related-image,.detail-image,.detail-image-zoom,
+  .detail-thumbs button,.product-slide-visual,.recently-viewed-image,
+  .saved-image,.cart-item-image,.product-image-fallback,
+  .admin-product-item img,.admin-product-placeholder,
+  .admin-media-image,.admin-proof-link img,
+  .about-hero-image,.about-image-interlude,
+  .about-image-tall,.about-image-side,.about-close-image
+){
+  border-radius:var(--radius-media)!important;
+  overflow:hidden;
+}
+body :is(.category,.category-visual,.featured-card,.producttile,.related-card,.product-slide){
+  border-radius:var(--radius-card)!important;
+}
+body :is(
+  .editorial-campaign-grid article,
+  .contact-methods>a,.contact-methods>div,
+  .shipping-zone-list article,
+  .product-review-grid article,.product-reviews-empty,
+  .campaign-detail .campaign-card,
+  .contact-chat-link,
+  .admin-review-list article,
+  .admin-settings-list article,
+  .admin-metrics article,
+  .admin-catalogue-metrics article,
+  .admin-media-grid article,
+  .admin-variant-card,.admin-variant-create,
+  .admin-manual-review,.refund-balance,
+  .empty-catalogue,.admin-card,.admin-panel,
+  .admin-performance-chart,.admin-chart-data-table,
+  .admin-table-wrap,.admin-product-scroll,
+  .admin-product-data,.admin-pagination,
+  .admin-workspace-link,.admin-attention-item,
+  .admin-health-item,.admin-secondary-metrics>div
+){
+  border-radius:var(--radius-card)!important;
+  overflow:hidden;
+}
+/* Account, cart, checkout, support and receipt panels. */
+body :is(
+  .auth-card,.account-auth,.panel,
+  .member-profile,.member-order-summary,.member-orders,
+  .membership-card,.member-feature-order,
+  .member-shortcuts>a,.member-order-row,
+  .checkout-summary,.checkout-payment-method,
+  .manual-payment-result,.payment-proof-upload,
+  .cart-error,.venro-support-thread,
+  .venro-support-admin-thread,.venro-support-compose,
+  .venro-support-admin-compose,
+  .venro-receipt-page,.venro-receipt-address,
+  .venro-receipt-payment,.venro-order-receipt-links a
+){
+  border-radius:var(--radius-panel)!important;
+  overflow:hidden;
+}
+body :is(.account-order-list>a,.account-order-items article,.checkout-payment-method label,.venro-receipt-actions button){
+  border-radius:var(--radius-control)!important;
+}
+
+/* Inputs and everyday actions: softly curved, not oversized pills. */
+body :is(
+  .cta,.admin-secondary,.admin-refund-button,
+  .save-piece-button,.admin-product-tabs button,
+  .admin-manual-review button,.admin-variant-create button,
+  .catalogue-pagination>button,.catalogue-page-numbers button,
+  .venro-receipt-actions button,
+  .quantity-row button,.cart-quantity button,
+  .catalogue-active-filters button
+){
+  border-radius:var(--radius-control)!important;
+}
+body :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+  select,textarea,
+  .catalogue-search-row .catalogue-search,
+  .admin-product-filters input,.admin-product-filters select,
+  .admin-media-toolbar input,.admin-media-toolbar select,
+  .admin-variant-fields input,.admin-variant-fields select,
+  .admin-variant-wide input,.admin-variant-wide textarea,
+  .account-auth-form input,.member-edit-form input,
+  .checkout-form input,.checkout-form select,
+  .admin-edit-form input,.admin-edit-form select,.admin-edit-form textarea,
+  .auth-card input,.restock-alert-form input
+){
+  border-radius:var(--radius-control)!important;
+}
+body input[type="checkbox"]{border-radius:4px!important}
+body input[type="radio"]{border-radius:50%!important}
+
+/* HOME — collection tiles, featured imagery and runway cards. */
+body :is(.hero-product-stage,.category-visual-image,.featured-image,.product-slide-visual){
+  border:1px solid color-mix(in srgb,var(--line) 75%,transparent);
+}
+body .category-visual-grid{gap:14px}
+body .category-visual{border-radius:var(--radius-card)!important;overflow:hidden}
+
+/* SHOP + PRODUCT — keep the product itself open; round the image, not the silhouette. */
+body .shop-page .producttile{border-radius:var(--radius-card)!important}
+body .shop-page .productvisual{border-radius:var(--radius-media)!important}
+body .product-detail .detail-image{border-radius:var(--radius-media)!important}
+body .product-detail .detail-thumbs button{border-radius:8px!important}
+body .related-card .related-image{border-radius:var(--radius-media)!important}
+body .product-review-grid article{padding:20px}
+
+/* CAMPAIGNS, ABOUT, CONTACT + POLICIES — visual panels get the same edge language. */
+body .editorial-campaign-grid article,
+body .contact-methods>a,body .contact-methods>div,
+body .shipping-zone-list article{
+  border-radius:var(--radius-card)!important;
+  overflow:hidden;
+}
+body .campaign-detail article{border-radius:0}
+body :is(.about-hero-image,.about-image-interlude,.about-image-tall,.about-image-side,.about-close-image){
+  overflow:hidden;
+  border-radius:var(--radius-media)!important;
+}
+body .contact-chat-link{border-radius:var(--radius-card)!important}
+
+/* CART + CHECKOUT + RECEIPTS. */
+body .cart-item-image{border-radius:var(--radius-media)!important;overflow:hidden}
+body .cart-error{border-radius:var(--radius-card)!important}
+body .checkout-summary,.checkout-payment-method,.manual-payment-result{border-radius:var(--radius-panel)!important}
+body .checkout-payment-method label{border-radius:var(--radius-control)!important}
+body .venro-receipt-page{border-radius:var(--radius-panel)!important}
+body .venro-receipt-actions button{border-radius:var(--radius-control)!important}
+
+/* ACCOUNT + SAVED PIECES. */
+body .account-auth{border-radius:var(--radius-panel)!important}
+body .member-profile,.member-order-summary,.member-orders,.membership-card{border-radius:var(--radius-panel)!important}
+body .member-shortcuts>a,.member-feature-order{border-radius:var(--radius-card)!important}
+body .saved-image{border-radius:var(--radius-media)!important;overflow:hidden}
+
+/* ADMIN — the glass theme previously reset all action buttons to full pills.
+   Restore the same compact control radius used across the storefront. */
+body .venro-admin .venro-admin-content :is(
+  button,.cta,.admin-store-link,.admin-pagination a,
+  .admin-secondary,.admin-refund-button
+){
+  border-radius:var(--radius-control)!important;
+}
+body .venro-admin .venro-admin-content :is(
+  .admin-overview-kpis article,.admin-attention-item,
+  .admin-health-item,.admin-secondary-metrics>div,
+  .admin-workspace-link,.admin-performance-chart,
+  .admin-chart-data-table,.admin-metrics article,
+  .admin-card,.admin-panel,.admin-list-toolbar,
+  .admin-pagination,.admin-table-wrap,.table-wrap,
+  .admin-review-list article,.admin-settings-list article,
+  .admin-media-grid article,.admin-variant-card,
+  .admin-variant-create,.admin-manual-review,
+  .admin-table-scroll,.admin-product-scroll,.admin-product-data
+){
+  border-radius:var(--radius-card)!important;
+}
+body .venro-admin .venro-admin-content :is(input,select,textarea){
+  border-radius:var(--radius-control)!important;
+}
+body .venro-admin .venro-admin-top{border-radius:20px!important}
+body .venro-admin .venro-admin-nav a{border-radius:8px!important}
+body .venro-admin .venro-admin-drawer{border-radius:18px 0 0 18px!important}
+
+/* Keep the intentional circular controls circular. */
+body :is(.theme-toggle,.cart-indicator span,.mobile-bag-count,.member-avatar,.member-status i,.horizontal-runway-controls button,.collection-3d-controls button,.venro-admin-burger){
+  border-radius:999px!important;
+}
+@media(max-width:680px){
+  :root{
+    --radius-card:12px;
+    --radius-panel:15px;
+    --radius-media:10px;
+  }
+}
