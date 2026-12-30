@@ -1,7 +1,8 @@
 import type {Metadata,Viewport} from "next";
-import {Archivo} from "next/font/google";
+import {Manrope,Instrument_Serif} from "next/font/google";
 
-const archivo=Archivo({subsets:["latin"],variable:"--font-archivo",display:"swap"});
+const manrope=Manrope({subsets:["latin"],variable:"--font-manrope",display:"swap"});
+const instrumentSerif=Instrument_Serif({subsets:["latin"],weight:"400",variable:"--font-instrument-serif",display:"swap"});
 import PwaRegister from "@/components/pwa-register";
 import PwaLaunchScreen from "@/components/pwa-launch-screen";
 import MobileAppBar from "@/components/mobile-app-bar";
@@ -21,5 +22,5 @@ export const metadata:Metadata={
 };
 export const viewport:Viewport={themeColor:"#080909",width:"device-width",initialScale:1,viewportFit:"cover"};
 export default function RootLayout({children}:Readonly<{children:React.ReactNode}>){
- return <html lang="en-NG" suppressHydrationWarning className={archivo.variable}><head><script dangerouslySetInnerHTML={{__html:`try{const t=localStorage.getItem("venro-theme");document.documentElement.dataset.theme=t==="light"?"light":"dark";document.documentElement.style.colorScheme=t==="light"?"light":"dark";const standalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;if(standalone){document.documentElement.classList.add("venro-standalone");if(!sessionStorage.getItem("venro-launch-seen")){document.documentElement.classList.add("venro-pwa-launch");sessionStorage.setItem("venro-launch-seen","1")}}}catch{document.documentElement.dataset.theme="dark"}`}}/><script dangerouslySetInnerHTML={{__html:`try{const n=performance.getEntriesByType("navigation")[0];if(n&&n.type==="reload"){document.documentElement.classList.add("venro-refreshing");window.addEventListener("load",()=>window.setTimeout(()=>document.documentElement.classList.remove("venro-refreshing"),650),{once:true})}}catch{}`}}/></head><body><PwaLaunchScreen/><PwaRegister/><div className="page-transition">{children}</div><MobileAppBar/></body></html>;
+ return <html lang="en-NG" suppressHydrationWarning className={`${manrope.variable} ${instrumentSerif.variable}`}><head><script dangerouslySetInnerHTML={{__html:`try{const t=localStorage.getItem("venro-theme");document.documentElement.dataset.theme=t==="light"?"light":"dark";document.documentElement.style.colorScheme=t==="light"?"light":"dark";const standalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;if(standalone){document.documentElement.classList.add("venro-standalone");if(!sessionStorage.getItem("venro-launch-seen")){document.documentElement.classList.add("venro-pwa-launch");sessionStorage.setItem("venro-launch-seen","1")}}}catch{document.documentElement.dataset.theme="dark"}`}}/><script dangerouslySetInnerHTML={{__html:`try{const n=performance.getEntriesByType("navigation")[0];if(n&&n.type==="reload"){document.documentElement.classList.add("venro-refreshing");window.addEventListener("load",()=>window.setTimeout(()=>document.documentElement.classList.remove("venro-refreshing"),650),{once:true})}}catch{}`}}/></head><body><PwaLaunchScreen/><PwaRegister/><div className="page-transition">{children}</div><MobileAppBar/></body></html>;
 }
